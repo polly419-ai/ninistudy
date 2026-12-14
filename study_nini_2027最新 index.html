@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Study Nini — 2027日本升学备考与生活规划</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Nini" />
+  <meta name="theme-color" content="#1f4e5f" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f4e5f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700' font-size='26'%3ESN%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231f4e5f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700' font-size='72'%3ESN%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-page: #f4f7f8;
+      --bg-card: #ffffff;
+      --bg-soft: #eef3f5;
+      --text-main: #18242b;
+      --text-muted: #52646e;
+      --primary: #1f4e5f;
+      --primary-hover: #163a47;
+      --accent: #2e6f7e;
+      --accent-soft: #e2eff2;
+      --border: #d8e3e7;
+      --badge-bg: #e6f2f5;
+      --badge-text: #1f4e5f;
+      --nav-bg: rgba(255, 255, 255, 0.94);
+    }
+    [data-theme="biiig"] {
+      --bg-page: #fffcf5;
+      --bg-card: #ffffff;
+      --bg-soft: #fff4db;
+      --text-main: #1d1a16;
+      --text-muted: #61584c;
+      --primary: #d92b2b;
+      --primary-hover: #b82020;
+      --accent: #1e56a0;
+      --accent-soft: #fde8e8;
+      --border: #f0dfbd;
+      --badge-bg: #fef3c7;
+      --badge-text: #b45309;
+      --nav-bg: rgba(255, 252, 245, 0.95);
+    }
+    [data-theme="made"] {
+      --bg-page: #f5f5f2;
+      --bg-card: #ffffff;
+      --bg-soft: #ebeae4;
+      --text-main: #1b1d1c;
+      --text-muted: #575c59;
+      --primary: #9e2a2b;
+      --primary-hover: #7d1f20;
+      --accent: #2d5a43;
+      --accent-soft: #f4e6d2;
+      --border: #dcdad0;
+      --badge-bg: #e5ece8;
+      --badge-text: #2d5a43;
+      --nav-bg: rgba(245, 245, 242, 0.95);
+    }
+    [data-theme="ubermensch"] {
+      --bg-page: #121318;
+      --bg-card: #1b1d25;
+      --bg-soft: #252833;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --accent: #38bdf8;
+      --accent-soft: #2c1e29;
+      --border: #2e3240;
+      --badge-bg: #272b38;
+      --badge-text: #f9a8d4;
+      --nav-bg: rgba(27, 29, 37, 0.94);
+    }
+    [data-theme="supernatural"] {
+      --bg-page: #0f1014;
+      --bg-card: #181a20;
+      --bg-soft: #22252e;
+      --text-main: #f5f6fa;
+      --text-muted: #a1a7b5;
+      --primary: #ec4899;
+      --primary-hover: #db2777;
+      --accent: #22d3ee;
+      --accent-soft: #281d2c;
+      --border: #2c303c;
+      --badge-bg: #262936;
+      --badge-text: #67e8f9;
+      --nav-bg: rgba(24, 26, 32, 0.95);
+    }
+    [data-theme="pride"] {
+      --bg-page: #faf8ff;
+      --bg-card: #ffffff;
+      --bg-soft: #f3effe;
+      --text-main: #1f1b2e;
+      --text-muted: #5f5875;
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --accent: #ec4899;
+      --accent-soft: #f3e8ff;
+      --border: #e5dcf7;
+      --badge-bg: #fce7f3;
+      --badge-text: #9d174d;
+      --nav-bg: rgba(250, 248, 255, 0.95);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Inter", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      padding-bottom: 5.5rem;
+    }
+    @media (min-width: 768px) {
+      body { padding-bottom: 2rem; }
+    }
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+    .soft-box {
+      background-color: var(--bg-soft);
+      border-radius: 0.75rem;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+    .btn-primary:active { transform: scale(0.98); }
+    .badge {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+    }
+    .pride-bar {
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6);
+    }
+    .tab-active {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+    .tab-idle { color: var(--text-muted); }
+    .tab-idle:hover { background-color: var(--bg-soft); color: var(--text-main); }
+    input, select, textarea {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .check-row input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 1.15rem;
+      height: 1.15rem;
+      cursor: pointer;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body data-theme="default">
+
+  <!-- 顶部提醒横幅（站内消息） -->
+  <div id="inPageAlert" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-xl card shadow-xl p-3.5 border-l-4" style="border-left-color: var(--primary);">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);" id="inPageAlertTag">定时提醒</div>
+        <div class="text-sm font-bold mt-0.5" id="inPageAlertTitle"></div>
+        <div class="text-xs mt-1" style="color: var(--text-muted);" id="inPageAlertBody"></div>
+      </div>
+      <button id="closeAlertBtn" class="px-2 py-1 text-xs rounded-md soft-box hover:opacity-80">知道了</button>
+    </div>
+  </div>
+
+  <!-- Toast提示 -->
+  <div id="toastBox" class="hidden fixed bottom-20 md:bottom-6 right-4 z-50 px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium text-white" style="background-color: var(--primary);"></div>
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: var(--nav-bg); border-color: var(--border);">
+    <div id="themeAccentStrip" class="h-1 w-full hidden pride-bar"></div>
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white font-bold text-sm shrink-0" style="background-color: var(--primary);">SN</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight whitespace-nowrap" style="color: var(--text-main);">Study Nini</h1>
+          <p class="text-[11px] hidden sm:block whitespace-nowrap" style="color: var(--text-muted);">2027 EJU · JLPT N2 · 新托福专属备考中枢</p>
+        </div>
+      </div>
+
+      <!-- 桌面端六大模块导航 -->
+      <nav id="desktopNav" class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button data-tab="schedule" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap">日程</button>
+        <button data-tab="math" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap">数学</button>
+        <button data-tab="physics" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap">物理</button>
+        <button data-tab="chemistry" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap">化学</button>
+        <button data-tab="japanese" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap">日语</button>
+        <button data-tab="toefl" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap">托福</button>
+      </nav>
+
+      <!-- 右侧工具栏 -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="openRescheduleBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold soft-box hover:opacity-85 flex items-center gap-1" title="未完成任务智能调期">
+          <span>智能调期</span>
+          <span id="offsetIndicator" class="hidden px-1.5 py-0.2 rounded-full text-[10px] text-white" style="background-color: var(--primary);"></span>
+        </button>
+        <button id="openNotifyBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold soft-box hover:opacity-85 flex items-center gap-1" title="消息与定时提醒">
+          <span>提醒</span>
+          <span id="notifyDot" class="w-2 h-2 rounded-full bg-emerald-500 hidden"></span>
+        </button>
+        <button id="openToolsBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold soft-box hover:opacity-85 flex items-center gap-1" title="错题本、云同步与数据备份">
+          <span>工具</span>
+          <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-emerald-500 hidden"></span>
+        </button>
+        <select id="themeSelect" class="text-xs rounded-lg border px-2 py-1.5 font-medium max-w-[105px] sm:max-w-none" title="切换视觉主题">
+          <option value="default">晴空书桌</option>
+          <option value="biiig">BIGBANG · BiiiG</option>
+          <option value="made">BIGBANG · MADE</option>
+          <option value="ubermensch">GD · Übermensch</option>
+          <option value="supernatural">NJ · Supernatural</option>
+          <option value="pride">Pride 彩虹</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- 考试倒计时（含可选2027年3月托福真实日期 + 可选目标校推荐） -->
+  <section class="max-w-6xl mx-auto px-3 sm:px-6 mt-3">
+    <div class="card p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="px-2.5 py-1 rounded-lg soft-box flex items-center gap-1.5">
+          <span style="color: var(--text-muted);">托福首考</span>
+          <select id="toeflDateSelect" class="rounded border px-1.5 py-0.5 text-xs font-bold" title="2027年3月官方TOEFL iBT考场日期">
+            <option value="2027-03-03">3/03(三)</option>
+            <option value="2027-03-06">3/06(六)</option>
+            <option value="2027-03-10">3/10(三)</option>
+            <option value="2027-03-13">3/13(六)</option>
+            <option value="2027-03-17">3/17(三)</option>
+            <option value="2027-03-20">3/20(六)</option>
+            <option value="2027-03-21">3/21(日)</option>
+            <option value="2027-03-24">3/24(三)</option>
+            <option value="2027-03-27" selected>3/27(六)</option>
+            <option value="2027-03-31">3/31(三)</option>
+          </select>
+          <span><strong id="cdToefl" style="color: var(--primary);">--</strong>天</span>
+        </div>
+        <div class="px-2.5 py-1.5 rounded-lg soft-box">
+          <span style="color: var(--text-muted);">6月EJU(早庆唯一)</span>
+          <strong class="ml-1" id="cdEju6">--</strong>天
+        </div>
+        <div class="px-2.5 py-1.5 rounded-lg soft-box">
+          <span style="color: var(--text-muted);">7月N2刷高分</span>
+          <strong class="ml-1" id="cdN2">--</strong>天
+        </div>
+        <button id="openSchoolBtn" class="px-2.5 py-1.5 rounded-lg soft-box hover:opacity-85 flex items-center gap-1.5 border" style="border-color: var(--primary);">
+          <span style="color: var(--text-muted);">目标校</span>
+          <strong id="targetSchoolsSummary" style="color: var(--primary);">早稻田 · 庆应 · 筑波</strong>
+          <span class="text-[10px] badge px-1.5 py-0.2 rounded">自选/推荐</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 text-xs">
+        <div>全科打卡完成 <strong id="globalDoneCount" style="color: var(--primary);">0</strong> 项</div>
+        <div class="w-24 h-2 rounded-full overflow-hidden soft-box">
+          <div id="globalProgressBar" class="h-full transition-all duration-300" style="width: 0%; background-color: var(--primary);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主内容渲染区 -->
+  <main id="mainContent" class="max-w-6xl mx-auto px-3 sm:px-6 mt-4 space-y-4"></main>
+
+  <!-- 移动端底部六模块导航栏 -->
+  <nav id="mobileNav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t px-1 py-1.5 flex justify-around items-center backdrop-blur-md" style="background-color: var(--nav-bg); border-color: var(--border);">
+    <button data-tab="schedule" class="nav-btn-m flex flex-col items-center px-2 py-1 rounded-lg text-[11px] font-semibold">日程</button>
+    <button data-tab="math" class="nav-btn-m flex flex-col items-center px-2 py-1 rounded-lg text-[11px] font-semibold">数学</button>
+    <button data-tab="physics" class="nav-btn-m flex flex-col items-center px-2 py-1 rounded-lg text-[11px] font-semibold">物理</button>
+    <button data-tab="chemistry" class="nav-btn-m flex flex-col items-center px-2 py-1 rounded-lg text-[11px] font-semibold">化学</button>
+    <button data-tab="japanese" class="nav-btn-m flex flex-col items-center px-2 py-1 rounded-lg text-[11px] font-semibold">日语</button>
+    <button data-tab="toefl" class="nav-btn-m flex flex-col items-center px-2 py-1 rounded-lg text-[11px] font-semibold">托福</button>
+  </nav>
+
+  <!-- 单课精细详情弹窗（学习方法 + 核心必看知识点 + 精细子步骤打卡） -->
+  <div id="lessonDetailModal" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-3 sm:p-4">
+    <div class="card w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="ldSubjBadge" class="badge px-2 py-0.5 rounded text-xs font-bold"></span>
+            <span id="ldDateBadge" class="soft-box px-2 py-0.5 rounded text-xs font-semibold"></span>
+            <span id="ldChapterBadge" class="text-xs font-medium" style="color: var(--text-muted);"></span>
+          </div>
+          <h2 id="ldTitle" class="text-lg font-extrabold mt-1.5"></h2>
+        </div>
+        <button data-close="lessonDetailModal" class="px-2.5 py-1 rounded-lg text-xs soft-box shrink-0">关闭</button>
+      </div>
+
+      <div class="soft-box p-3.5 space-y-1.5">
+        <div class="text-xs font-bold" style="color: var(--primary);">当日具体学习方法与时间拆分</div>
+        <p id="ldMethod" class="text-xs leading-relaxed"></p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-bold">核心必看知识点与高频易错点</div>
+        <ul id="ldKeyPoints" class="space-y-1.5 text-xs"></ul>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold">今日精细步骤打卡（全部勾完自动点亮本课完成）</span>
+          <span id="ldSubProgress" class="text-xs font-bold" style="color: var(--primary);">0/0</span>
+        </div>
+        <div id="ldChecklist" class="space-y-1.5"></div>
+      </div>
+
+      <div class="border-t pt-3 flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
+        <button id="ldQuickErrBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold soft-box hover:opacity-85">+ 把本课卡壳点记入错题索引本</button>
+        <button id="ldMarkAllBtn" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">一键标记本课全部完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 智能自动调期弹窗 -->
+  <div id="rescheduleModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="card w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold">智能自动调期中心（按每日任务量动态平衡）</h2>
+        <button data-close="rescheduleModal" class="px-2.5 py-1 rounded-lg text-xs soft-box">关闭</button>
+      </div>
+      <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+        勾选当前日期（<strong id="modalSelectedDateLabel"></strong>）未完成的任务。系统默认采用<strong>智能弹性分摊</strong>：把未完成内容拆解摊薄到未来 2—3 天的每日任务量中（略微调整每日负荷，不拖慢整体考期）；如遇生病或整天停学等特殊情况，也可一键整体顺延。
+      </p>
+
+      <!-- Step 1: 自动列出当前日期未完成项供勾选 -->
+      <div class="soft-box p-3.5 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold">1. 勾选当日未完成的学习任务：</span>
+          <span id="unfinishedCountLabel" style="color: var(--primary);"></span>
+        </div>
+        <div id="unfinishedTaskList" class="space-y-1.5 text-xs"></div>
+      </div>
+
+      <!-- Step 2: 智能重分配 vs 特殊情况顺延 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button id="smartRebalanceBtn" class="btn-primary py-2.5 px-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-0.5">
+          <span>智能自动调整后续每日任务量</span>
+          <span class="text-[10px] opacity-85 font-normal">自动拆解摊薄至未来2—3天，不推迟主线考期</span>
+        </button>
+        <button id="moveUnfinishedSundayBtn" class="py-2.5 px-3 rounded-xl text-xs font-bold border flex flex-col items-center justify-center gap-0.5 hover:opacity-85" style="border-color: var(--primary); color: var(--primary);">
+          <span>打包移入本周日复盘清零</span>
+          <span class="text-[10px] opacity-80 font-normal">平时零压力，周日上午集中补平</span>
+        </button>
+      </div>
+
+      <!-- 特殊情况：整日移至指定日期或整体顺延 -->
+      <details class="soft-box p-3 text-xs">
+        <summary class="font-bold cursor-pointer select-none">特殊情况：整天停学 / 指定顺延到某一天或后移课表</summary>
+        <div class="mt-3 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span style="color: var(--text-muted);">把勾选的未完成项直接移至指定日期：</span>
+            <input id="specialTargetDate" type="date" class="rounded-lg border px-2 py-1 text-xs" />
+            <button id="moveSpecialDateBtn" class="px-3 py-1 rounded-lg btn-primary font-semibold">移至该日</button>
+          </div>
+          <div class="border-t pt-2.5 grid grid-cols-2 gap-2" style="border-color: var(--border);">
+            <select id="shiftSubjectSelect" class="rounded-lg border px-2 py-1.5">
+              <option value="all">全部五科整体顺延</option>
+              <option value="math">仅数学整体顺延</option>
+              <option value="physics">仅物理整体顺延</option>
+              <option value="chemistry">仅化学整体顺延</option>
+              <option value="japanese">仅日语整体顺延</option>
+              <option value="toefl">仅托福整体顺延</option>
+            </select>
+            <select id="shiftDeltaSelect" class="rounded-lg border px-2 py-1.5">
+              <option value="1">往后顺延 +1 次课</option>
+              <option value="2">往后顺延 +2 次课</option>
+              <option value="-1">提前赶回 -1 次课</option>
+            </select>
+          </div>
+          <button id="applyShiftBtn" class="w-full py-1.5 rounded-lg border font-semibold" style="border-color: var(--border);">执行整体课表顺延</button>
+        </div>
+      </details>
+
+            <!-- 出门旅游 / 外出轻学模式 -->
+      <div class="soft-box p-3.5 space-y-2.5 border-l-4" style="border-left-color: var(--accent);">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold">外出 / 旅游轻学模式（不在家也能不断档）</span>
+          <span id="travelCountBadge" class="badge px-2 py-0.5 rounded text-[10px] font-bold">0天</span>
+        </div>
+        <p class="text-[11px]" style="color: var(--text-muted);">
+          设置外出或旅游日期区间：当天自动改为<strong>45—60分钟随身轻学</strong>（旺文社口袋本 + 耳机磨耳朵 + 标星托福词），原定重度数理化/机考任务会按外出天数智能处理（1—2天摊薄到返程后3天，3天及以上自动顺延主线防爆仓）。
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+          <label class="block">
+            <span class="text-[11px]" style="color: var(--text-muted);">出发日期</span>
+            <input id="travelStartInput" type="date" class="mt-0.5 w-full rounded-lg border px-2 py-1 text-xs" />
+          </label>
+          <label class="block">
+            <span class="text-[11px]" style="color: var(--text-muted);">返程日期（含）</span>
+            <input id="travelEndInput" type="date" class="mt-0.5 w-full rounded-lg border px-2 py-1 text-xs" />
+          </label>
+          <label class="block col-span-2 sm:col-span-1">
+            <span class="text-[11px]" style="color: var(--text-muted);">行程备注</span>
+            <input id="travelNoteInput" type="text" placeholder="如：家庭出游/看展" class="mt-0.5 w-full rounded-lg border px-2 py-1 text-xs" />
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="applyTravelBtn" class="btn-primary flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold">开启外出轻学并智能调整后续</button>
+          <button id="clearTravelBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border" style="border-color: var(--border);">清除外出日程</button>
+        </div>
+        <div id="activeTravelList" class="space-y-1 text-[11px]"></div>
+      </div>
+
+      <!-- 真实 AI 规划助手直连（支持 Gemini API / OpenAI 兼容接口 + 内置智能降级） -->
+      <div class="soft-box p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold">AI 智能规划助手（支持直连 Gemini / OpenAI）</span>
+          <span id="aiStatusTag" class="badge px-2 py-0.5 rounded text-[10px] font-semibold">内置智能引擎就绪</span>
+        </div>
+        <textarea id="aiUserPromptInput" rows="2" placeholder="直接用大白话告诉AI你的情况，例如：明天和后天出门旅游，白天不能写数学，高铁和晚上能听听力背单词，帮我重排一下" class="w-full rounded-lg border p-2 text-xs"></textarea>
+        <details class="text-xs">
+          <summary class="cursor-pointer select-none font-semibold" style="color: var(--primary);">配置 AI 接口密钥（支持免费 Gemini API Key，留空则用内置智能引擎）</summary>
+          <div class="mt-2 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="aiProviderSelect" class="rounded-lg border px-2 py-1.5 text-xs">
+                <option value="gemini">Google Gemini（推荐，浏览器直连）</option>
+                <option value="openai">OpenAI 兼容接口（自定义地址）</option>
+              </select>
+              <input id="aiModelInput" type="text" placeholder="模型名，如 gemini-2.5-flash" class="rounded-lg border px-2.5 py-1.5 text-xs" />
+            </div>
+            <input id="aiEndpointInput" type="text" placeholder="自定义接口地址（选OpenAI兼容时填，选Gemini留空即可）" class="w-full rounded-lg border px-2.5 py-1.5 text-xs" />
+            <input id="aiKeyInput" type="password" placeholder="粘贴你的 Gemini 或 OpenAI API Key（仅存本地浏览器）" class="w-full rounded-lg border px-2.5 py-1.5 text-xs" />
+          </div>
+        </details>
+        <button id="runAiAdjustBtn" class="btn-primary w-full py-2 rounded-lg text-xs font-semibold">生成 AI 调期诊断并自动调整</button>
+        <div id="aiAdviceBox" class="hidden p-2.5 rounded-lg border text-xs leading-relaxed" style="border-color: var(--border); background-color: var(--bg-card);"></div>
+      </div>
+
+      <!-- 历史与撤销 -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span>当前调期状态（含弹性补量 <span id="flexCountBadge">0</span> 条）</span>
+          <div class="flex gap-2">
+            <button id="undoShiftBtn" class="px-2 py-1 rounded soft-box hover:opacity-80">撤销上次</button>
+            <button id="resetShiftBtn" class="px-2 py-1 rounded soft-box text-rose-600 hover:opacity-80">恢复初始排期</button>
+          </div>
+        </div>
+        <div id="offsetSummaryList" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 目标校与专业智能推荐弹窗 -->
+  <div id="schoolModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="card w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold">目标校自选 & 学科智能匹配推荐</h2>
+          <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">已结合你的备考组合（EJU日语 + 数学2 + 物理 + 化学 + 新托福；偏好计算机情报 / 生命科学，已排除美术要求高的建筑学）</p>
+        </div>
+        <button data-close="schoolModal" class="px-2.5 py-1 rounded-lg text-xs soft-box">关闭</button>
+      </div>
+
+      <div class="soft-box p-3 space-y-2">
+        <div class="text-xs font-bold">我当前已选的目标校与专业：</div>
+        <div id="selectedSchoolsChips" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex gap-2 pt-1">
+          <input id="customSchoolInput" type="text" placeholder="自定义添加目标校及专业，如：横滨国立大学·理工学部" class="flex-1 rounded-lg border px-2.5 py-1.5 text-xs" />
+          <button id="addCustomSchoolBtn" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold">添加</button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold">按你的学科组合推荐的院校与专业（点击一键加入/移出）</span>
+          <select id="schoolTierFilter" class="rounded-lg border px-2 py-1 text-xs">
+            <option value="all">全部梯度</option>
+            <option value="冲刺">顶配冲刺</option>
+            <option value="核心目标">核心目标</option>
+            <option value="稳妥保底">稳妥保底</option>
+          </select>
+        </div>
+        <div id="recommendedSchoolsList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提醒与消息弹窗 -->
+  <div id="notifyModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="card w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold">消息提醒与手机日历导出</h2>
+        <button data-close="notifyModal" class="px-2.5 py-1 rounded-lg text-xs soft-box">关闭</button>
+      </div>
+      <div class="soft-box p-3.5 space-y-2 text-xs">
+        <div class="font-bold">网页提醒状态：<span id="notifyPermLabel">未开启</span></div>
+        <p style="color: var(--text-muted);">
+          打开本页面时，到达设定时间会自动弹出站内提醒框、播放提示音，并发送系统通知。<strong>如果关掉浏览器，网页无法在后台发推送</strong>；点击下方“导出日历”把关键节点导入 iPhone/Mac 日历，即可实现关机/锁屏推送。
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button id="enableNotifyBtn" class="btn-primary px-3 py-1.5 rounded-lg font-semibold">开启定时提醒与提示音</button>
+          <button id="testNotifyBtn" class="px-3 py-1.5 rounded-lg font-semibold border" style="border-color: var(--border);">立即测试发送提醒</button>
+          <button id="exportIcsBtn" class="px-3 py-1.5 rounded-lg font-semibold border" style="border-color: var(--primary); color: var(--primary);">导出14天提醒到手机日历 (.ics)</button>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="text-xs font-bold">每日自动提醒节点（依据当前作息阶梯自动调整）</div>
+        <div id="autoReminderList" class="space-y-1.5 text-xs"></div>
+      </div>
+      <div class="soft-box p-3.5 space-y-2">
+        <div class="text-xs font-bold">添加自定义提醒</div>
+        <div class="flex gap-2">
+          <input id="customRemTime" type="time" value="15:00" class="rounded-lg border px-2 py-1.5 text-xs" />
+          <input id="customRemText" type="text" placeholder="例如：核对青本数学III复数平面目录" class="flex-1 rounded-lg border px-2.5 py-1.5 text-xs" />
+          <button id="addCustomRemBtn" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold">添加</button>
+        </div>
+        <div id="customReminderList" class="space-y-1.5 text-xs pt-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 工具弹窗：极简错题三次划销本 + JSON备份 -->
+  <div id="toolsModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="card w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold">错题“三次划销”本 · 三端云同步 · 备份</h2>
+        <button data-close="toolsModal" class="px-2.5 py-1 rounded-lg text-xs soft-box">关闭</button>
+      </div>
+      <div class="soft-box p-3.5 space-y-2.5">
+        <div class="text-xs font-bold">新增错题索引（不抄原题，只记页码、题号与卡壳点）</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+          <select id="errSubj" class="rounded-lg border px-2 py-1.5">
+            <option value="数学">数学</option>
+            <option value="物理">物理</option>
+            <option value="化学">化学</option>
+            <option value="日语">日语</option>
+            <option value="托福">托福</option>
+          </select>
+          <input id="errRef" type="text" placeholder="如：理解数IA p.108 例24" class="rounded-lg border px-2.5 py-1.5 sm:col-span-2" />
+        </div>
+        <div class="flex gap-2 text-xs">
+          <input id="errNote" type="text" placeholder="卡壳点/突破口（如：忘讨论二次项系数为0）" class="flex-1 rounded-lg border px-2.5 py-1.5" />
+          <button id="addErrBtn" class="btn-primary px-3 py-1.5 rounded-lg font-semibold shrink-0">记入索引</button>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold">错题复盘清单（每周日自测，勾满3次自动划销）</span>
+          <select id="errFilter" class="rounded-lg border px-2 py-1 text-xs">
+            <option value="all">全部学科</option>
+            <option value="数学">数学</option>
+            <option value="物理">物理</option>
+            <option value="化学">化学</option>
+            <option value="日语">日语</option>
+            <option value="托福">托福</option>
+          </select>
+        </div>
+        <div id="errList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+      </div>
+      <div class="border-t pt-3.5 space-y-2.5" style="border-color: var(--border);">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-bold">GitHub 私密云同步（手机 · iPad · Mac 自动互通）</div>
+          <span id="ghSyncStatusBadge" class="badge text-[11px] px-2 py-0.5 rounded-full font-semibold">未开启</span>
+        </div>
+        <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+          令牌仅保存在本机浏览器中，不会写入网页源码也不会上传；云端数据保存在你的 GitHub 私密 Gist 中，只有本人令牌可读写。首次配置可留空 Gist ID，点击连接会自动创建私密存档。
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <input id="ghTokenInput" type="password" placeholder="GitHub 令牌（仅需勾选 gist 权限）" class="rounded-lg border px-2.5 py-1.5" />
+          <input id="ghGistIdInput" type="text" placeholder="私密 Gist ID（首次可留空自动生成）" class="rounded-lg border px-2.5 py-1.5" />
+        </div>
+        <label class="flex items-center gap-2 text-xs cursor-pointer">
+          <input id="ghAutoSyncToggle" type="checkbox" class="rounded" />
+          <span>每次打卡或调期后自动上传，打开或切回页面自动拉取最新进度</span>
+        </label>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button id="ghConnectBtn" class="btn-primary px-3 py-1.5 rounded-lg font-semibold">保存并连接 / 自动建档</button>
+          <button id="ghPullBtn" class="px-3 py-1.5 rounded-lg soft-box font-semibold">立即拉取云端</button>
+          <button id="ghPushBtn" class="px-3 py-1.5 rounded-lg soft-box font-semibold">立即上传云端</button>
+        </div>
+        <div id="ghSyncMsg" class="text-[11px] leading-relaxed hidden p-2 rounded-lg soft-box"></div>
+      </div>
+      <div class="border-t pt-3 flex flex-wrap items-center justify-between gap-2 text-xs" style="border-color: var(--border);">
+        <span style="color: var(--text-muted);">所有打卡自动保存在当前浏览器，建议每周导出备份一次：</span>
+        <div class="flex gap-2">
+          <button id="exportJsonBtn" class="px-3 py-1.5 rounded-lg soft-box font-semibold">导出JSON备份</button>
+          <label class="px-3 py-1.5 rounded-lg soft-box font-semibold cursor-pointer">
+            导入恢复
+            <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========================
+    // 1. 核心数据与学科精细知识点库
+    // ========================
+    const PLAN_START = '2026-12-15';
+
+    const RECOMMENDED_SCHOOLS = [
+      { id: 'waseda', name: '早稻田大学', major: '基干理工（情报理工）/ 先进理工（生命医科学）', tier: '核心目标', eju: '仅限6月EJU', toefl: '建议4.5+(旧85+)', reason: '私立理工顶配，2028入学仅认2027年6月EJU，计算机与生命科学均极强。' },
+      { id: 'keio', name: '庆应义塾大学', major: '理工学部（学门C情报 / 学门E生命）', tier: '核心目标', eju: '仅限6月EJU', toefl: '建议4.5+(旧85+)', reason: '10月出愿，2028入学同样只能用6月EJU，入校后再细分情报/生命专业。' },
+      { id: 'tsukuba', name: '筑波大学', major: '情报学群 / 生命环境学群', tier: '核心目标', eju: '6月/11月均可', toefl: '建议4.0—4.5', reason: '1月出愿可用11月EJU二战翻盘，计算机与生命科学均为日本国公立一线。' },
+      { id: 'sciencetokyo', name: '东京科学大学（原东工大）', major: '情报理工学院 / 生命理工学院', tier: '冲刺', eju: '6月/11月均可', toefl: '建议4.5+(旧85+)', reason: '日本理工科天花板，若6月EJU数理化冲高可作为顶级冲刺校。' },
+      { id: 'osaka', name: '大阪大学', major: '基础工学部（情报科学）/ 工学部', tier: '冲刺', eju: '6月/11月均可', toefl: '建议4.5+', reason: '旧帝大理工强校，物理+化学+数学2完全匹配，科研实力顶尖。' },
+      { id: 'tohoku', name: '东北大学', major: '工学部（电气情报物理 / 化学·生物）', tier: '冲刺', eju: '6月/11月均可', toefl: '建议4.0—4.5', reason: '旧帝大中对留学生最友好之一，可用11月EJU成绩冲刺。' },
+      { id: 'nagoya', name: '名古屋大学', major: '情报学部（计算机科学）/ 理学部生命', tier: '冲刺', eju: '6月/11月均可', toefl: '建议4.0—4.5', reason: '独立设有情报学部，适合偏计算机情报方向的理科生。' },
+      { id: 'tus', name: '东京理科大学', major: '创域理工（情报计算）/ 先进工学部（生命系统）', tier: '稳妥保底', eju: '6月/11月均可', toefl: '建议3.5—4.0', reason: '首都圈口碑最好的纯理工私立大学，最适合做早庆的稳妥保底。' },
+      { id: 'sophia', name: '上智大学', major: '理工学部（情报理工 / 物质生命理工）', tier: '稳妥保底', eju: '6月EJU为主', toefl: '建议4.5+', reason: '看重英语托福成绩，如果你托福能冲到4.5+会非常有优势。' },
+      { id: 'meiji', name: '明治大学', major: '综合数理学部 / 理工学部（情报科学）', tier: '稳妥保底', eju: '6月/11月均可', toefl: '建议3.5—4.0', reason: 'MARCH顶流，情报与数理方向就业率极高，保底容错率佳。' }
+    ];
+
+    const SUBJECT_META = {
+      math: { name: '数学', days: [1,2,3,4,5,6], start: '2026-12-15', book: '《理解しやすい 数学I+A / II+B / III+C》+ 青本 +《实战问题集》' },
+      physics: { name: '物理', days: [1,3,5], start: '2026-12-16', book: '《理解しやすい 物理》+ 旺文社《物理公式106》+《实战》' },
+      chemistry: { name: '化学', days: [2,4,6], start: '2026-12-15', book: '《理解しやすい 化学I・II》+ 旺文社有机/无机两小本 +《实战》' },
+      japanese: { name: '日语', days: [1,2,3,4,5,6], start: '2026-12-15', book: '《考前对策》五册 +《红蓝宝书1000题》+ アルク《速攻》四册' },
+      toefl: { name: '托福', days: [1,2,3,4,5,6], start: '2026-12-15', book: '《45天突破版》+ 电脑端2026新托福机考阅读/听力/写作盲打/口语录音' }
+    };
+
+    const MATH_LESSONS = [
+      { ch: '数学I+A 第1章 §1', title: '整式（p.6—27）', focus: '乘法公式与因式分解，找回代数变形手感',
+        points: ['三次方和差公式：a³±b³=(a±b)(a²∓ab+b²) 与 (a+b)³ 展开', '复杂多项式因式分解“降幂整理法”：优先按次数最低的字母整理', '对称式（対称式）用基本对称式 x+y, xy 表达变形', '必记日语术语：展開（展开）、因数分解、係数、次数、定数項'] },
+      { ch: '数学I+A 第1章 §2', title: '実数（p.28—41）', focus: '绝对值化简、分母有理化与双重根号',
+        points: ['√(A²)=|A|，拆绝对值必须判断正负号区间，切忌直接去根号', '双重根号化简：√((a+b)±2√(ab))=√a±√b（注意大数在前）', '无理数的整数部分与小数部分分离技巧（EJU高频小题）', '必记日语术语：有理数、無理数、絶対値、分母の有理化'] },
+      { ch: '数学I+A 第1章 §3', title: '1次不等式と2次方程式（p.42—65）', focus: '含绝对值不等式、判别式与联立方程',
+        points: ['|x|<a ⇔ -a<x<a；多个绝对值必须找零点分段讨论', '含参一次不等式 ax>b 必须按 a>0, a=0, a<0 三类讨论', '二次方程判别式 D=b²-4ac 与实数解个数判定（注意二次项系数≠0）', '必记日语术语：連立不等式、判別式、実数解、重解'] },
+      { ch: '数学I+A 第2章 §1', title: '2次関数のグラフ（p.66—91）', focus: '配方法、图像平移与定区间最值（高频核心）',
+        points: ['配方法（平方完成）求顶点坐标与对称轴，必须10秒内零失误算出', '图像平移口诀：向右移p、向上移q → y-q=f(x-p)', '定区间最值必画开口与对称轴草图，比较端点与顶点位置', '必记日语术语：平方完成、頂点、軸、平行移動、最大値・最小値'] },
+      { ch: '数学I+A 第2章 §2.1-2', title: '二次方程与不等式（p.92—103）', focus: '用图像解二次不等式与交点个数判断',
+        points: ['解二次不等式一律先化二次项系数为正，再看与x轴交点（大于取两边，小于取中间）', '恒成立问题（常に成り立つ）：开口向上且 D<0', '抛物线与直线位置关系：联立消y后用新方程判别式 D 判断', '必记日语术语：共有点、接する（相切）、解の公式'] },
+      { ch: '数学I+A 第2章 §2.3', title: 'いろいろな問題（p.104—121）', focus: '含参二次函数最值与根的分布（全书难点）',
+        points: ['轴动区间定 / 轴定区间动：开口向上求最小值分“轴在左、轴在内、轴在右”三段；求最大值以区间中点为界分两段', '根的分布三要素（EJU必考）：判别式 D、对称轴位置、区间端点函数值正负', '闭区间存在性问题 vs 恒成立问题对比'] },
+      { ch: '数学I+A 第3章 §1', title: '三角比（p.122—141）', focus: '锐角、钝角三角比定义与转换公式',
+        points: ['单位半圆定义钝角三角比：sin(180°-θ)=sinθ，cos(180°-θ)=-cosθ', '三大互化关系：sin²θ+cos²θ=1、tanθ=sinθ/cosθ、1+tan²θ=1/cos²θ', '利用互化关系将三角比二次函数转化为单变量二次函数求最值'] },
+      { ch: '数学I+A 第3章 §2.1-2', title: '正余弦定理与面积（p.142—155）', focus: '正弦定理、余弦定理及三角形面积公式',
+        points: ['正弦定理 a/sinA = 2R（求外接圆半径R或边角互化首选）', '余弦定理 a²=b²+c²-2bc·cosA（知三边求角或知两边夹角求对边）', '面积 S = 1/2·bc·sinA = 1/2·r(a+b+c)（求内切圆半径r必用）'] },
+      { ch: '数学I+A 第3章 §2.3-5', title: '空间图形、相似与球（p.156—175）', focus: '空间图形中抽离平面三角形求解',
+        points: ['正四面体与圆锥切面：先把空间高、斜高抽成二维直角三角形', '角平分线长度求法：利用面积分割 S_ABC = S_ABD + S_ACD', '圆内接四边形对角互补（cosC = -cosA），联立两次余弦定理求对角线'] },
+      { ch: '数学I+A 第4章 全章', title: '集合と論理（p.176—197）', focus: '集合运算、必要条件与十分条件（EJU常考）',
+        points: ['德摩根定律与补集运算；元素个数 n(A∪B)=n(A)+n(B)-n(A∩B)', 'p⇒q 成立时：p 是 q 的十分条件，q 是 p 的必要条件（用数轴包含关系“小推大”秒判）', '逆否命题（対偶）与原命题同真假；反证法（背理法）步骤'] },
+      { ch: '数学I+A 第5章 §1.1-3', title: '排列组合基础（p.198—222）', focus: '树状图、排列与组合的基本区分',
+        points: ['有序用排列 nPr，无序用组合 nCr；相邻用捆绑法，不相邻用插空法', '圆排列 (n-1)! 与项链排列 (n-1)!/2；含相同元素全排列 n!/(p!q!)', '分组分配问题注意“无编号均分需除以组数阶乘”'] },
+      { ch: '数学I+A 第5章 §1.4-5', title: '二项定理与综合（p.223—237）', focus: '二项式展开通项公式与排列组合综合题',
+        points: ['通项公式 nCr · a^(n-r) · b^r；多项式展开系数用 n!/(p!q!r!)', '最短路径网格问题本质是相同元素排列', '重复组合 nHr = (n+r-1)Cr（隔板法求非负整数解个数）'] },
+      { ch: '数学I+A 第5章 §2', title: '確率とその基本性質（p.238—260）', focus: '古典概型、互斥事件与余事件思想',
+        points: ['看到“至少有1个（少なくとも1つ）”立刻用余事件 P(A)=1-P(Ā)', '抽球放回与不放回的样本空间区分（全部视作可区分个体算最不易错）', '互斥事件（排反事象）加法定理与一般加法公式'] },
+      { ch: '数学I+A 第5章 §3', title: '独立試行与期待値（p.261—283）', focus: '独立重复试验概率与数学期望计算',
+        points: ['独立重复试验（反復試行）：nCr · p^r · (1-p)^(n-r)', '数学期望 E(X) = Σ x_i·P_i，注意先核对所有概率之和是否为1'] },
+      { ch: '数学I+A 第6章 §1', title: '三角形の性質（p.284—305）', focus: '角平分线、三心、梅涅劳斯与塞瓦定理',
+        points: ['内外角平分线比例定理；重心(2:1)、外心(垂直平分线)、内心(角平分线)', '梅涅劳斯定理（メネラウスの定理）与塞瓦定理（チェバの定理）顶点-分点循环口诀'] },
+      { ch: '数学I+A 第6章 §2', title: '円の性質（p.306—333）', focus: '圆内接四边形、弦切角、圆幂定理与两圆关系',
+        points: ['圆幂定理（方べきの定理）：PA·PB = PC·PD = PT²（EJU几何大题常客）', '弦切角定理（接弦定理）与两圆公切线长度（构造直角三角形）'] },
+      { ch: '数学I+A 阶段检验', title: '《数学I+A》收尾自测', focus: '挑青本对应章节1—2星例题各做2道检验',
+        points: ['检验二次函数含参最值、集合必要十分条件、概率余事件、圆幂定理四大核心块', '把做错的青本例题按索引法记入数学错题本'] },
+      { ch: '数学II+B 第1章', title: '式の計算と証明・方程式（p.6—69，上）', focus: '高次多项式除法、余式定理与恒等式证明',
+        points: ['余式定理：P(x)除以(x-α)余数为P(α)；因式定理求高次方程有理根', '恒等式系数比较法与数值代入法'] },
+      { ch: '数学II+B 第1章', title: '复数与高次方程（p.6—69，中）', focus: '复数四则运算、根与系数关系、高次方程求解',
+        points: ['韦达定理（解と係数の関係）在二次与三次方程中的应用', '实系数方程虚根共轭成对出现：a+bi 与 a-bi'] },
+      { ch: '数学II+B 第1-2章', title: '不等式证明与点直线（p.6—95）', focus: '均值不等式、两点距离、分点与直线方程',
+        points: ['相加相乘平均（均值不等式）a+b≥2√(ab) 必须检验 a>0, b>0 及等号成立条件', '点到直线距离公式 d=|ax₀+by₀+c|/√(a²+b²)；两直线垂直条件 m₁m₂=-1'] },
+      { ch: '数学II+B 第2章', title: '圆与轨迹方程（p.96—123，上）', focus: '圆的切线、两圆位置关系',
+        points: ['圆上点(x₁,y₁)切线公式 x₁x+y₁y=r²；圆外点引切线用圆心到直线距离等于r', '两圆交点系方程（k法）'] },
+      { ch: '数学II+B 第2章', title: '轨迹与不等式表示领域（p.96—123，下）', focus: '动点轨迹求解与线性规划领域问题',
+        points: ['求轨迹设动点P(x,y)，消参后必须写“逆验证（逆に）”与范围限制', '线性规划设 x+y=k 或 y/x=k 转化为直线截距或斜率最值'] },
+      { ch: '数学II+B 收尾', title: '第1—2章青本1—2星自测', focus: '抽做《实战问题集》对应基础题', points: ['重点自测均值不等式与圆切线/领域最值'] },
+      { ch: '数学II+B 第3章', title: '三角関数定义与图像（p.124—150）', focus: '弧度制、单位圆与三角函数图像性质', points: ['弧度制（弧度法）扇形弧长 l=rθ 与面积 S=1/2·r²θ', 'y=Asin(ωx+φ) 周期 T=2π/ω 与相位平移'] },
+      { ch: '数学II+B 第3章', title: '加法定理与二倍角（p.151—170）', focus: '正余弦加法定理、二倍角半角与和差化积', points: ['加法定理必背零失误；二倍角 cos2α=1-2sin²α=2cos²α-1 降幂极高频'] },
+      { ch: '数学II+B 第3章', title: '三角方程与合成（p.171—185）', focus: '辅助角公式合成与三角函数最值', points: ['asinθ+bcosθ=√(a²+b²)sin(θ+α)；换元 t=sinθ+cosθ 时注意 t∈[-√2, √2]'] },
+      { ch: '数学II+B 第4章', title: '指数関数（p.186—205）', focus: '分数指数幂、指数函数图像与方程不等式', points: ['底数 0<a<1 时不等号方向反转；换元 t=a^x 务必标出 t>0'] },
+      { ch: '数学II+B 第4章', title: '対数関数（p.206—227）', focus: '对数换底公式、常用对数与位数判断', points: ['解对数方程/不等式第一步永远先写“真数条件 >0 与底数条件”', '常用对数判断 N 是几位数：n-1 ≤ log₁₀N < n'] },
+      { ch: '数学II+B 阶段检验', title: '第3—4章青本1—2星自测', focus: '复盘三角与指对数变形错题', points: ['集中重做换元范围遗漏与真数条件漏写错题'] },
+      { ch: '数学II+B 第5章', title: '微分係数与導関数（p.228—255）', focus: '导数定义、切线方程与三次函数极值', points: ['过曲线外一点求切线务必先设切点(t, f(t))', '画増減表判断极值，三次函数有极值条件为 f\'(x)=0 有两不等实根'] },
+      { ch: '数学II+B 第5章', title: '不定積分与定積分（p.256—297）', focus: '多项式积分、曲边梯形面积与1/6公式', points: ['1/6公式：∫_α^β (x-α)(x-β)dx = -1/6(β-α)³（极大提速）', '定积分含常数型方程设 ∫_a^b f(t)dt = k 求解'] },
+      { ch: '数学II+B 第6章', title: '等差与等比数列（p.298—320）', focus: '通项、求和与错位相减法', points: ['Σ公式（k, k², k³）；由前n项和 S_n 求 a_n 必检 n=1 是否吻合'] },
+      { ch: '数学II+B 第6章', title: '递推数列与数学归纳法（p.321—353）', focus: '特征根法求通项、阶差数列与数学归纳法', points: ['递推式 a_(n+1)=p·a_n+q 用特征方程 α=pα+q 构造等比数列', '阶差数列求通项务必注明 n≥2 并验证 n=1'] },
+      { ch: '数学II+B 第7章', title: '平面向量与内积（p.354—395）', focus: '向量线性分解、内积与垂直共线条件', points: ['三点共线系数和为1；垂直条件 a·b=0；利用 |a+tb|² 展开求最值'] },
+      { ch: '数学II+B 第7章', title: '空间向量与直线平面（p.396—429）', focus: '空间坐标、共面条件与点到平面距离', points: ['四点共面条件 OP=sOA+tOB+uOC (s+t+u=1)；求垂足利用法向量垂直两基向量'] },
+      { ch: '数学III+C 第1章', title: '数列の極限（p.6—38）', focus: '无穷数列极限、无穷等比级数收敛条件', points: ['无穷等比数列 r^n 按 |r|<1, r=1, r≤-1, r>1 分类讨论', '无穷等比级数和 a/(1-r) 收敛条件：a=0 或 |r|<1'] },
+      { ch: '数学III+C 第1章', title: '関数の極限与连续性（p.39—71）', focus: '重要极限 sinx/x、e的定义与函数连续性', points: ['lim(x→0) sinx/x = 1；lim(x→0)(1+x)^(1/x) = e；介值定理（中間値の定理）'] },
+      { ch: '数学III+C 第2章', title: '微分法基础（p.72—107）', focus: '乘除求导、复合函数、反函数与隐函数求导', points: ['商求导、合成函数链式法则、对数求导法（x^x 型）与参数方程求导 dy/dx=(dy/dt)/(dx/dt)'] },
+      { ch: '数学III+C 第3章', title: '微分法应用（p.108—167）', focus: '切线法线、凹凸性拐点与绘图', points: ['二阶导数 f\'\'(x) 判凹凸性与拐点（変曲点）；画图必查定义域、渐近线与端值极限'] },
+      { ch: '数学III+C 第4章', title: '不定积分（p.168—195）', focus: '换元积分法与分部积分法核心技巧', points: ['换元积分（置換積分）常见凑微分与三角换元；分部积分（部分積分）优先级“反对幂指三”'] },
+      { ch: '数学III+C 第4章', title: '定积分与偶奇性（p.196—219）', focus: '定积分换元上下限转换与定积分表示函数', points: ['定积分换元必须同步改上下限；对称区间 [-a,a] 善用奇偶函数化简'] },
+      { ch: '数学III+C 第5章', title: '积分应用（p.220—249）', focus: '曲线围成面积、旋转体体积与弧长', points: ['绕x轴旋转体体积 V=π∫y²dx；参数方程面积转化上下限与dx=x\'(t)dt'] },
+      { ch: '数学III+C 第7章', title: '二次曲线与极坐标（p.298—359）', focus: '跳过第6章行列！学二次曲线与参数极坐标', points: ['抛物线焦点准线、椭圆与双曲线焦距离心率；极坐标 x=rcosθ, y=rsinθ 互化'] },
+      { ch: '数学III+C 第8章', title: '確率分布（p.360—396）', focus: '条件概率、二项分布、期望方差与正态分布', points: ['E(aX+b)=aE(X)+b，V(aX+b)=a²V(X)；二项分布 B(n,p) 均值 np、方差 npq'] },
+      { ch: '第12周 考纲补漏', title: '青本《数学I+A》整数の性質（1—2星）', focus: '约数倍数、辗转相除法、不定方程与同余', points: ['辗转相除法（ユークリッドの互除法）解一次不定方程 ax+by=1；n进制转换与整除特征'] },
+      { ch: '第12周 考纲补漏', title: '複素数平面（极形式与几何应用）', focus: '极形式、棣莫弗定理、旋转缩放与图形轨迹', points: ['极形式 z=r(cosθ+isinθ)；棣莫弗定理 z^n=r^n(cosnθ+isinnθ)；乘以 cisθ 表示逆时针旋转θ'] },
+      { ch: '第13—15周 冲刺', title: '《实战问题集 数学Course2》+ EJU真题', focus: '每日1—2单元限时刷题+80分钟完整模考', points: ['适应EJU填空题引导思路，训练80分钟内涂卡与取舍节奏'] }
+    ];
+
+    const PHYSICS_LESSONS = [
+      { ch: '物理 第1编 第1章', title: '1节 運動の表し方（p.12—31）', focus: '位移与路程、相对速度、v-t图像与匀变速三大公式',
+        points: ['v-t 图像斜率 = 加速度 a，与时间轴围成面积 = 位移 x', '相对速度公式：v_AB = v_B - v_A（看谁减谁，统一正方向）', '匀变速三大公式熟练互推，注意矢量正负号'] },
+      { ch: '物理 第1编 第1章', title: '2—3节 落体与平面抛体（p.32—49）', focus: '自由落体、竖直上抛、平抛与斜抛运动的分解',
+        points: ['抛体运动拆分为“水平匀速 + 竖直匀变速”，两方向时间 t 相同', '斜抛最高点 v_y=0，射程最大角 45°；斜面抛体可沿斜面/垂直斜面建系'] },
+      { ch: '物理 第1编 第2章', title: '1—2节 力の性質与運動法則（p.55—70）', focus: '力的合成与分解、平衡力与作用反作用、牛顿第二定律',
+        points: ['受力分析顺序：重力 → 接触力（弹力、摩擦力、拉力）→ 惯性力（非惯性系）', '区分“二力平衡（同物体）”与“作用反作用（异物体）”', '列运动方程 ma = F_合 必须先画正方向箭头'] },
+      { ch: '物理 第1编 第2章', title: '3节 いろいろな力（p.71—91）', focus: '重力、弹力、摩擦力、浮力及连接体加速度求解',
+        points: ['静摩擦力由平衡方程求，滑动摩擦力 f=μN；浮力 F=ρVg', '滑轮连接体先整体求加速度，再隔离求绳拉力 T'] },
+      { ch: '物理 第1编 第2章', title: '4节 剛体力のつり合い（p.92—103）', focus: '力矩计算、刚体平衡条件与重心（EJU高频考点）',
+        points: ['刚体平衡三方程：ΣFx=0、ΣFy=0、ΣM=0（选未知力最多的交点作支点最省事）', '力矩 M = F·l（l 为支点到力作用线的垂直距离）；斜靠墙木棒倾倒临界条件'] },
+      { ch: '物理 第1编 第3章', title: '1—2节 仕事と力学的エネルギー（p.108—125）', focus: '功与功率、机械能守恒条件及非保守力做功',
+        points: ['动能定理 ΔK = W_合；只有重力与弹力做功时机械能守恒', '有摩擦力做功时：E_末 - E_初 = W_非保守力（直接用能量变化量列式最稳）'] },
+      { ch: '物理 第1编 第3章', title: '3—4节 運動量と力積（p.126—136）', focus: '动量定理、动量守恒与恢复系数碰撞题',
+        points: ['冲量 I = FΔt = Δp（矢量！一维碰撞必标正方向）', '恢复系数 e = -(v₁\'-v₂\')/(v₁-v₂)，e=1 弹性碰撞动能守恒，e=0 完全非弹性共速'] },
+      { ch: '物理 第1编 第4章', title: '1节 等速円運動（p.142—150）', focus: '角速度、向心加速度、惯性力与离心力视角',
+        points: ['v=rω，向心加速度 a=rω²=v²/r；竖直面圆周最高点绳/轨道临界速度 √(gR)', '随圆盘旋转的观察者引入离心力 mrω²，把动力学转成静力平衡更好解'] },
+      { ch: '物理 第1编 第4章', title: '2节 単振動（p.151—158）', focus: '简谐振动回复力、周期公式、单摆与弹簧振子能量',
+        points: ['找振动中心（合力为0处），列 F=-Kx 立即得 ω=√(K/m)、T=2π√(m/K)', '最大速度 v_max=Aω 在中心处，最大加速度 a_max=Aω² 在两端'] },
+      { ch: '物理 第1编 第4章', title: '3节 万有引力（p.159—164）', focus: '开普勒定律、万有引力势能与第一宇宙速度',
+        points: ['GM=gR² 黄金代换；万有引力势能 U=-GMm/r（无穷远为0）', '椭圆轨道用“机械能守恒 + 开普勒第二定律 r₁v₁=r₂v₂”联立'] },
+      { ch: '物理 第1编 复盘', title: '力学专题综合复盘', focus: '重做前10次课装订本错题，集中对比能量法与动量法', points: ['涉及时间用动量定理，涉及位移用动能定理，碰撞爆发用动量守恒'] },
+      { ch: '物理 第1编 检验', title: '力学收尾自测', focus: '做《实战问题集》力学基础题检验，对照旺文社《物理公式106》', points: ['限时做《实战问题集》力学基础题，检查日语力学词汇读题速度'] },
+      { ch: '物理 第2编 第1章', title: '热与物质变化（p.178—194）', focus: '比热、热平衡与潜热计算', points: ['Q=mcΔT，相变潜热 Q=mL；热平衡列“高温放热=低温吸热”'] },
+      { ch: '物理 第2编 第2章', title: '理想气体与分子运动论（p.197—207）', focus: '状态方程 pV=nRT、气体分子平均动能', points: ['单原子理想气体内能 U=3/2·nRT；分子平均动能仅取决于绝对温度 T'] },
+      { ch: '物理 第2编 第3章', title: '热力学第一定律（p.210—212）', focus: '内能变化、做功与吸放热正负号规定', points: ['日本教材常写 Q = ΔU + W_外（气体对外做功为正）或 ΔU = Q + W_入，切记统一符号'] },
+      { ch: '物理 第2编 第3章', title: '四大气体变化过程（p.213—220）', focus: '等容、等压、等温与绝热过程 p-V 图面积做功', points: ['等容 W=0；等压 W=pΔV；等温 ΔU=0；绝热 Q=0 且泊松方程 pV^γ=const'] },
+      { ch: '物理 第3编 第1章', title: '波的表达与图像（p.234—244）', focus: 'y-x图与y-t图相互转换（高频易错）', points: ['波速 v=fλ；由 y-x 图判质点下一刻振动方向用“微小平移法”'] },
+      { ch: '物理 第3编 第1章', title: '波的叠加与驻波（p.245—253）', focus: '固定端/自由端反射、驻波节腹位置计算', points: ['固定端反射相位反转 π（波形上下翻转再左右翻），自由端不反转；相邻节距 λ/2'] },
+      { ch: '物理 第3编 第2章', title: '声波与弦气柱共鸣（p.257—268）', focus: '弦固有振动与闭管/开管共鸣频率', points: ['闭管开口为腹、闭口为节，只出奇数倍频；注意管口修正 Δl'] },
+      { ch: '物理 第3编 第2章', title: '多普勒效应（p.269—276）', focus: '波源/观察者移动与斜向多普勒公式', points: ['f\' = f·(V - v_o)/(V - v_s)，方向一律按“波源指向观察者为正”；风速直接加减到声速 V'] },
+      { ch: '物理 第3编 第3章', title: '光的反射折射与透镜（p.281—293）', focus: '全反射临界角、凹凸透镜成像公式', points: ['斯涅尔定律 n₁sinθ₁=n₂sinθ₂；透镜公式 1/a + 1/b = 1/f（凹透镜 f<0，虚像 b<0）'] },
+      { ch: '物理 第3编 第3章', title: '杨氏双缝干涉（p.294—299）', focus: '光程差计算、明暗条纹间距', points: ['条纹间距 Δx = Lλ/d；插入厚度t折射率n玻璃片等效光程增加 (n-1)t'] },
+      { ch: '物理 第3编 第3章', title: '薄膜干涉与光栅（p.300—304）', focus: '半波损失判断与衍射光栅', points: ['光从光疏射向光密界面反射有半波损失（明暗条件互换）；光栅 dsinθ=mλ'] },
+      { ch: '物理 第4编 第1章', title: '库仑定律与电场（p.316—327）', focus: '点电荷场强叠加与高斯定理直观理解', points: ['E=kQ/r² 矢量叠加；高斯定律穿出封闭面电场线条数 = 4πkQ'] },
+      { ch: '物理 第4编 第1章', title: '电势与静电能（p.328—338）', focus: '等势面、电场力做功与点电荷电势公式', points: ['电势 V=kQ/r 是标量直接代数相加；电场力做功 W = q(V_初 - V_末)'] },
+      { ch: '物理 第4编 第1章', title: '导体与电介质（p.339—348）', focus: '静电感应、静电屏蔽与接地电势归零', points: ['静电平衡导体内部场强为0、全身等势；接地仅代表电势 V=0，不代表电荷为0'] },
+      { ch: '物理 第4编 第2章', title: '平行板电容器（p.353—365）', focus: '电容串并联、断开/接通电源插入介质对比', points: ['C=εS/d；接通电源 V 不变，断开电源孤立极板 Q 总和守恒；能量 U=1/2·CV²'] },
+      { ch: '物理 第4编 第2章', title: '直流电路与电桥（p.366—376）', focus: '基尔霍夫定律、惠斯通电桥与非欧姆元件', points: ['基尔霍夫节点电流和=0、回路电势升降和=0；非线性灯泡画负载线求交点'] },
+      { ch: '物理 第4编 第3章', title: '电流磁场与安培力（p.386—399）', focus: '右手螺旋定则、平行导轨受安培力', points: ['直导线 H=I/(2πr)、螺线管 H=nI；安培力 F=IBLsinθ 用左手定则'] },
+      { ch: '物理 第4编 第3章', title: '洛伦兹力与质谱仪（p.400—409）', focus: '带电粒子在磁场圆周运动半径与周期', points: ['r=mv/(qB)，T=2πm/(qB)（周期与速度无关）；速度选择器 qE=qvB'] },
+      { ch: '物理 第4编 第4章', title: '法拉第电磁感应（p.413—423）', focus: '楞次定律与导体棒切割磁感线综合力学题', points: ['V=vBL，楞次定律“增反减同”；导体棒终态匀速条件为安培力平衡重力分力'] },
+      { ch: '物理 第4编 第4章', title: '自感互感与交流电（p.424—433）', focus: '自感电动势、交流有效值与RLC相位', points: ['有效值 = 最大值/√2；电感电压超前电流 π/2，电容滞后 π/2'] },
+      { ch: '物理 第4编 第4章', title: 'RLC振荡与电磁波（p.434—439）', focus: '共振频率与电磁波谱', points: ['共振频率 f₀ = 1/(2π√(LC))，阻抗最小电流最大'] },
+      { ch: '物理 第5编 第1章', title: '电子比荷与光电效应（p.452—457）', focus: '汤姆孙实验、密立根油滴与光电效应方程', points: ['最大初动能 K_max = hν - W = eV₀（遏止电压仅由入射光频率决定，与光强无关）'] },
+      { ch: '物理 第5编 第2章', title: '康普顿散射与玻尔模型（p.459—474）', focus: '光子动量、物质波与氢原子能级跃迁', points: ['光子动量 p=h/λ；玻尔量子条件 2πr=nλ；能级 E_n = -13.6/n² eV'] },
+      { ch: '物理 第5编 第3-4章', title: '原子核衰变与质能方程（p.477—494）', focus: 'α/β衰变、半衰期计算与核反应结合能', points: ['质量数与核电荷数双守恒；N=N₀(1/2)^(t/T)；ΔE=Δmc²'] },
+      { ch: '物理 第13—15周', title: '《实战问题集 物理》+ EJU历年真题', focus: '3月集中限时刷完实战问题集与历年真题', points: ['全真演练理科80分钟两科时间分配，4月赴日再启封《2026物理重要问题集》'] }
+    ];
+
+    const CHEMISTRY_LESSONS = [
+      { ch: '化学 第1编 第2章', title: '1—2节 物质分离与原子结构（p.16—31）', focus: '混合物分离方法、电子排布与元素周期律',
+        points: ['区分蒸馏、分馏、萃取、再结晶、色谱法的适用场景', 'K/L/M/N 电子层排布与电离能、电子亲和力、原子半径周期律'] },
+      { ch: '化学 第1编 第2章', title: '3节 化学键与物质分类（p.32—45）', focus: '离子键、共价键、分子构成与物质分类',
+        points: ['离子键、共价键、配位键与金属键本质区别', '电子式与结构式书写，判断极性键与极性分子'] },
+      { ch: '化学 第1编 第3章', title: '1—2节 物质的量与摩尔浓度（p.47—57）', focus: 'mol换算与摩尔浓度（计算核心）',
+        points: ['mol 是桥梁：质量÷M = 粒子数÷N_A = 标况体积÷22.4 = c·V', '质量分数与摩尔浓度互算公式 c = 1000ρw / M'] },
+      { ch: '化学 第1编 第3章', title: '3节 化学反应式定量计算（p.58—67）', focus: '配平、过量判断与定量关系计算',
+        points: ['双反应物均给量时，务必先用系数比判断过量（不足量决定产物）', '差量法处理固体增重或气体体积变化题'] },
+      { ch: '化学 第5编 第1章', title: '1—2节 离子与共价晶体（p.280—289）', focus: 'NaCl/CsCl型配位数计算与共价晶体结构',
+        points: ['NaCl型配位数6、晶胞含4个NaCl；CsCl型配位数8、含1个CsCl', '金刚石、SiO₂、石墨结构与导电性差异'] },
+      { ch: '化学 第5编 第1章', title: '3—4节 分子极性与金属晶体（p.290—299）', focus: '氢键沸点异常、金属晶体晶胞密度计算',
+        points: ['HF、H₂O、NH₃因氢键沸点反常升高', '体心立方(2个,填充率68%)、面心立方(4个,74%)晶胞密度 ρ = nM/(N_A·a³)'] },
+      { ch: '化学 第5编 第2章', title: '1—2节 物质三态与相图（p.301—309）', focus: '三态变化、相图与蒸气压曲线',
+        points: ['水相图固液线斜率为负（加压熔点降低），CO₂斜率为正', '饱和蒸气压等于外界大气压时发生沸腾'] },
+      { ch: '化学 第5编 第3章', title: '1—3节 气体定律与分压（p.311—328）', focus: '理想气体状态方程、实际气体偏差与分压',
+        points: ['高温低压下实际气体最接近理想气体；道尔顿分压 p_i = x_i·P_总', '排水集气务必减去该温度下水的饱和蒸气压'] },
+      { ch: '化学 第5编 第4章', title: '1节 溶解度与亨利定律（p.331—339）', focus: '固体溶解度与析出晶体质量计算、亨利定律',
+        points: ['带结晶水晶体（如CuSO₄·5H₂O）析出计算必须设析出晶体质量为x，扣除结晶水', '难溶气体溶解物质的量与分压成正比，溶解体积与压强无关'] },
+      { ch: '化学 第5编 第4章', title: '2—3节 稀溶液性质与胶体（p.340—353）', focus: '沸点升高、凝固点降低、渗透压与胶体',
+        points: ['依数性 ΔT = K·m·i（电解质乘以电离粒子数 i！）；渗透压 ΠV = nRT', '区分亲水胶体盐析（需大量电解质）与疏水胶体聚沉（少量高价离子）'] },
+      { ch: '化学 模块一复盘', title: '理论化学基础综合清零', focus: '重做前10次课装订本错题，清零晶胞与气体计算', points: ['手算复盘晶胞密度、结晶水析出与混合气体分压三大计算套路'] },
+      { ch: '化学 第2编 第1章', title: '化学反应与热（p.74—86）', focus: '赫斯定律与生成热，旧版+Q对应新版ΔH=-Q', points: ['旧版放热 +Q ⇔ 新考纲 ΔH = -Q；利用生成热算反应热：ΔH = Σ生成物 - Σ反应物'] },
+      { ch: '化学 第2编 第2章', title: '酸碱定义与pH计算（p.88—100）', focus: '电离度、水的离子积与强弱酸碱pH求法', points: ['强酸极度稀释需考虑水电离；弱酸 [H⁺]=cα=√(cKa)'] },
+      { ch: '化学 第2编 第2章', title: '中和滴定与盐类水解（p.101—113）', focus: '中和滴定曲线、指示剂选择与逆滴定', points: ['强酸滴弱碱选甲基橙，强碱滴弱酸选酚酞；二步滴定碳酸钠图像'] },
+      { ch: '化学 第2编 第3章', title: '氧化还原反应（p.115—125）', focus: '氧化数判断、半反应法配平与高锰酸钾滴定', points: ['半反应法配平四步：配主原子 → 补H₂O配O → 补H⁺配H → 补e⁻配电荷'] },
+      { ch: '化学 第2编 第4章', title: '原电池与铅蓄电池（p.127—135）', focus: '金属活动性、丹尼尔电池与燃料电池', points: ['负极失电子氧化，正极得电子还原；铅蓄电池两极均生成PbSO₄质量皆增'] },
+      { ch: '化学 第2编 第4章', title: '电解池与法拉第计算（p.136—143）', focus: '电极产物顺序与法拉第定量计算', points: ['阳极先看是否为活性金属(Cu/Ag等)，再看阴离子放电顺序；n(e⁻)=It/96500'] },
+      { ch: '化学 第6编 第1章', title: '反应速率与化学平衡（p.358—371）', focus: '速率方程、平衡常数Kc/Kp与勒夏特列移动', points: ['平衡常数 K 仅受温度影响；催化剂只加快正逆速率，不改变平衡位置'] },
+      { ch: '化学 第6编 第2章', title: '电离平衡、缓冲液与溶度积（p.372—385）', focus: '醋酸电离、缓冲溶液pH与Ksp沉淀判断', points: ['缓冲溶液 [H⁺]=Ka·(n_酸/n_盐)；离子积 Q>Ksp 生成沉淀'] },
+      { ch: '化学 模块二检验', title: '反应与平衡专题自测', focus: '抽做《实战问题集》理论与平衡基础题', points: ['集中自测滴定曲线、电解电极式与平衡常数计算'] },
+      { ch: '化学 第3编 第1章', title: '非金属：氢/卤素/氧硫（p.150—165）', focus: '氯气、漂白粉、浓硫酸特性与SO2性质', points: ['AgF溶于水、AgCl白、AgBr淡黄、AgI黄；SO₂通入H₂S作氧化剂析出硫'] },
+      { ch: '化学 第3编 第1章', title: '非金属：氮磷/碳硅（p.166—179）', focus: '氨气喷泉、奥斯特瓦尔德法、硝酸与硅酸盐', points: ['氨气制硝酸三步反应；SiO₂只与HF反应生成SiF₄'] },
+      { ch: '化学 第3编 第2章', title: '金属：碱金属与碱土金属（p.182—190）', focus: '索尔维制碱法、焰色反应与钙化合物', points: ['焰色：Li红、Na黄、K紫、Cu绿、Ca橙红、Ba黄绿'] },
+      { ch: '化学 第3编 第2章', title: '金属：两性金属铝与锌（p.191—196）', focus: 'Al与酸碱反应、铝热反应与两性氢氧化物', points: ['Al、Zn、Sn、Pb 四大两性金属；Al(OH)₃溶于强碱不溶于过量氨水'] },
+      { ch: '化学 第3编 第2章', title: '金属：铁铜银与铬锰（p.197—204）', focus: 'Fe2+/Fe3+检验、铜与硝酸、铬酸重铬酸', points: ['Fe³⁺遇KSCN血红；CrO₄²⁻(黄)在酸性下转Cr₂O₇²⁻(橙)'] },
+      { ch: '化学 第3编 第2章', title: '3节 金属离子系统分离（p.205—208）', focus: 'HCl、H2S、NH3沉淀分离全流程图手画默写', points: ['背熟五大组沉淀顺序，合书完整默画一张离子分离树状图'] },
+      { ch: '化学 模块三检验', title: '无机化学沉淀与转化复盘', focus: '用旺文社《无机化学要点》遮盖右侧自测', points: ['重点抽查沉淀颜色、配离子氨水溶解性及气体制备干燥剂'] },
+      { ch: '化学 第4编 第1章', title: '烷烃烯烃炔烃（p.216—240，上）', focus: '命名与同分异构体书写、加成与顺反异构', points: ['马尔科夫尼科夫规则；顺反异构要求双键两端碳各连不同基团'] },
+      { ch: '化学 第4编 第1章', title: '烃类综合与检验（p.216—240，下）', focus: '乙烯乙炔制备及不饱和烃鉴别', points: ['浓硫酸170℃脱水制乙烯、140℃制乙醚；电石加水制乙炔'] },
+      { ch: '化学 第4编 第2章', title: '醇酚醚与醛酮（p.242—249）', focus: '醇氧化脱水、银镜反应与碘仿反应', points: ['碘仿反应（生成黄色CHI₃沉淀）识别结构：CH₃-CO- 或 CH₃-CH(OH)-'] },
+      { ch: '化学 第4编 第2章', title: '羧酸、酯与油脂（p.250—255）', focus: '酯化反应、皂化反应与油脂碘值', points: ['甲酸既含羧基又含醛基能发生银镜反应；皂化值与碘值计算公式'] },
+      { ch: '化学 第4编 第3章', title: '芳香族化合物（p.257—265）', focus: '苯环取代、苯酚酸性强弱对比与重氮化', points: ['酸性强弱：磺酸 > 羧酸 > 碳酸 > 苯酚 > 碳酸氢根（苯酚钠通CO₂只生成NaHCO₃）'] },
+      { ch: '化学 第4编 第3章', title: '芳香族分离与水杨酸（p.266—270）', focus: '酸碱分液漏斗分离流程与阿司匹林合成', points: ['乙醚层依次用 HCl(除苯胺) → NaHCO₃(除羧酸) → NaOH(除苯酚) 分离'] },
+      { ch: '化学 第4编 第3章', title: '有机元素分析与结构推导（p.271—274）', focus: '燃烧法求实验式、不饱和度与未知物推导', points: ['先过CaCl₂吸H₂O，再过碱石灰吸CO₂；结合不饱和度与酯水解产物推结构'] },
+      { ch: '化学 第7编 第1章', title: '糖类与氨基酸蛋白质（p.390—412）', focus: '糖还原性、氨基酸等电点与显色反应', points: ['蔗糖是非还原糖；双缩脲反应检肽键、黄色蛋白反应检苯环'] },
+      { ch: '化学 第7编 第2-3章', title: '纤维与合成高分子（p.418—441精选）', focus: '尼龙66、PET、酚醛树脂与合成橡胶', points: ['区分加聚与缩聚单体推导；配旺文社《有机要点》速背片假名命名'] },
+      { ch: '化学 第13—15周', title: '《实战问题集 化学》+ EJU历年真题', focus: '3月集中刷完实战问题集，攻克片假名命名', points: ['适应日语有机/无机物质命名，4月赴日再启封《2026化学重要问题集》'] }
+    ];
+
+    const JAPANESE_LESSONS = [
+      { phase: 'N2补漏 W1', title: '《考前对策》语法W1 D1-2 + 词汇W1 D1-2', focus: '1000题词汇40题 + 考前对策听力W1 D1 +《速攻・聴解》2题精听',
+        points: ['N2核心语法：〜際に / 〜にあたって / 〜最中に（时间节点辨析，翻《文のルール》对比接续）', '1000题汉字读音注意促音、浊音与长短音，错题打【音】标签入错题本', '听力执行“三遍精听法”：做题记关键词 → 盲听卡壳句 → 对原文标连读并原速跟读2遍'] },
+      { phase: 'N2补漏 W1', title: '《考前对策》语法W1 D3-4 + 汉字W1 D1-2', focus: '1000题文法40题 + 考前对策听力W1 D2 +《速攻・聴解》2题精听',
+        points: ['N2核心语法：〜うちに / 〜ついでに / 〜たとたん（瞬间变化与顺带动作）', '《考前对策汉字》按偏旁和音读规律成组记，不要孤立死背单个汉字', '文法错题用10字以内自造日语短句，能造对才算进脑子'] },
+      { phase: 'N2补漏 W1', title: '《考前对策》语法W1 D5-6 + 词汇W1 D3-4', focus: '1000题词汇40题 + 考前对策听力W1 D3 +《速攻・聴解》2题精听',
+        points: ['N2核心语法：〜ばかりに / 〜せいで / 〜おかげで（因果语气正负区别）', '睡前15分钟只复听今天《速攻・聴解》那2道音频，不听新题'] },
+      { phase: 'N2补漏 W1', title: '《考前对策》语法W2 D1-2 + 汉字W1 D3-4', focus: '1000题文法40题 + 考前对策听力W1 D4 +《速攻・聴解》2题精听',
+        points: ['N2核心语法：〜にわたって / 〜を通じて / 〜にかけて（范围与持续时间）', '区分自动词与他动词常见配对，遇N3基础词卡壳可顺手翻绿宝书'] },
+      { phase: 'N2补漏 W1', title: '《考前对策》语法W2 D3-4 + 词汇W1 D5-6', focus: '1000题词汇40题 + 考前对策听力W1 D5 +《速攻・聴解》2题精听',
+        points: ['N2核心语法：〜に伴って / 〜につれて / 〜にしたがって（伴随变化辨析）', '复盘本周听解漏听的转折词：ところが、にもかかわらず、むしろ'] },
+      { phase: 'N2补漏 W2', title: '《考前对策》语法W2 D5-6 + 汉字W1 D5-6', focus: '1000题文法40题 + 考前对策听力W2 D1 +《速攻・聴解》2题精听',
+        points: ['N2核心语法：〜に応じて / 〜に沿って / 〜をもとに（基准与依据）', '重点关注外来语片假名在日常校园场景中的高频含义'] },
+      ...Array.from({ length: 14 }, (_, idx) => {
+        const w = Math.floor((idx + 6) / 5) + 1;
+        const isOdd = idx % 2 === 0;
+        return {
+          phase: `N2补漏 W${Math.min(4, w)}`,
+          title: `《考前对策》语法W${Math.min(8, Math.floor(idx / 2) + 3)} + ${isOdd ? '词汇' : '汉字'}核心单元`,
+          focus: `1000题${isOdd ? '词汇' : '文法'}40—50题 + 考前对策听力1小节 +《速攻・聴解》2题精听`,
+          points: [
+            '《考前对策》按日打卡，遇到近义句型立刻翻《文のルール N2》看细讲对比',
+            '《红蓝宝书1000题》错题按【音】【语】【听】三类极简记入合并本正面',
+            '坚持每天2题《速攻・聴解》三遍精听+跟读，第4周末累计打通前45题'
+          ]
+        };
+      }),
+      ...Array.from({ length: 42 }, (_, idx) => {
+        const w = Math.floor(idx / 6) + 5;
+        const d = (idx % 6) + 1;
+        if (w <= 7) {
+          return {
+            phase: `EJU主力 W${w}`,
+            title: `《速攻・読解》3题 +《聴読解》3题 +《聴解》2题`,
+            focus: d === 6 ? '周末写《速攻・記述》2篇（400—500字），三遍精听+红笔划依据句' : '限时刷题+先扫图表差异，睡前15分钟复听今日音频',
+            points: ['読解严格限时（平均<2分钟/题），红笔在原文划出正确答案依据句', '聴読解利用音频前几秒圈出选项图表差异点（坐标轴、峰值、箭头）', '記述固化三段式：明确立场 → 两分论点加例证 → 让步总结，零低级语法错']
+          };
+        }
+        if (w <= 11) {
+          return {
+            phase: `EJU收尾 W${w}`,
+            title: `《速攻》四册收尾、错题二刷盲听与综合自测`,
+            focus: d === 6 ? '整理万能论证句型并定稿个人记述模板' : '重刷超时读解与图表定位失误题，二刷《聴解》错题盲听',
+            points: ['二刷《聴解編》错题盲听并尝试原速无稿复述核心主旨', '周日保留20分钟翻看N2错题本防遗忘，5月下旬再启封《N2全真模拟试题》']
+          };
+        }
+        return {
+          phase: `EJU模考 W${w}`,
+          title: `EJU日语历年真题全真限时模考与逐题精析`,
+          focus: '每周2套完整真题限时模考，完全模拟考场配速',
+          points: ['严格按EJU实考时间（记述30分+读解40分+听读解/听解55分）模考', '复盘失分大题，衔接4月赴日语言学校与6月早庆唯一窗口']
+        };
+      })
+    ];
+
+    // 全新重构的【机考导向】托福每日计划（词汇 + 电脑端机考阅读/听力 + 电脑写作盲打/口语录音）
+    const TOEFL_LESSONS = Array.from({ length: 90 }, (_, idx) => {
+      const n = idx + 1;
+      const dowCycle = idx % 6; // 0,2,4 -> 屏幕阅读+电脑盲打写作; 1,3,5 -> 电脑听力速记+电脑口语录音
+      if (n <= 45) {
+        const revs = [n - 1, n - 2, n - 4, n - 7].filter(x => x >= 1);
+        const revText = revs.length ? `复习 List ${revs.join(', ')} 标星词` : '首日建立打星习惯（1秒想不出打星）';
+        if (dowCycle % 2 === 0) {
+          return {
+            phase: '阶段一·词汇+电脑机考重启',
+            title: `List ${n} 听音辨词 + 电脑屏幕速读 + 盲打写作`,
+            focus: `${revText}｜电脑端限时读1篇学术短文 + 15分钟电脑盲打句子/段落构建`,
+            points: [
+              '【词汇·30分】遮住中文看英文，1秒想不出立刻打星；电脑播放配套音频听音辨词，消灭“眼熟耳生”',
+              '【电脑阅读·25分】在电脑屏幕全屏阅读1篇英文学术短文（如ETS官网样题/科普长文），训练视线不回读，记下3对同义替换词',
+              '【电脑写作·20分】打开空白文档关闭自动拼写纠错，限时15分钟练习2026新托福“句子构建 / 学术讨论回复”，练出25词/分钟以上盲打手感'
+            ],
+            steps: [
+              `新背 List ${n} 并用电脑音频过一遍发音`,
+              revs.length ? `快速过筛 List ${revs.join(', ')} 标星生词` : '熟悉1秒打星法，不抄写拼写',
+              '电脑屏幕限时精读1篇短文，摘录3组同义替换对进合并本背面',
+              '电脑关闭拼写提示盲打练习15分钟（写满100—150词并自查语法）'
+            ]
+          };
+        }
+        return {
+          phase: '阶段一·词汇+电脑机考重启',
+          title: `List ${n} 听音辨词 + 电脑学术盲听 + 录音口语`,
+          focus: `${revText}｜电脑端盲听1段讲座/对话并速记 + 电脑录音自测口语2题`,
+          points: [
+            '【词汇·30分】新背+艾宾浩斯1/2/4/7天复习标星词，全程跟读音频纠连读',
+            '【电脑听力·25分】电脑播放1段校园对话或TED-Ed/官方学术短讲座（不看字幕），纸面用缩写记结构（转折词 but/however、举例 for instance），随后1.1x倍速影子跟读',
+            '【电脑口语·20分】用电脑自带录音机模拟2026新制口语（听音复述 Listen & Repeat + 限时45秒主题回答），录完回听标出卡顿与时态错误'
+          ],
+          steps: [
+            `新背 List ${n} 并配合电脑音频听音辨词`,
+            revs.length ? `快速过筛 List ${revs.join(', ')} 标星生词` : '建立星标词复习节奏',
+            '电脑盲听1段学术对话/短讲座，纸面速记笔记并跟读卡壳段',
+            '电脑录音口语自测2题，回听修正至少2处卡顿或语法错'
+          ]
+        };
+      }
+      if (n <= 69) {
+        const start = ((n - 46) * 2) % 45 + 1;
+        const isRW = dowCycle % 2 === 0;
+        return {
+          phase: '阶段二·2026新制机考分项专项',
+          title: isRW
+            ? `标星词速刷(List ${start}-${Math.min(45,start+2)}) + 自适应阅读机考 + 邮件/讨论写作`
+            : `标星词速刷(List ${start}-${Math.min(45,start+2)}) + 自适应听力机考 + 面试口语录音`,
+          focus: isRW
+            ? '电脑端限时刷2026新托福阅读模块 + 限时10分钟盲打1篇学术讨论写作'
+            : '电脑端连刷对话与学术讲座 + 电脑模拟听音复述与虚拟面试录音',
+          points: [
+            '2026新托福采用“阅读→听力→写作→口说”新顺序，阅读与听力均为多阶段自适应（前段正确率直接决定后段难度上限）',
+            '电脑做题严禁鼠标乱划或分心切屏，全程模拟真实考场界面与倒计时压力',
+            '写作练熟“立场→理由+具体例子→回扣”零拼写错盲打模板；口语重点练流利度与清晰重音'
+          ],
+          steps: [
+            `20分钟速刷 List ${start}—${Math.min(45, start + 2)} 顽固标星词`,
+            isRW ? '电脑端限时完成1组自适应阅读题并分析同义替换' : '电脑端盲听完成1组对话+讲座并精听错题定位句',
+            isRW ? '电脑关闭拼写检查限时盲打1篇新制写作并复查时态冠词' : '电脑录音完成1套新制口语任务并回听打分'
+          ]
+        };
+      }
+      return {
+        phase: '阶段三·3月首考全真机考冲刺',
+        title: `2026新托福电脑全真模考 / 逐题复盘与弱项清零`,
+        focus: '严格按“阅读→听力→写作→口说”完整机考流程演练，稳保3月首考4.0',
+        points: [
+          '每周在电脑端完成1—2套完整全真机考模考（戴耳机、草稿纸速记、一口气考完不暂停）',
+          '复盘重点：确保第一阶段自适应基础题高准确率，写作零低级拼写错，口语不冷场',
+          '3月首考目标4.0保底；6月EJU考完后7—9月集中冲刺4.5+'
+        ],
+        steps: [
+          '15分钟速览合并本背面高频同义替换对与顽固星标词',
+          '电脑端戴耳机完成全真机考模考或2个薄弱单项限时连刷',
+          '逐题复盘错因并更新错题本，回听口语录音打磨表达'
+        ]
+      };
+    });
+
+    // 为各科生成标准详细学习方法与精细子步骤
+    function getLessonDetails(subj, idx) {
+      const bank = getSubjectBank(subj);
+      const item = bank[idx] || bank[bank.length - 1];
+      const defaultMethods = {
+        math: '前20分钟通读概念并遮住例题解答自己动笔算3—5分钟；中间50分钟手算确认题，错题用索引法记4行入数学错题本；最后20分钟合书在白纸重推核心公式。一轮跳过章末高难题。',
+        physics: '先遮盖例题在草稿纸画受力/轨迹/电路草图并标正方向列原始定律方程；学完翻开旺文社《物理公式106》对应页标日期背日语术语；最后15分钟合书独立推导当天2个核心公式。',
+        chemistry: '理论章节遮盖例题手算到最后一步有效数字；无机与有机每章学完合书手画物质转化网，沉淀颜色做成左右遮盖卡片；晚间复盘翻10分钟旺文社有机/无机小册攻克片假名命名。',
+        japanese: '前4周在学习块三前半段推进《考前对策》+《1000题》（易混语法查《文のルール》），后半段做《速攻・聴解》三遍精听+跟读；第5周起全面定时刷《速攻》四册，睡前15分钟只复听当日音频。',
+        toefl: '全程在电脑前按机考节奏执行：30分钟听音辨词+间隔复习标星词 → 25分钟电脑屏幕阅读或学术盲听速记 → 20分钟电脑关闭拼写检查盲打写作或录音自测口语。'
+      };
+      const defaultSteps = {
+        math: ['通读概念框并记下页边日语数学术语', '白纸遮盖例题解答，亲自动笔手算全部例题', '手算课后基础确认题/类题，错题按索引法记错题本', '最后20分钟合书在草稿纸重推当天核心公式与错例'],
+        physics: ['通读本节物理图像，遮盖例题先画受力/电路草图再列式', '手算对应例题与确认题，错题只画简图+记卡点', '翻旺文社《物理公式106》对应页标日期并默写日语术语', '最后15分钟合书口述或纸面推导本节2个核心公式'],
+        chemistry: ['通读本节原理/反应，遮盖例题亲手算至最终结果', '手画本节核心物质转化网或左右栏沉淀颜色自测卡', '核对确认题，把易混反应条件与计算错因记入化学错题本', '晚间翻旺文社有机/无机小册10分钟巩固日语片假名命名'],
+        japanese: ['完成当天《考前对策》或《速攻》主线定时刷题', '红笔核对依据句/接续，易混语法翻《文のルール》做对比', '完成当日听力三遍精听（盲听→听写卡壳词→对原文原速跟读2遍）', '将错因按【音】【语】【听】简记入合并本正面，睡前复听音频15分'],
+        toefl: item.steps || ['30分钟新背并间隔复习标星词（配合电脑音频）', '25分钟电脑端机考阅读或学术听力盲听速记', '20分钟电脑盲打写作或口语录音回听纠错']
+      };
+      return {
+        ...item,
+        method: item.method || defaultMethods[subj],
+        points: item.points || [item.focus],
+        steps: item.steps || defaultSteps[subj]
+      };
+    }
+
+    // ========================
+    // 2. 日期与动态排期引擎
+    // ========================
+    function parseDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    function formatDate(dt) {
+      return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+    }
+    function addDays(str, delta) {
+      const dt = parseDate(str);
+      dt.setDate(dt.getDate() + delta);
+      return formatDate(dt);
+    }
+    function diffDays(a, b) {
+      return Math.round((parseDate(b) - parseDate(a)) / 86400000);
+    }
+    function addMinsStr(hm, mins) {
+      const [h, m] = hm.split(':').map(Number);
+      const tot = h * 60 + m + mins;
+      return `${String(Math.floor(tot / 60) % 24).padStart(2, '0')}:${String(tot % 60).padStart(2, '0')}`;
+    }
+    const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+    function getDayInfo(dateStr) {
+      const dt = parseDate(dateStr);
+      const dow = dt.getDay();
+      const dayNum = diffDays(PLAN_START, dateStr) + 1;
+      let tier = 4;
+      if (dayNum <= 4) tier = 1;
+      else if (dayNum <= 8) tier = 2;
+      else if (dayNum <= 12) tier = 3;
+      let type = 'badminton';
+      if (dow === 0) type = 'sunday';
+      else if (dow === 3 || dow === 6) type = 'fullday';
+      const tierConfig = {
+        1: { label: '阶梯一', wake: '09:00', phoneOut: '00:15', sleep: '01:00' },
+        2: { label: '阶梯二', wake: '08:30', phoneOut: '23:45', sleep: '00:30' },
+        3: { label: '阶梯三', wake: '08:00', phoneOut: '23:15', sleep: '00:00' },
+        4: { label: '阶梯四(稳定期)', wake: '07:30', phoneOut: '22:45', sleep: '23:30' }
+      }[tier];
+      return { dateStr, dow, weekday: WEEKDAYS[dow], dayNum, tier, type, ...tierConfig };
+    }
+
+    function getValidDatesForSubject(subj) {
+      const meta = SUBJECT_META[subj];
+      const list = [];
+      let cur = meta.start;
+      for (let i = 0; i < 120; i++) {
+        if (meta.days.includes(parseDate(cur).getDay())) list.push(cur);
+        cur = addDays(cur, 1);
+      }
+      return list;
+    }
+    const VALID_DATES_CACHE = {
+      math: getValidDatesForSubject('math'),
+      physics: getValidDatesForSubject('physics'),
+      chemistry: getValidDatesForSubject('chemistry'),
+      japanese: getValidDatesForSubject('japanese'),
+      toefl: getValidDatesForSubject('toefl')
+    };
+
+    function getSubjectBank(subj) {
+      if (subj === 'math') return MATH_LESSONS;
+      if (subj === 'physics') return PHYSICS_LESSONS;
+      if (subj === 'chemistry') return CHEMISTRY_LESSONS;
+      if (subj === 'japanese') return JAPANESE_LESSONS;
+      return TOEFL_LESSONS;
+    }
+
+    function getLessonForDate(subj, dateStr) {
+      const validDates = VALID_DATES_CACHE[subj];
+      const pos = validDates.indexOf(dateStr);
+      if (pos === -1) return null;
+      const offset = state.offsets[subj] || 0;
+      const lessonIdx = pos - offset;
+      const bank = getSubjectBank(subj);
+      if (lessonIdx < 0) return { isBuffer: true, title: '顺延缓冲 / 前置自主复习', focus: '当前课程已顺延，本时段可自由复盘错题本' };
+      if (lessonIdx >= bank.length) return { isBuffer: true, title: '机动冲刺与真题二刷', focus: '主线轮次已完成，进行薄弱章二刷与模考复盘' };
+      return { ...bank[lessonIdx], index: lessonIdx };
+    }
+
+    function getDateForLessonIndex(subj, lessonIdx) {
+      const validDates = VALID_DATES_CACHE[subj];
+      const pos = lessonIdx + (state.offsets[subj] || 0);
+      if (pos < 0 || pos >= validDates.length) return '待定';
+      return validDates[pos];
+    }
+
+    function getTimeBlocksForDate(dateStr) {
+      const info = getDayInfo(dateStr);
+      if (state.travelDays && state.travelDays[dateStr]) {
+        const tNote = state.travelDays[dateStr].note || '外出/旅游';
+        return [
+          { id: 'tr_wake', time: '灵活起床', tag: '外出轻学', title: `行程日（${tNote}）· 放松享受行程，不背重书`, detail: '外出日不排高耗脑数理化演算与机考模考，保留45—60分钟随身保手感' },
+          { id: 'tr_commute', time: '坐车/候车 20分', tag: '随身轻学·理科', title: '翻随身旺文社三小本或手机看错题索引', detail: '快速过《物理公式106》或《有机/无机化学要点》标星页，零负担防遗忘' },
+          { id: 'tr_audio', time: '碎片时间 20分', tag: '耳机轻学·外语', title: '听托福《45天突破版》音频 + 复听日语《速攻》旧音频', detail: '纯磨耳朵保持听觉敏锐度，不要求做新题或记笔记' },
+          { id: 'tr_night', time: '酒店睡前 15分', tag: '睡前轻学·词汇', title: '快速过筛2个托福旧List标星词 + 1页《考前对策》词汇', detail: '用1秒反应法速览即可，早点休息保证次日精力' },
+          { id: 'tr_sleep', time: `${info.phoneOut}—${info.sleep}`, tag: '睡眠保底', title: '尽量保持作息不大幅后移，安心入睡', detail: '避免熬夜刷手机，返程后无缝切回正常备考节律' }
+        ];
+      }
+      const mathTask = getLessonForDate('math', dateStr);
+      const sciSubj = (info.dow === 1 || info.dow === 3 || info.dow === 5) ? 'physics' : ((info.dow === 2 || info.dow === 4 || info.dow === 6) ? 'chemistry' : null);
+      const sciTask = sciSubj ? getLessonForDate(sciSubj, dateStr) : null;
+      const jpTask = getLessonForDate('japanese', dateStr);
+      const toeflTask = getLessonForDate('toefl', dateStr);
+
+      if (info.type === 'sunday') {
+        const sundayTasks = state.sundayBacklog.filter(x => x.targetSunday === dateStr);
+        return [
+          { id: 'wake', time: `${info.wake}—${addMinsStr(info.wake, 45)}`, tag: '生活', title: '起床拉窗帘见光、吃早饭（醒后不摸手机）', detail: '保底8小时睡眠，唤醒生物钟' },
+          { id: 'sun_review', time: info.tier <= 2 ? '09:15—11:45' : '08:30—11:00', tag: '周日清零', subj: 'review', title: '本周各科错题重做 + 旺文社三小本/N2错题复盘', detail: sundayTasks.length ? `含 ${sundayTasks.length} 项顺延补漏任务，请在下方清单逐一划销` : '合书重做本周装订本错题，勾满3次彻底划掉' },
+          { id: 'sun_lunch', time: '12:00—14:00', tag: '休息', title: '午饭与自由放松', detail: '恢复精力，处理一周杂事' },
+          { id: 'sun_rest', time: '14:00—16:30', tag: '休息', title: '彻底休息与整理球包装备', detail: '周日下午不排硬性刷题任务' },
+          { id: 'sun_ball', time: '17:00—22:00', tag: '运动', title: '固定打球与往返通勤', detail: '尽情打球释放压力' },
+          { id: 'sun_bath', time: '22:00—22:45', tag: '生活', title: '回家洗澡（30—40分钟）与拉伸放松', detail: '拉伸缓解疲劳' },
+          { id: 'sun_sleep', time: `${info.phoneOut}—${info.sleep}`, tag: '睡眠', title: `手机放卧室外充电，${info.sleep}准时熄灯`, detail: '绝对禁止躺在床上补熬夜任务' }
+        ];
+      }
+
+      const b1Time = info.tier === 1 ? '09:45—11:30' : info.tier === 2 ? '09:15—11:00' : info.tier === 3 ? '08:45—10:30' : '08:15—10:00';
+      const b2Time = info.tier === 1 ? '14:30—16:15' : info.tier === 2 ? '11:15—12:15' : info.tier === 3 ? '10:45—12:15' : '10:15—12:00';
+      const b3Time = info.tier === 1 ? '11:30—12:30' : info.tier === 2 ? '14:15—16:00' : info.tier === 3 ? '14:15—16:00' : '14:00—15:45';
+      const b4Time = info.tier === 1 ? '16:30—17:30' : info.tier <= 3 ? '16:15—17:30' : '16:00—17:30';
+      const lunchTime = info.tier === 1 ? '12:30—14:30' : info.tier <= 3 ? '12:15—14:15' : '12:00—14:00';
+
+      const sciLabel = sciSubj === 'physics' ? '物理' : '化学';
+      const sciBlock = { id: 'b2_sci', time: b2Time, tag: `${info.tier === 1 ? '学习块三' : '学习块二'}·${sciLabel}`, subj: sciSubj, lessonIdx: sciTask && !sciTask.isBuffer ? sciTask.index : null, title: sciTask ? sciTask.title : `${sciLabel}复盘`, detail: sciTask ? `${sciTask.ch}｜${sciTask.focus}` : '' };
+      const jpBlock = { id: 'b3_jp', time: b3Time, tag: `${info.tier === 1 ? '学习块二' : '学习块三'}·日语`, subj: 'japanese', lessonIdx: jpTask && !jpTask.isBuffer ? jpTask.index : null, title: jpTask ? jpTask.title : '日语复盘', detail: jpTask ? `${jpTask.phase}｜${jpTask.focus}` : '' };
+      const lunchBlock = { id: 'lunch', time: lunchTime, tag: '午休', title: '午饭、集中回微信、20—30分钟短午睡', detail: '用延迟查题纸条记录上午卡壳点，此时统一查10分钟' };
+      const blocks = [
+        { id: 'wake', time: `${info.wake}—${b1Time.split('—')[0]}`, tag: '生活', title: '起床见光、吃早饭（手机放卧室外）', detail: '开桌前确保桌面只留当前教材与装订本' },
+        { id: 'b1_math', time: b1Time, tag: '学习块一·数学', subj: 'math', lessonIdx: mathTask && !mathTask.isBuffer ? mathTask.index : null, title: mathTask ? mathTask.title : '数学复盘', detail: mathTask ? `${mathTask.ch}｜${mathTask.focus}` : '' },
+        ...(info.tier === 1 ? [jpBlock, lunchBlock, sciBlock] : [sciBlock, lunchBlock, jpBlock]),
+        { id: 'b4_toefl', time: b4Time, tag: '学习块四·托福机考', subj: 'toefl', lessonIdx: toeflTask && !toeflTask.isBuffer ? toeflTask.index : null, title: toeflTask ? toeflTask.title : '托福复盘', detail: toeflTask ? `${toeflTask.phase}｜${toeflTask.focus}` : '' }
+      ];
+
+      if (info.type === 'badminton') {
+        blocks.push({ id: 'eve_ball', time: '18:00—21:00', tag: '运动', title: '出门练球、拉伸与返程（17:30收拾球包）', detail: '每周四次晚间练球日，彻底放空大脑' });
+      } else {
+        blocks.push({ id: 'eve_study', time: '18:00—21:00', tag: '全天日加练', subj: 'extra', title: '18:00—19:30晚饭休息；19:30—21:00专项补弱/计时练习', detail: '周三、周六晚可用来攻克当日最难错题或补记述/电脑模考' });
+      }
+      blocks.push(
+        { id: 'bath', time: '21:00—21:45', tag: '生活', title: '洗澡（30—40分钟）与晚间休整', detail: '洗漱彻底放松，准备轻量收尾' },
+        { id: 'night_rev', time: '21:45—22:30', tag: '轻量复盘', title: '翻旺文社三小本10分钟 + 睡前15分钟外语音频', detail: '只听当天复盘音频，不开启高耗脑新题' },
+        { id: 'sleep', time: `${info.phoneOut}—${info.sleep}`, tag: '睡眠', title: `手机放卧室外充电，${info.sleep}准时熄灯`, detail: '保底8小时睡眠，长个子与记忆巩固黄金期' }
+      );
+      return blocks;
+    }
+
+    // ========================
+    // 3. 状态持久化
+    // ========================
+    const STORAGE_KEY = 'study_nini_planner_v3';
+    const DEFAULT_STATE = {
+      activeTab: 'schedule',
+      theme: 'default',
+      selectedDate: '2026-12-15',
+      toeflExamDate: '2027-03-27',
+      targetSchools: [
+        { id: 'waseda', label: '早稻田大学（基干/先进理工）' },
+        { id: 'keio', label: '庆应义塾大学（理工学部）' },
+        { id: 'tsukuba', label: '筑波大学（情报/生命环境）' }
+      ],
+      checks: {},
+      subChecks: {}, // `sub:${subj}:${idx}:${stepIdx}` -> true
+      offsets: { math: 0, physics: 0, chemistry: 0, japanese: 0, toefl: 0 },
+      flexAdjustments: [], // {id, targetDate, sourceDate, subjName, text, loadNote, done}
+      shiftHistory: [],
+      sundayBacklog: [],
+      errors: [],
+      notifyEnabled: false,
+      customReminders: [{ id: 'cr1', time: '17:30', text: '练球日收拾球包，准备18:00出门', enabled: true }],
+      firedToday: {},
+      travelDays: {},
+      aiConfig: { provider: 'gemini', endpoint: '', key: '', model: 'gemini-2.5-flash' }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('study_nini_planner_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            offsets: { ...DEFAULT_STATE.offsets, ...(parsed.offsets || {}) },
+            aiConfig: { ...DEFAULT_STATE.aiConfig, ...(parsed.aiConfig || {}) }
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    function saveState(opts = {}) {
+      if (!opts.fromCloud) {
+        state.updatedAt = Date.now();
+      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (!opts.fromCloud && typeof scheduleCloudPush === 'function') {
+        scheduleCloudPush();
+      }
+    }
+
+    // ========================
+    // 4. 主题、倒计时与Toast
+    // ========================
+    function applyTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      document.getElementById('themeAccentStrip').classList.toggle('hidden', theme !== 'pride');
+      document.getElementById('themeSelect').value = theme;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    function updateHeaderBars() {
+      const todayStr = formatDate(new Date());
+      const base = parseDate(todayStr) < parseDate(PLAN_START) ? PLAN_START : todayStr;
+      document.getElementById('toeflDateSelect').value = state.toeflExamDate;
+      document.getElementById('cdToefl').textContent = Math.max(0, diffDays(base, state.toeflExamDate));
+      document.getElementById('cdEju6').textContent = Math.max(0, diffDays(base, '2027-06-20'));
+      document.getElementById('cdN2').textContent = Math.max(0, diffDays(base, '2027-07-04'));
+
+      const shortNames = state.targetSchools.map(s => s.label.split('（')[0].replace('大学', ''));
+      document.getElementById('targetSchoolsSummary').textContent = shortNames.length ? shortNames.slice(0, 4).join(' · ') + (shortNames.length > 4 ? ` +${shortNames.length-4}` : '') : '点击选择目标校';
+
+      const doneCount = Object.values(state.checks).filter(Boolean).length;
+      document.getElementById('globalDoneCount').textContent = doneCount;
+      document.getElementById('globalProgressBar').style.width = Math.min(100, Math.round((doneCount / 220) * 100)) + '%';
+
+      const activeFlex = state.flexAdjustments.filter(x => !x.done).length;
+      const totalOffsets = Object.values(state.offsets).reduce((a, b) => a + Math.abs(b), 0);
+      const ind = document.getElementById('offsetIndicator');
+      if (activeFlex > 0 || totalOffsets > 0) {
+        ind.textContent = activeFlex > 0 ? `+${activeFlex}` : '已调';
+        ind.classList.remove('hidden');
+      } else {
+        ind.classList.add('hidden');
+      }
+      document.getElementById('notifyDot').classList.toggle('hidden', !state.notifyEnabled);
+    }
+
+    // ========================
+    // 5. 六大模块主视图渲染
+    // ========================
+    function renderNav() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap ${active ? 'tab-active' : 'tab-idle'}`;
+      });
+      document.querySelectorAll('.nav-btn-m').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `nav-btn-m flex flex-col items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold ${active ? 'tab-active' : 'tab-idle'}`;
+      });
+    }
+
+    function renderMain() {
+      renderNav();
+      updateHeaderBars();
+      const container = document.getElementById('mainContent');
+      container.innerHTML = state.activeTab === 'schedule' ? renderScheduleTab() : renderSubjectTab(state.activeTab);
+      bindDynamicListeners();
+    }
+
+    function renderScheduleTab() {
+      const info = getDayInfo(state.selectedDate);
+      const blocks = getTimeBlocksForDate(state.selectedDate);
+      const typeLabel = info.type === 'badminton' ? '练球日（18:00—21:00）' : info.type === 'fullday' ? '全天学习日' : '周日复盘 + 打球（17:00—22:00）';
+      const doneInDay = blocks.filter(b => state.checks[`sched:${state.selectedDate}:${b.id}`]).length;
+      const pctDay = Math.round((doneInDay / blocks.length) * 100);
+      const sundayExtras = info.type === 'sunday' ? state.sundayBacklog.filter(x => x.targetSunday === state.selectedDate) : [];
+      const dayFlexItems = state.flexAdjustments.filter(x => x.targetDate === state.selectedDate);
+
+      return `
+        <div class="card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="badge px-2.5 py-0.5 rounded-full text-xs font-bold">${info.label} · 第${info.dayNum}天</span>
+                <span class="badge px-2.5 py-0.5 rounded-full text-xs font-semibold">${state.travelDays && state.travelDays[state.selectedDate] ? '外出轻学模式（已智能减负）' : typeLabel}</span>
+                ${dayFlexItems.length ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">今日含 ${dayFlexItems.length} 项智能弹性补量</span>` : ''}
+              </div>
+              <h2 class="text-lg font-extrabold mt-1.5">${state.selectedDate}（${info.weekday}）精细时段规划</h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">作息目标：${info.wake} 起床见光 · ${info.phoneOut} 手机离卧 · ${info.sleep} 准时熄灯（保底8小时睡眠）</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="prevDayBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold soft-box hover:opacity-80">◀ 前一天</button>
+              <input id="datePickerInput" type="date" value="${state.selectedDate}" min="2026-12-15" max="2027-06-30" class="rounded-lg border px-2.5 py-1 text-xs font-semibold" />
+              <button id="nextDayBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold soft-box hover:opacity-80">后一天 ▶</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 soft-box p-3">
+            <div class="flex items-center gap-3 text-xs">
+              <span>今日时段完成度：<strong>${doneInDay} / ${blocks.length}</strong>（${pctDay}%）</span>
+              <div class="w-28 h-2 rounded-full overflow-hidden bg-black/10">
+                <div class="h-full transition-all" style="width:${pctDay}%; background-color: var(--primary);"></div>
+              </div>
+            </div>
+            <button id="quickDelayDayBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border hover:opacity-85" style="border-color: var(--primary); color: var(--primary);">
+              有任务没完成？一键智能重分配
+            </button>
+          </div>
+
+          ${dayFlexItems.length ? `
+            <div class="p-3.5 rounded-xl border-l-4 space-y-2" style="background-color: var(--accent-soft); border-left-color: var(--primary);">
+              <div class="text-xs font-bold" style="color: var(--primary);">今日智能弹性加量微任务（自动摊薄未完成任务，无需推迟主线）</div>
+              ${dayFlexItems.map(fx => `
+                <label class="check-row flex items-start gap-2.5 text-xs cursor-pointer">
+                  <input type="checkbox" class="mt-0.5 flex-check" data-id="${fx.id}" ${fx.done ? 'checked' : ''} />
+                  <div class="flex-1">
+                    <span class="badge px-1.5 py-0.5 rounded font-bold mr-1">${fx.subjName}</span>
+                    <span class="${fx.done ? 'line-through opacity-60' : 'font-bold'}">${fx.text}</span>
+                    <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">${fx.loadNote}（来自 ${fx.sourceDate}）</div>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="space-y-2">
+            ${blocks.map(b => {
+              const key = `sched:${state.selectedDate}:${b.id}`;
+              const checked = !!state.checks[key];
+              const canInspect = b.subj && b.lessonIdx !== null && b.lessonIdx !== undefined;
+              return `
+                <div class="check-row flex items-start gap-3 p-3 rounded-xl border transition ${checked ? 'opacity-65' : ''}" style="border-color: var(--border); background-color: ${checked ? 'var(--bg-soft)' : 'var(--bg-card)'};">
+                  <input type="checkbox" class="mt-0.5 day-check" data-key="${key}" ${checked ? 'checked' : ''} />
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold tabular-nums" style="color: var(--primary);">${b.time}</span>
+                        <span class="badge px-2 py-0.5 rounded text-[11px] font-semibold">${b.tag}</span>
+                        <span class="text-sm font-bold ${checked ? 'line-through' : ''}">${b.title}</span>
+                      </div>
+                      ${canInspect ? `<button class="open-lesson-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold soft-box hover:opacity-80 shrink-0" data-subj="${b.subj}" data-idx="${b.lessonIdx}" data-date="${state.selectedDate}">查看知识点与精细打卡 ▶</button>` : ''}
+                    </div>
+                    <p class="text-xs mt-1" style="color: var(--text-muted);">${b.detail}</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${sundayExtras.length ? `
+            <div class="soft-box p-3.5 space-y-2 border-l-4" style="border-left-color: var(--primary);">
+              <div class="text-xs font-bold">本周日待清零的顺延补漏任务（${sundayExtras.length}项）</div>
+              ${sundayExtras.map(item => `
+                <label class="check-row flex items-center gap-2.5 text-xs cursor-pointer">
+                  <input type="checkbox" class="sun-backlog-check" data-id="${item.id}" ${item.done ? 'checked' : ''} />
+                  <span class="badge px-1.5 py-0.5 rounded">${item.subj}</span>
+                  <span class="${item.done ? 'line-through opacity-60' : 'font-semibold'}">${item.title}</span>
+                </label>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="card p-4 sm:p-5 space-y-3">
+            <h3 class="text-base font-bold">14天作息阶梯过渡总览（12/15—12/28）</h3>
+            <p class="text-xs" style="color: var(--text-muted);">每4天同步前移30分钟，点击任意一行可直接跳转查看该天时间表：</p>
+            <div class="space-y-1.5 text-xs">
+              ${[
+                { d: '12/15—12/18', t: '阶梯一', w: '09:00起 / 00:15离卧 / 01:00睡', target: '2026-12-15', note: '跑通手机异室隔离与白天学习块' },
+                { d: '12/19—12/22', t: '阶梯二', w: '08:30起 / 23:45离卧 / 00:30睡', target: '2026-12-19', note: '周日固定半天清零本周错题' },
+                { d: '12/23—12/26', t: '阶梯三', w: '08:00起 / 23:15离卧 / 00:00睡', target: '2026-12-23', note: '上午形成“数学+理化”双黄金块' },
+                { d: '12/27起稳定', t: '阶梯四', w: '07:30起 / 22:45离卧 / 23:30睡', target: '2026-12-27', note: '稳保5.5小时高浓度学习 + 8小时睡眠' }
+              ].map(row => `
+                <button class="jump-date-btn w-full text-left p-2.5 rounded-xl soft-box flex items-center justify-between gap-2 hover:opacity-85" data-date="${row.target}">
+                  <div>
+                    <div class="font-bold">${row.t}（${row.d}）· ${row.w}</div>
+                    <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">${row.note}</div>
+                  </div>
+                  <span class="text-[11px] font-semibold shrink-0" style="color: var(--primary);">查看 ▶</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card p-4 sm:p-5 space-y-3">
+            <h3 class="text-base font-bold">2026.12 — 2027.11 全年升学大节点</h3>
+            <div class="space-y-2 text-xs">
+              ${[
+                { m: '2026.12 — 2027.02', t: '居家一轮地基期', d: '打穿《理解しやすい》数理化 + N2地毯补漏 +《速攻》四册 + 新托福机考每日四维训练' },
+                { m: '2027.03', t: `真题衔接 + 托福首考（已选 ${state.toeflExamDate}）`, d: '刷《实战问题集》三册 + EJU历年真题；完成2026新制托福首考（保底4.0）' },
+                { m: '2027.04', t: '赴日语言学校 + 私塾二轮', d: '启封《2026物理/化学重要问题集》先刷A问题；语言学校优选上午班' },
+                { m: '2027.05下 — 06中', t: '6月EJU首战（早庆唯一窗口）', d: '全力冲刺早稻田、庆应出愿用EJU成绩；周末做《N2全真模拟试题》' },
+                { m: '2027.07 — 09', t: '7月JLPT N2高分 + 托福终考4.5+', d: '6月EJU后集中冲刺7月N2高分与托福4.5+终考成绩' },
+                { m: '2027.10 — 11', t: '11月EJU二战 + 校内考', d: '刷透《重要问题集》B问题，冲刺筑波大学及国公立校内考' }
+              ].map(m => `
+                <div class="p-2.5 rounded-xl soft-box">
+                  <div class="flex items-center gap-2">
+                    <span class="badge px-2 py-0.5 rounded font-bold">${m.m}</span>
+                    <span class="font-bold">${m.t}</span>
+                  </div>
+                  <div class="text-[11px] mt-1" style="color: var(--text-muted);">${m.d}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getSubjectOverview(subj) {
+      const data = {
+        math: {
+          title: 'EJU数学课程2 · 整体规划与避坑',
+          books: '主教材：文英堂《理解しやすい 数学I+A / II+B / III+C》｜ 配套：《チャート式》青本 + 名校志向塾《实战问题集》',
+          rules: [
+            '整章跳过：《数学III+C》第6章 行列（p.250—297），现行EJU已不考。',
+            '第12周补齐：用青本《数学I+A》补「整数の性質」，并核对青本《数学III》是否含「複素数平面」。',
+            '保留必学：《数学III+C》第8章 確率分布（p.360—396）。',
+            '点击下方任意一天，即可查看该课必看公式、日语术语与4步精细打卡。'
+          ],
+          months: [
+            { m: '12月（W1—W3）', g: '攻克《数学I+A》全书（二次函数、三角比、集合逻辑、概率、平面几何）' },
+            { m: '1月（W4—W7）', g: '攻克《数学II+B》全书（高次方程、三角指对数、微积分、数列、空间向量）' },
+            { m: '2月（W8—W11）', g: '攻克《数学III+C》极限、微积分应用、二次曲线与概率分布（跳过行列）' },
+            { m: '3月（W12—W15）', g: '第12周补齐整数与复数平面；第13—15周集中刷《实战问题集》与EJU真题' }
+          ]
+        },
+        physics: {
+          title: 'EJU物理 · 整体规划与学法',
+          books: '主教材：文英堂《理解しやすい 物理（物理基礎収録版）》｜ 随身：旺文社《物理公式106》｜ 拔高：《2026重要问题集》（4月启封）',
+          rules: [
+            '固定隔天推进：每周一、三、五上午学习块二学物理（周二/四/六学化学）。',
+            '一轮精简：跳过「発展ゼミ」「章末練習問題」「エネルギーの利用」「素粒子と宇宙」。',
+            '防遗忘联动：白天学完新节，晚间复盘翻对应页旺文社《物理公式106》10分钟。',
+            '点击下方任意一天，即可查看该课核心物理模型、公式推导与4步精细打卡。'
+          ],
+          months: [
+            { m: '12月—1月初（W1—W5初）', g: '吃透第1编力学全篇（12次课，占分最大且决定电磁学理解）' },
+            { m: '1月中—2月初（W5—W8）', g: '完成第2编热力学（4次课）与第3编波动与光学（7次课）' },
+            { m: '2月中—3月初（W8—W12）', g: '攻克第4编电磁学（10次课）与第5编原子物理（3次课）' },
+            { m: '3月中—3月底（W13—W15）', g: '集中限时刷完《实战问题集 物理》与EJU真题；4月赴日启封《2026重要问题集》' }
+          ]
+        },
+        chemistry: {
+          title: 'EJU化学 · 重构顺序与规划',
+          books: '主教材：文英堂《理解しやすい 化学I・II》｜ 随身：旺文社有机/无机两小本｜ 拔高：《2026重要问题集》（4月启封）',
+          rules: [
+            '重构顺序防死背：先理论（第1→5→2→6编），再无机（第3编），最后有机与高分子（第4→7编）。',
+            '新旧衔接：旧版「反应热+Q」对应现行EJU「焓变ΔH=-Q」，页边顺手标出换算。',
+            '一轮跳过：第1编第1章、第7编食品/洗剂/陶瓷、第8编（仅速览p.456核酸）及章末难题。',
+            '点击下方任意一天，即可查看当天核心反应式、沉淀颜色与4步精细打卡。'
+          ],
+          months: [
+            { m: '12月—1月初（W1—W4）', g: '模块一理论基础（第1编+第5编，11次课）：mol、晶体、气体与稀溶液' },
+            { m: '1月中—1月底（W4—W7）', g: '模块二反应与平衡（第2编+第6编，9次课）：热化学、滴定、电化学与平衡' },
+            { m: '1月底—2月中（W7—W9）', g: '模块三无机化学（第3编，7次课）：非金属、金属特征颜色与离子系统分离' },
+            { m: '2月中—3月（W10—W15）', g: '模块四有机高分子（9次课）+ 3月《实战问题集》与真题；4月启封《2026重要问题集》' }
+          ]
+        },
+        japanese: {
+          title: 'JLPT N2 + EJU日语 · 统筹断舍离规划',
+          books: '前4周：《考前对策》语/词/汉/听 +《红蓝宝书1000题》｜ 查漏：《文のルール N2》+ 绿宝书 ｜ EJU主力：アルク《速攻》四册',
+          rules: [
+            '十本JLPT书断舍离：前4周用《考前对策》+《1000题》补牢N2；《文のルール》仅作查漏；《N5 N4 2000题》封存。',
+            '听力搭台阶：第1—4周用《考前对策听力》+《速攻・聴解》每天2题三遍精听+跟读。',
+            '第5周全面切入EJU：每天《読解》3题 +《聴読解》3题 +《聴解》2题，周末写《記述》2篇。',
+            '5月下旬启封《考前对策 N2 读解》与《N2全真模拟试题（第4版）》冲刺7月N2高分。'
+          ],
+          months: [
+            { m: '12/15 — 1/10（W1—W4）', g: '完成《考前对策》语/词/汉/听 + 刷完《红蓝宝书1000题》+《速攻聴解》前45题' },
+            { m: '1/11 — 2/07（W5—W8）', g: '《速攻》四册并行主力期：刷完《聴解》全书，《読解》《聴読解》过半' },
+            { m: '2/08 — 2/28（W9—W11）', g: '《読解》《聴読解》收尾 + 错题二刷盲听，记述积累14篇以上定稿模板' },
+            { m: '3/01 — 3/31（W12—W15）', g: '每周2套EJU日语历年真题全真限时模考，衔接4月语言学校与6月首战' }
+          ]
+        },
+        toefl: {
+          title: '2026新制托福 iBT · 电脑机考全能冲刺计划',
+          books: '纸质：《45天突破版》｜ 电脑端：ETS官方2026新制样题、TED-Ed学术音频、电脑盲打文档、系统录音机自测',
+          rules: [
+            '紧扣2026新制顺序与考情：阅读 → 听力 → 写作 → 口说；阅读/听力采用多阶段自适应，1—6分制，72小时出分。',
+            '每日电脑机考四维联动：30分听音辨词 + 25分电脑屏幕速读/学术盲听 + 20分电脑盲打写作/录音口语。',
+            '单双日交替：周一/三/五主攻“电脑屏幕阅读 + 盲打写作”；周二/四/六主攻“电脑学术盲听 + 录音口语”。',
+            `已选首考日期：${state.toeflExamDate}（可在页面顶部随时切换2027年3月各场次），首考冲4.0，7—9月终考冲4.5+。`
+          ],
+          months: [
+            { m: '12/15 — 1/31（W1—W7）', g: '刷完45个List听音辨词 + 每日电脑端屏幕阅读/盲听 + 盲打写作与录音口语重启' },
+            { m: '2/01 — 2/28（W8—W11）', g: '二轮标星词速刷 + 2026新制自适应阅读听力专项 + 邮件/学术讨论盲打与面试口语' },
+            { m: '3/01 — 首考日（W12—W15）', g: '电脑戴耳机全真限时模考（每周1—2套），按新制顺序打磨配速，首考冲击4.0' },
+            { m: '7月 — 9月（6月EJU后）', g: '集中拔高冲刺4.5+（对应旧制86+），满足早大/庆应/筑波高阶门槛' }
+          ]
+        }
+      };
+      return data[subj];
+    }
+
+    function renderSubjectTab(subj) {
+      const ov = getSubjectOverview(subj);
+      const bank = getSubjectBank(subj);
+      const offset = state.offsets[subj] || 0;
+      const doneCount = bank.filter((_, idx) => state.checks[`subj:${subj}:${idx}`]).length;
+      const pct = Math.round((doneCount / bank.length) * 100);
+
+      return `
+        <div class="card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold">${ov.title}</h2>
+              <p class="text-xs mt-1" style="color: var(--text-muted);">${ov.books}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              ${offset !== 0 ? `<span class="badge px-2.5 py-1 rounded-lg text-xs font-bold">排期偏移：${offset > 0 ? '+' + offset : offset} 次课</span>` : ''}
+              <button class="open-subj-shift px-3 py-1.5 rounded-lg text-xs font-semibold soft-box hover:opacity-85" data-subj="${subj}">智能调期</button>
+            </div>
+          </div>
+
+          <div class="soft-box p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span>全轮次进度：<strong>${doneCount} / ${bank.length}</strong> 次课（${pct}%）</span>
+            <div class="w-40 h-2 rounded-full overflow-hidden bg-black/10">
+              <div class="h-full transition-all" style="width:${pct}%; background-color: var(--primary);"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="soft-box p-3.5 space-y-1.5">
+              <div class="text-xs font-bold">核心策略与避坑底线</div>
+              <ul class="text-xs space-y-1.5 list-disc pl-4" style="color: var(--text-muted);">
+                ${ov.rules.map(r => `<li>${r}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="soft-box p-3.5 space-y-1.5">
+              <div class="text-xs font-bold">月度阶段目标</div>
+              <div class="space-y-1.5 text-xs">
+                ${ov.months.map(m => `<div><strong style="color: var(--primary);">${m.m}：</strong><span style="color: var(--text-muted);">${m.g}</span></div>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          ${subj === 'toefl' ? `
+            <div class="p-3.5 rounded-xl border text-xs space-y-1.5" style="border-color: var(--primary); background-color: var(--accent-soft);">
+              <div class="font-bold" style="color: var(--primary);">电脑端机考每日实操工具箱（无需纸笔盲刷）</div>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-1">
+                <div class="p-2 rounded-lg" style="background-color: var(--bg-card);"><strong>1. ETS官方样题</strong><p class="text-[11px] mt-0.5" style="color: var(--text-muted);">熟悉2026新制自适应界面与4项新顺序</p></div>
+                <div class="p-2 rounded-lg" style="background-color: var(--bg-card);"><strong>2. 电脑音频+TED-Ed</strong><p class="text-[11px] mt-0.5" style="color: var(--text-muted);">盲听速记讲座结构+1.1x影子跟读</p></div>
+                <div class="p-2 rounded-lg" style="background-color: var(--bg-card);"><strong>3. 纯文本盲打</strong><p class="text-[11px] mt-0.5" style="color: var(--text-muted);">关闭拼写纠错，限时盲打练出25词/分</p></div>
+                <div class="p-2 rounded-lg" style="background-color: var(--bg-card);"><strong>4. 电脑录音回听</strong><p class="text-[11px] mt-0.5" style="color: var(--text-muted);">模拟45秒答题/听音复述，自查卡顿</p></div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold">逐日精细任务与打卡表（点击任意一行可展开具体学法与必看知识点）</h3>
+            </div>
+            <div class="space-y-1.5 max-h-[540px] overflow-y-auto pr-1">
+              ${bank.map((item, idx) => {
+                const key = `subj:${subj}:${idx}`;
+                const checked = !!state.checks[key];
+                const mappedDate = getDateForLessonIndex(subj, idx);
+                const dowLabel = mappedDate !== '待定' ? WEEKDAYS[parseDate(mappedDate).getDay()] : '';
+                const details = getLessonDetails(subj, idx);
+                const subDone = details.steps.filter((_, si) => state.subChecks[`sub:${subj}:${idx}:${si}`]).length;
+                return `
+                  <div class="check-row flex items-start gap-3 p-2.5 rounded-xl border ${checked ? 'opacity-60' : ''}" style="border-color: var(--border); background-color: ${checked ? 'var(--bg-soft)' : 'var(--bg-card)'};">
+                    <input type="checkbox" class="mt-1 subj-check" data-key="${key}" ${checked ? 'checked' : ''} />
+                    <div class="flex-1 min-w-0 text-xs cursor-pointer open-lesson-btn" data-subj="${subj}" data-idx="${idx}" data-date="${mappedDate}">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="font-bold tabular-nums" style="color: var(--primary);">${mappedDate} ${dowLabel}</span>
+                          <span class="badge px-1.5 py-0.5 rounded text-[11px]">${item.ch || item.phase}</span>
+                          <span class="font-bold text-sm ${checked ? 'line-through' : ''}">${item.title}</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded soft-box text-[11px] font-semibold shrink-0" style="color: var(--primary);">
+                          ${subDone > 0 ? `子步 ${subDone}/${details.steps.length} · ` : ''}详情与知识点 ▶
+                        </span>
+                      </div>
+                      <p class="mt-0.5" style="color: var(--text-muted);">${item.focus}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ========================
+    // 6. 单课详情弹窗逻辑
+    // ========================
+    let activeLessonCtx = null;
+
+    function openLessonDetail(subj, idx, dateStr) {
+      activeLessonCtx = { subj, idx, dateStr };
+      const d = getLessonDetails(subj, idx);
+      document.getElementById('ldSubjBadge').textContent = SUBJECT_META[subj].name;
+      document.getElementById('ldDateBadge').textContent = dateStr || getDateForLessonIndex(subj, idx);
+      document.getElementById('ldChapterBadge').textContent = d.ch || d.phase || '';
+      document.getElementById('ldTitle').textContent = d.title;
+      document.getElementById('ldMethod').textContent = d.method;
+      document.getElementById('ldKeyPoints').innerHTML = d.points.map(p => `
+        <li class="p-2.5 rounded-xl soft-box flex items-start gap-2">
+          <span class="font-bold shrink-0" style="color: var(--primary);">•</span>
+          <span>${p}</span>
+        </li>
+      `).join('');
+
+      renderLessonChecklist();
+      document.getElementById('lessonDetailModal').classList.remove('hidden');
+    }
+
+    function renderLessonChecklist() {
+      if (!activeLessonCtx) return;
+      const { subj, idx } = activeLessonCtx;
+      const d = getLessonDetails(subj, idx);
+      let done = 0;
+      document.getElementById('ldChecklist').innerHTML = d.steps.map((step, si) => {
+        const sk = `sub:${subj}:${idx}:${si}`;
+        const ck = !!state.subChecks[sk];
+        if (ck) done++;
+        return `
+          <label class="check-row flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer text-xs ${ck ? 'opacity-65' : ''}" style="border-color: var(--border);">
+            <input type="checkbox" class="ld-step-cb" data-sk="${sk}" ${ck ? 'checked' : ''} />
+            <span class="${ck ? 'line-through' : 'font-medium'}">${step}</span>
+          </label>
+        `;
+      }).join('');
+      document.getElementById('ldSubProgress').textContent = `${done} / ${d.steps.length}`;
+      document.querySelectorAll('.ld-step-cb').forEach(cb => {
+        cb.addEventListener('change', e => {
+          state.subChecks[e.target.dataset.sk] = e.target.checked;
+          const allDone = d.steps.every((_, si) => state.subChecks[`sub:${subj}:${idx}:${si}`]);
+          state.checks[`subj:${subj}:${idx}`] = allDone;
+          saveState();
+          renderLessonChecklist();
+          renderMain();
+        });
+      });
+    }
+
+    // ========================
+    // 7. 智能调期引擎（自动重分配每日任务量 + 可选AI接入）
+    // ========================
+    function getUnfinishedForSelectedDate() {
+      const blocks = getTimeBlocksForDate(state.selectedDate).filter(b => b.subj && b.subj !== 'review' && b.subj !== 'extra');
+      return blocks.filter(b => !state.checks[`sched:${state.selectedDate}:${b.id}`]);
+    }
+
+    function renderRescheduleModal() {
+      document.getElementById('modalSelectedDateLabel').textContent = state.selectedDate;
+      document.getElementById('specialTargetDate').value = addDays(state.selectedDate, 1);
+      document.getElementById('flexCountBadge').textContent = state.flexAdjustments.filter(x => !x.done).length;
+      document.getElementById('travelStartInput').value = state.selectedDate;
+      document.getElementById('travelEndInput').value = state.selectedDate;
+      const tKeys = Object.keys(state.travelDays || {}).sort();
+      document.getElementById('travelCountBadge').textContent = `${tKeys.length}天`;
+      document.getElementById('activeTravelList').innerHTML = tKeys.length
+        ? tKeys.map(d => `<div class="flex items-center justify-between px-2 py-1 rounded border" style="border-color: var(--border); background-color: var(--bg-card);"><span><strong>${d}</strong> · ${state.travelDays[d].note || '外出轻学'}</span><button class="rm-travel-btn text-rose-500 px-1.5" data-date="${d}">取消</button></div>`).join('')
+        : `<div style="color: var(--text-muted);">当前未设置外出/旅游日程</div>`;
+
+      document.getElementById('aiProviderSelect').value = state.aiConfig.provider || 'gemini';
+      document.getElementById('aiEndpointInput').value = state.aiConfig.endpoint || '';
+      document.getElementById('aiKeyInput').value = state.aiConfig.key || '';
+      document.getElementById('aiModelInput').value = state.aiConfig.model || 'gemini-2.5-flash';
+      document.getElementById('aiStatusTag').textContent = state.aiConfig.key ? `已接入 ${state.aiConfig.provider === 'gemini' ? 'Gemini' : '外部AI'}` : '内置智能引擎就绪';
+
+      const unfinished = getUnfinishedForSelectedDate();
+      document.getElementById('unfinishedCountLabel').textContent = unfinished.length ? `发现 ${unfinished.length} 项未完成` : '今日学习块已全部完成';
+      const box = document.getElementById('unfinishedTaskList');
+      if (!unfinished.length) {
+        box.innerHTML = `<div class="text-[11px] py-2" style="color: var(--text-muted);">当前日期所有核心学习块都已打勾，无需调整。</div>`;
+      } else {
+        box.innerHTML = unfinished.map(b => `
+          <label class="check-row flex items-center gap-2 p-2 rounded-lg border cursor-pointer" style="border-color: var(--border); background-color: var(--bg-card);">
+            <input type="checkbox" class="unf-cb" data-bid="${b.id}" data-subj="${b.subj}" data-title="${b.title.replace(/"/g, '&quot;')}" checked />
+            <span class="badge px-1.5 py-0.5 rounded font-semibold">${SUBJECT_META[b.subj].name}</span>
+            <span class="font-medium truncate">${b.title}</span>
+          </label>
+        `).join('');
+      }
+
+      document.getElementById('offsetSummaryList').innerHTML = Object.keys(SUBJECT_META).map(s => {
+        const off = state.offsets[s] || 0;
+        return `
+          <div class="soft-box p-2 flex items-center justify-between">
+            <span>${SUBJECT_META[s].name}</span>
+            <strong style="color: ${off !== 0 ? 'var(--primary)' : 'var(--text-muted)'};">${off === 0 ? '原计划' : (off > 0 ? `+${off}次课` : `${off}次课`)}</strong>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function snapshotForUndo() {
+      state.shiftHistory.push({
+        offsets: JSON.parse(JSON.stringify(state.offsets)),
+        flexAdjustments: JSON.parse(JSON.stringify(state.flexAdjustments)),
+        sundayBacklog: JSON.parse(JSON.stringify(state.sundayBacklog)),
+        travelDays: JSON.parse(JSON.stringify(state.travelDays || {}))
+      });
+      if (state.shiftHistory.length > 15) state.shiftHistory.shift();
+    }
+
+    function getCheckedUnfinished() {
+      return Array.from(document.querySelectorAll('.unf-cb:checked')).map(cb => ({
+        bid: cb.dataset.bid,
+        subj: cb.dataset.subj,
+        title: cb.dataset.title
+      }));
+    }
+
+    // 核心智能算法：把未完成任务拆解并弹性摊薄到未来2-3个学习日，动态微调每日任务量
+    function runSmartRebalance(customNote) {
+      const picked = getCheckedUnfinished();
+      if (!picked.length) { showToast('请先勾选至少1项未完成任务'); return; }
+      snapshotForUndo();
+
+      // 寻找未来3个非周日学习日（优先全天学习日，其次练球日）
+      const futureDays = [];
+      let cur = addDays(state.selectedDate, 1);
+      while (futureDays.length < 3) {
+        const dInfo = getDayInfo(cur);
+        if (dInfo.dow !== 0) futureDays.push(dInfo);
+        cur = addDays(cur, 1);
+      }
+
+      picked.forEach((task, i) => {
+        const subjName = SUBJECT_META[task.subj].name;
+        const d1 = futureDays[i % futureDays.length];
+        const d2 = futureDays[(i + 1) % futureDays.length];
+        // 拆分成两部分微任务，摊薄到两个学习日，避免单日爆仓
+        state.flexAdjustments.push(
+          {
+            id: `fx_${Date.now()}_${i}_a`,
+            targetDate: d1.dateStr,
+            sourceDate: state.selectedDate,
+            subjName,
+            text: `补前半部分：${task.title}（核心概念与前一半例题/题量）`,
+            loadNote: customNote || `智能弹性分摊（约+20分钟；建议从当日午休后或晚间轻量复盘微调）`,
+            done: false
+          },
+          {
+            id: `fx_${Date.now()}_${i}_b`,
+            targetDate: d2.dateStr,
+            sourceDate: state.selectedDate,
+            subjName,
+            text: `补后半部分：${task.title}（收尾练习与合书推导/错题登记）`,
+            loadNote: customNote || `智能弹性分摊（约+20分钟；消化完毕即追平进度，不推迟主线）`,
+            done: false
+          }
+        );
+        state.checks[`sched:${state.selectedDate}:${task.bid}`] = true;
+      });
+
+      saveState();
+      renderRescheduleModal();
+      renderMain();
+      document.getElementById('rescheduleModal').classList.add('hidden');
+      showToast(`已智能将 ${picked.length} 项未完成任务拆解分摊至未来3天，主线考期不受影响`);
+    }
+
+    function applyTravelMode(startStr, endStr, noteText, silentToast) {
+      if (!startStr || !endStr || parseDate(endStr) < parseDate(startStr)) {
+        showToast('请选择有效的出发与返程日期');
+        return;
+      }
+      snapshotForUndo();
+      const dates = [];
+      let cur = startStr;
+      while (parseDate(cur) <= parseDate(endStr) && dates.length < 21) {
+        dates.push(cur);
+        cur = addDays(cur, 1);
+      }
+      const studyDatesMissed = [];
+      dates.forEach(d => {
+        if (!state.travelDays) state.travelDays = {};
+        state.travelDays[d] = { note: noteText || '出门旅游' };
+        if (parseDate(d).getDay() !== 0) studyDatesMissed.push(d);
+      });
+
+      if (studyDatesMissed.length > 0 && studyDatesMissed.length <= 2) {
+        let after = addDays(endStr, 1);
+        const recoveryDays = [];
+        while (recoveryDays.length < 3) {
+          if (parseDate(after).getDay() !== 0) recoveryDays.push(after);
+          after = addDays(after, 1);
+        }
+        studyDatesMissed.forEach((md, idx) => {
+          const mathT = getLessonForDate('math', md);
+          const dInfo = getDayInfo(md);
+          const sciS = [1,3,5].includes(dInfo.dow) ? 'physics' : 'chemistry';
+          const sciT = getLessonForDate(sciS, md);
+          if (mathT && !mathT.isBuffer) {
+            state.flexAdjustments.push({
+              id: `tr_fx_${Date.now()}_${idx}_m`,
+              targetDate: recoveryDays[idx % recoveryDays.length],
+              sourceDate: md,
+              subjName: '数学',
+              text: `旅游返程微补：${mathT.title}（核心例题与公式推导）`,
+              loadNote: `外出轻学期间仅保手感，返程后弹性吸收（约+25分钟）`,
+              done: false
+            });
+          }
+          if (sciT && !sciT.isBuffer) {
+            state.flexAdjustments.push({
+              id: `tr_fx_${Date.now()}_${idx}_s`,
+              targetDate: recoveryDays[(idx + 1) % recoveryDays.length],
+              sourceDate: md,
+              subjName: SUBJECT_META[sciS].name,
+              text: `旅游返程微补：${sciT.title}（核心模型/反应梳理）`,
+              loadNote: `外出期间已用旺文社小册预热，返程后补做例题（约+25分钟）`,
+              done: false
+            });
+          }
+        });
+      } else if (studyDatesMissed.length >= 3) {
+        const shiftN = studyDatesMissed.length;
+        state.offsets.math = (state.offsets.math || 0) + shiftN;
+        state.offsets.japanese = (state.offsets.japanese || 0) + shiftN;
+        state.offsets.toefl = (state.offsets.toefl || 0) + shiftN;
+        const sciShift = Math.max(1, Math.round(shiftN / 2));
+        state.offsets.physics = (state.offsets.physics || 0) + sciShift;
+        state.offsets.chemistry = (state.offsets.chemistry || 0) + sciShift;
+      }
+
+      saveState();
+      renderRescheduleModal();
+      renderMain();
+      if (!silentToast) {
+        showToast(studyDatesMissed.length <= 2
+          ? `已开启 ${dates.length} 天外出轻学模式，重度任务已智能摊薄到返程后3天`
+          : `已开启 ${dates.length} 天外出轻学模式，主线课表已自动顺延防返程爆仓`);
+      }
+    }
+
+    async function runAiSmartAdjust() {
+      const provider = document.getElementById('aiProviderSelect').value;
+      const endpoint = document.getElementById('aiEndpointInput').value.trim();
+      const key = document.getElementById('aiKeyInput').value.trim();
+      const model = document.getElementById('aiModelInput').value.trim() || (provider === 'gemini' ? 'gemini-2.5-flash' : 'gpt-4o-mini');
+      const userPrompt = document.getElementById('aiUserPromptInput').value.trim();
+      state.aiConfig = { provider, endpoint, key, model };
+      saveState();
+
+      const adviceBox = document.getElementById('aiAdviceBox');
+      adviceBox.classList.remove('hidden');
+
+      const isTravelIntent = /旅游|出门|外出|玩|旅行|高铁|飞机|不在家/.test(userPrompt);
+      const picked = getCheckedUnfinished();
+
+      const runLocalFallback = (prefixMsg) => {
+        if (isTravelIntent) {
+          const sDate = document.getElementById('travelStartInput').value || state.selectedDate;
+          const eDate = document.getElementById('travelEndInput').value || sDate;
+          applyTravelMode(sDate, eDate, userPrompt.slice(0, 14) || '出门旅游', true);
+          adviceBox.textContent = `${prefixMsg}已自动识别你的外出/旅游需求，将 ${sDate} 至 ${eDate} 切换为「外出轻学模式」（仅保留随身口袋本、耳机磨耳朵与标星词），并智能重排了返程后的重度任务！`;
+        } else if (picked.length) {
+          runSmartRebalance('AI/智能引擎弹性分摊：均衡未来2—3天负荷');
+          adviceBox.textContent = `${prefixMsg}已将勾选的 ${picked.length} 项未完成任务拆解摊薄至未来 2—3 天每日任务量中，不推迟主线考期。`;
+        } else {
+          adviceBox.textContent = `${prefixMsg}请先勾选未完成任务，或在上方输入你的外出/旅游情况。`;
+        }
+      };
+
+      if (!key) {
+        runLocalFallback('【内置智能引擎已执行】');
+        return;
+      }
+
+      adviceBox.textContent = `正在实时连接 ${provider === 'gemini' ? 'Google Gemini' : '外部 AI'} 分析你的排期并生成方案...`;
+      const sysPrompt = `你是Study Nini的2027日本升学备考规划助手。当前选中日期：${state.selectedDate}，托福首考：${state.toeflExamDate}，6月EJU：2027-06-20。当日未完成项：${picked.map(p => SUBJECT_META[p.subj].name + ':' + p.title).join('；') || '无'}。用户说明：“${userPrompt || '今天有任务没完成，帮我智能调整后续每日任务量'}”。请用简明中文在80字以内给出具体可执行的调整策略（如外出轻学保留什么、返程如何微调每日负荷）。`;
+
+      try {
+        let reply = '';
+        if (provider === 'gemini') {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
+          });
+          const json = await res.json();
+          reply = json?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+        } else {
+          const url = endpoint || 'https://api.openai.com/v1/chat/completions';
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+            body: JSON.stringify({ model, messages: [{ role: 'user', content: sysPrompt }], max_tokens: 180 })
+          });
+          const json = await res.json();
+          reply = json?.choices?.[0]?.message?.content?.trim() || '';
+        }
+        if (!reply) throw new Error('empty');
+        if (isTravelIntent) {
+          const sDate = document.getElementById('travelStartInput').value || state.selectedDate;
+          const eDate = document.getElementById('travelEndInput').value || sDate;
+          applyTravelMode(sDate, eDate, 'AI外出轻学', true);
+        } else if (picked.length) {
+          runSmartRebalance(`AI 方案：${reply.slice(0, 48)}`);
+        }
+        adviceBox.textContent = `AI 实时方案（已自动应用）：${reply}`;
+      } catch (err) {
+        runLocalFallback('【外部AI连接受限，已自动无缝切换内置智能引擎】');
+      }
+    }
+
+    function applyShift(subj, delta) {
+      snapshotForUndo();
+      if (subj === 'all') Object.keys(SUBJECT_META).forEach(s => { state.offsets[s] = (state.offsets[s] || 0) + delta; });
+      else state.offsets[subj] = (state.offsets[subj] || 0) + delta;
+      saveState();
+      renderRescheduleModal();
+      renderMain();
+      showToast(delta > 0 ? `已整体顺延 +${delta} 次课` : `已提前 ${Math.abs(delta)} 次课`);
+    }
+
+    function moveUnfinishedToSunday() {
+      const picked = getCheckedUnfinished();
+      if (!picked.length) { showToast('当前没有勾选的未完成项'); return; }
+      snapshotForUndo();
+      let cur = state.selectedDate;
+      while (parseDate(cur).getDay() !== 0) cur = addDays(cur, 1);
+      picked.forEach(p => {
+        const id = `${state.selectedDate}_${p.bid}`;
+        if (!state.sundayBacklog.some(x => x.id === id)) {
+          state.sundayBacklog.push({ id, subj: SUBJECT_META[p.subj].name, title: p.title, targetSunday: cur, done: false });
+        }
+        state.checks[`sched:${state.selectedDate}:${p.bid}`] = true;
+      });
+      saveState();
+      renderMain();
+      document.getElementById('rescheduleModal').classList.add('hidden');
+      showToast(`已将 ${picked.length} 项任务移至 ${cur}（周日）清零`);
+    }
+
+    function movePickedToSpecialDate() {
+      const target = document.getElementById('specialTargetDate').value;
+      const picked = getCheckedUnfinished();
+      if (!target || !picked.length) { showToast('请选择目标日期并勾选任务'); return; }
+      snapshotForUndo();
+      picked.forEach((p, i) => {
+        state.flexAdjustments.push({
+          id: `sp_${Date.now()}_${i}`,
+          targetDate: target,
+          sourceDate: state.selectedDate,
+          subjName: SUBJECT_META[p.subj].name,
+          text: `特殊顺延补做：${p.title}`,
+          loadNote: `由 ${state.selectedDate} 特殊情况整体移入`,
+          done: false
+        });
+        state.checks[`sched:${state.selectedDate}:${p.bid}`] = true;
+      });
+      saveState();
+      renderMain();
+      document.getElementById('rescheduleModal').classList.add('hidden');
+      showToast(`已将 ${picked.length} 项任务整体移至 ${target}`);
+    }
+
+    // ========================
+    // 8. 目标校弹窗逻辑
+    // ========================
+    function renderSchoolModal() {
+      const chipsBox = document.getElementById('selectedSchoolsChips');
+      chipsBox.innerHTML = state.targetSchools.length
+        ? state.targetSchools.map(s => `
+            <span class="badge px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5">
+              <span>${s.label}</span>
+              <button class="rm-school-btn text-[11px] hover:opacity-70" data-id="${s.id}">✕</button>
+            </span>
+          `).join('')
+        : `<span class="text-xs" style="color: var(--text-muted);">暂未选择，请从下方推荐列表中一键添加</span>`;
+
+      const filter = document.getElementById('schoolTierFilter').value;
+      const list = RECOMMENDED_SCHOOLS.filter(x => filter === 'all' || x.tier === filter);
+      document.getElementById('recommendedSchoolsList').innerHTML = list.map(sc => {
+        const picked = state.targetSchools.some(s => s.id === sc.id);
+        return `
+          <div class="p-3 rounded-xl border flex flex-wrap items-start justify-between gap-2 text-xs" style="border-color: var(--border);">
+            <div class="flex-1 min-w-[200px]">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="badge px-2 py-0.5 rounded font-bold">${sc.tier}</span>
+                <strong class="text-sm">${sc.name}</strong>
+                <span class="soft-box px-1.5 py-0.5 rounded text-[11px]">${sc.eju}</span>
+                <span class="soft-box px-1.5 py-0.5 rounded text-[11px]">托福 ${sc.toefl}</span>
+              </div>
+              <div class="font-semibold mt-1" style="color: var(--primary);">推荐专业：${sc.major}</div>
+              <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">${sc.reason}</div>
+            </div>
+            <button class="toggle-school-btn px-3 py-1.5 rounded-lg font-semibold shrink-0 ${picked ? 'soft-box' : 'btn-primary'}" data-id="${sc.id}">
+              ${picked ? '已加入 ✓' : '+ 加入目标校'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ========================
+    // 9. 提醒、错题与备份（保留全部功能）
+    // ========================
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.62);
+      } catch (e) {}
+    }
+
+    function triggerReminderAlert(title, body, tag = 'Study Nini 提醒') {
+      playChime();
+      document.getElementById('inPageAlertTag').textContent = tag;
+      document.getElementById('inPageAlertTitle').textContent = title;
+      document.getElementById('inPageAlertBody').textContent = body;
+      document.getElementById('inPageAlert').classList.remove('hidden');
+      try { if (typeof Notification !== 'undefined' && Notification.permission === 'granted') new Notification(title, { body }); } catch (e) {}
+    }
+
+    function getAutoReminders() {
+      const todayStr = formatDate(new Date());
+      const refDate = parseDate(todayStr) < parseDate(PLAN_START) ? PLAN_START : todayStr;
+      const info = getDayInfo(refDate);
+      return [
+        { time: info.wake, text: `起床见光！今天是${info.label}，醒后先不摸手机` },
+        { time: '17:30', text: info.type === 'badminton' ? '练球日收拾球包，18:00准时出门' : '全天学习日傍晚休息，准备晚饭' },
+        { time: info.phoneOut, text: `睡前45分钟手机离卧！把手机放到卧室外充电` },
+        { time: info.sleep, text: `准时熄灯时间到（保底8小时睡眠）` }
+      ];
+    }
+
+    function renderNotifyModal() {
+      let permText = state.notifyEnabled ? '站内提醒已开启' : '未开启';
+      try { if (typeof Notification !== 'undefined' && Notification.permission === 'granted') permText += '（系统通知已授权）'; } catch (e) {}
+      document.getElementById('notifyPermLabel').textContent = permText;
+      document.getElementById('autoReminderList').innerHTML = getAutoReminders().map(r => `
+        <div class="soft-box p-2 flex items-center justify-between">
+          <span class="font-bold tabular-nums" style="color: var(--primary);">${r.time}</span>
+          <span class="flex-1 ml-3">${r.text}</span>
+        </div>
+      `).join('');
+      document.getElementById('customReminderList').innerHTML = state.customReminders.map(cr => `
+        <div class="flex items-center justify-between p-2 rounded-lg border" style="border-color: var(--border);">
+          <div><strong class="tabular-nums mr-2" style="color: var(--primary);">${cr.time}</strong><span>${cr.text}</span></div>
+          <button class="del-rem-btn text-rose-500 text-xs px-2" data-id="${cr.id}">删除</button>
+        </div>
+      `).join('');
+    }
+
+    function exportIcsCalendar() {
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Study Nini//2027 Japan Exam Planner//CN', 'CALSCALE:GREGORIAN'];
+      for (let i = 0; i < 14; i++) {
+        const dStr = addDays(PLAN_START, i);
+        const info = getDayInfo(dStr);
+        const ymd = dStr.replace(/-/g, '');
+        const addEvt = (uid, hm, durMin, summary) => {
+          const start = `${ymd}T${hm.replace(':', '')}00`;
+          const end = `${ymd}T${addMinsStr(hm, durMin).replace(':', '')}00`;
+          lines.push('BEGIN:VEVENT', `UID:${uid}@studynini`, `DTSTART;TZID=Asia/Tokyo:${start}`, `DTEND;TZID=Asia/Tokyo:${end}`, `SUMMARY:${summary}`, 'BEGIN:VALARM', 'TRIGGER:-PT5M', 'ACTION:DISPLAY', `DESCRIPTION:${summary}`, 'END:VALARM', 'END:VEVENT');
+        };
+        addEvt(`wake-${ymd}`, info.wake, 30, `Study Nini：起床见光（${info.label}）`);
+        if (info.type === 'badminton') addEvt(`ball-${ymd}`, '17:30', 30, 'Study Nini：收拾球包准备练球');
+        addEvt(`phone-${ymd}`, info.phoneOut, 15, 'Study Nini：睡前45分钟手机离卧充电');
+      }
+      lines.push('END:VCALENDAR');
+      downloadFile('Study_Nini_14天作息提醒.ics', lines.join('\r\n'), 'text/calendar');
+      showToast('已导出14天日历文件，在iPhone/Mac打开即可自动推送');
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function renderErrModal() {
+      const filter = document.getElementById('errFilter').value;
+      const items = state.errors.filter(e => filter === 'all' || e.subj === filter);
+      const box = document.getElementById('errList');
+      if (!items.length) {
+        box.innerHTML = `<div class="text-xs py-6 text-center" style="color: var(--text-muted);">暂无错题索引。做题卡壳时记下“书名+页码+卡壳点”，每周日复盘勾满3次自动划销。</div>`;
+        return;
+      }
+      box.innerHTML = items.map(item => {
+        const done = item.count >= 3;
+        return `
+          <div class="p-2.5 rounded-xl border flex items-start justify-between gap-2 text-xs ${done ? 'opacity-55' : ''}" style="border-color: var(--border);">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-1.5">
+                <span class="badge px-1.5 py-0.5 rounded font-semibold">${item.subj}</span>
+                <strong class="${done ? 'line-through' : ''}">${item.ref}</strong>
+              </div>
+              <div class="${done ? 'line-through' : ''}" style="color: var(--text-muted);">${item.note}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button class="err-tick px-2 py-1 rounded soft-box font-bold" data-id="${item.id}">${[0,1,2].map(i => i < item.count ? '☑' : '☐').join('')}</button>
+              <button class="err-del text-rose-500 px-1.5 py-1" data-id="${item.id}">删</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ========================
+    // 10. 事件绑定与启动
+    // ========================
+    function bindDynamicListeners() {
+      document.querySelectorAll('.day-check, .subj-check').forEach(cb => {
+        cb.addEventListener('change', e => {
+          state.checks[e.target.dataset.key] = e.target.checked;
+          saveState();
+          renderMain();
+        });
+      });
+      document.querySelectorAll('.sun-backlog-check').forEach(cb => {
+        cb.addEventListener('change', e => {
+          const item = state.sundayBacklog.find(x => x.id === e.target.dataset.id);
+          if (item) item.done = e.target.checked;
+          saveState();
+          renderMain();
+        });
+      });
+      document.querySelectorAll('.flex-check').forEach(cb => {
+        cb.addEventListener('change', e => {
+          const item = state.flexAdjustments.find(x => x.id === e.target.dataset.id);
+          if (item) item.done = e.target.checked;
+          saveState();
+          renderMain();
+        });
+      });
+      document.querySelectorAll('.open-lesson-btn').forEach(el => {
+        el.addEventListener('click', () => openLessonDetail(el.dataset.subj, parseInt(el.dataset.idx, 10), el.dataset.date));
+      });
+
+      const prevBtn = document.getElementById('prevDayBtn');
+      const nextBtn = document.getElementById('nextDayBtn');
+      const picker = document.getElementById('datePickerInput');
+      if (prevBtn) prevBtn.addEventListener('click', () => { state.selectedDate = addDays(state.selectedDate, -1); saveState(); renderMain(); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { state.selectedDate = addDays(state.selectedDate, 1); saveState(); renderMain(); });
+      if (picker) picker.addEventListener('change', e => { if (e.target.value) { state.selectedDate = e.target.value; saveState(); renderMain(); } });
+
+      document.querySelectorAll('.jump-date-btn').forEach(btn => {
+        btn.addEventListener('click', () => { state.selectedDate = btn.dataset.date; saveState(); renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      });
+
+      const qd = document.getElementById('quickDelayDayBtn');
+      if (qd) qd.addEventListener('click', () => { renderRescheduleModal(); document.getElementById('rescheduleModal').classList.remove('hidden'); });
+      document.querySelectorAll('.open-subj-shift').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('shiftSubjectSelect').value = btn.dataset.subj;
+          renderRescheduleModal();
+          document.getElementById('rescheduleModal').classList.remove('hidden');
+        });
+      });
+    }
+
+    document.querySelectorAll('.nav-btn, .nav-btn-m').forEach(btn => {
+      btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; saveState(); renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+    document.getElementById('themeSelect').addEventListener('change', e => { state.theme = e.target.value; applyTheme(state.theme); saveState(); });
+    document.getElementById('toeflDateSelect').addEventListener('change', e => { state.toeflExamDate = e.target.value; saveState(); renderMain(); showToast(`托福首考日已更新为 ${e.target.value}`); });
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => document.getElementById(btn.dataset.close).classList.add('hidden'));
+    });
+
+    // 单课详情按钮
+    document.getElementById('ldMarkAllBtn').addEventListener('click', () => {
+      if (!activeLessonCtx) return;
+      const { subj, idx } = activeLessonCtx;
+      const d = getLessonDetails(subj, idx);
+      d.steps.forEach((_, si) => { state.subChecks[`sub:${subj}:${idx}:${si}`] = true; });
+      state.checks[`subj:${subj}:${idx}`] = true;
+      saveState();
+      renderLessonChecklist();
+      renderMain();
+      showToast('本课所有精细步骤已标记完成');
+    });
+    document.getElementById('ldQuickErrBtn').addEventListener('click', () => {
+      if (!activeLessonCtx) return;
+      const { subj, idx } = activeLessonCtx;
+      const d = getLessonDetails(subj, idx);
+      document.getElementById('lessonDetailModal').classList.add('hidden');
+      document.getElementById('errSubj').value = SUBJECT_META[subj].name;
+      document.getElementById('errRef').value = `${d.ch || d.phase} ${d.title}`;
+      renderErrModal();
+      document.getElementById('toolsModal').classList.remove('hidden');
+    });
+
+    // 调期弹窗事件
+    document.getElementById('openRescheduleBtn').addEventListener('click', () => { renderRescheduleModal(); document.getElementById('rescheduleModal').classList.remove('hidden'); });
+    document.getElementById('smartRebalanceBtn').addEventListener('click', () => runSmartRebalance());
+    document.getElementById('moveUnfinishedSundayBtn').addEventListener('click', moveUnfinishedToSunday);
+    document.getElementById('moveSpecialDateBtn').addEventListener('click', movePickedToSpecialDate);
+    document.getElementById('applyShiftBtn').addEventListener('click', () => applyShift(document.getElementById('shiftSubjectSelect').value, parseInt(document.getElementById('shiftDeltaSelect').value, 10)));
+    document.getElementById('runAiAdjustBtn').addEventListener('click', runAiSmartAdjust);
+    document.getElementById('applyTravelBtn').addEventListener('click', () => {
+      applyTravelMode(
+        document.getElementById('travelStartInput').value,
+        document.getElementById('travelEndInput').value,
+        document.getElementById('travelNoteInput').value.trim()
+      );
+    });
+    document.getElementById('clearTravelBtn').addEventListener('click', () => {
+      snapshotForUndo();
+      state.travelDays = {};
+      saveState();
+      renderRescheduleModal();
+      renderMain();
+      showToast('已清除所有外出轻学日程');
+    });
+    document.getElementById('activeTravelList').addEventListener('click', e => {
+      if (e.target.classList.contains('rm-travel-btn')) {
+        snapshotForUndo();
+        delete state.travelDays[e.target.dataset.date];
+        saveState();
+        renderRescheduleModal();
+        renderMain();
+        showToast('已恢复该日正常学习计划');
+      }
+    });
+    document.getElementById('undoShiftBtn').addEventListener('click', () => {
+      if (!state.shiftHistory.length) { showToast('没有可撤销的调期记录'); return; }
+      const prev = state.shiftHistory.pop();
+      state.offsets = prev.offsets;
+      state.flexAdjustments = prev.flexAdjustments || [];
+      state.sundayBacklog = prev.sundayBacklog || [];
+      state.travelDays = prev.travelDays || {};
+      saveState();
+      renderRescheduleModal();
+      renderMain();
+      showToast('已撤销上一次智能调期');
+    });
+    document.getElementById('resetShiftBtn').addEventListener('click', () => {
+      snapshotForUndo();
+      state.offsets = { math: 0, physics: 0, chemistry: 0, japanese: 0, toefl: 0 };
+      state.flexAdjustments = [];
+      state.sundayBacklog = [];
+      state.travelDays = {};
+      saveState();
+      renderRescheduleModal();
+      renderMain();
+      showToast('已恢复初始排期');
+    });
+
+    // 目标校弹窗事件
+    document.getElementById('openSchoolBtn').addEventListener('click', () => { renderSchoolModal(); document.getElementById('schoolModal').classList.remove('hidden'); });
+    document.getElementById('schoolTierFilter').addEventListener('change', renderSchoolModal);
+    document.getElementById('recommendedSchoolsList').addEventListener('click', e => {
+      const btn = e.target.closest('.toggle-school-btn');
+      if (!btn) return;
+      const sc = RECOMMENDED_SCHOOLS.find(x => x.id === btn.dataset.id);
+      if (!sc) return;
+      const exists = state.targetSchools.some(s => s.id === sc.id);
+      if (exists) state.targetSchools = state.targetSchools.filter(s => s.id !== sc.id);
+      else state.targetSchools.push({ id: sc.id, label: `${sc.name}（${sc.major.split('/')[0].trim()}）` });
+      saveState();
+      renderSchoolModal();
+      updateHeaderBars();
+    });
+    document.getElementById('selectedSchoolsChips').addEventListener('click', e => {
+      if (e.target.classList.contains('rm-school-btn')) {
+        state.targetSchools = state.targetSchools.filter(s => s.id !== e.target.dataset.id);
+        saveState();
+        renderSchoolModal();
+        updateHeaderBars();
+      }
+    });
+    document.getElementById('addCustomSchoolBtn').addEventListener('click', () => {
+      const val = document.getElementById('customSchoolInput').value.trim();
+      if (!val) return;
+      state.targetSchools.push({ id: 'cs_' + Date.now(), label: val });
+      document.getElementById('customSchoolInput').value = '';
+      saveState();
+      renderSchoolModal();
+      updateHeaderBars();
+    });
+
+    // 提醒弹窗事件
+    document.getElementById('openNotifyBtn').addEventListener('click', () => { renderNotifyModal(); document.getElementById('notifyModal').classList.remove('hidden'); });
+    document.getElementById('closeAlertBtn').addEventListener('click', () => document.getElementById('inPageAlert').classList.add('hidden'));
+    document.getElementById('enableNotifyBtn').addEventListener('click', async () => {
+      state.notifyEnabled = true;
+      try { if (typeof Notification !== 'undefined' && Notification.permission === 'default') await Notification.requestPermission(); } catch (e) {}
+      saveState();
+      renderNotifyModal();
+      updateHeaderBars();
+      showToast('定时提醒已开启');
+    });
+    document.getElementById('testNotifyBtn').addEventListener('click', () => triggerReminderAlert('Study Nini 测试提醒', '桌面与提示音联动正常！到达学习块或睡前手机离卧时间都会这样提醒你。', '测试消息'));
+    document.getElementById('exportIcsBtn').addEventListener('click', exportIcsCalendar);
+    document.getElementById('addCustomRemBtn').addEventListener('click', () => {
+      const time = document.getElementById('customRemTime').value;
+      const text = document.getElementById('customRemText').value.trim();
+      if (!time || !text) { showToast('请填写提醒时间与内容'); return; }
+      state.customReminders.push({ id: 'cr_' + Date.now(), time, text, enabled: true });
+      document.getElementById('customRemText').value = '';
+      saveState();
+      renderNotifyModal();
+    });
+    document.getElementById('customReminderList').addEventListener('click', e => {
+      if (e.target.classList.contains('del-rem-btn')) {
+        state.customReminders = state.customReminders.filter(r => r.id !== e.target.dataset.id);
+        saveState();
+        renderNotifyModal();
+      }
+    });
+
+    // 错题本与备份事件
+    document.getElementById('openToolsBtn').addEventListener('click', () => { renderErrModal(); document.getElementById('toolsModal').classList.remove('hidden'); });
+    document.getElementById('addErrBtn').addEventListener('click', () => {
+      const subj = document.getElementById('errSubj').value;
+      const ref = document.getElementById('errRef').value.trim();
+      const note = document.getElementById('errNote').value.trim();
+      if (!ref) { showToast('请填写页码或题号索引'); return; }
+      state.errors.unshift({ id: 'err_' + Date.now(), subj, ref, note: note || '周日复盘重做', count: 0 });
+      document.getElementById('errRef').value = '';
+      document.getElementById('errNote').value = '';
+      saveState();
+      renderErrModal();
+    });
+    document.getElementById('errFilter').addEventListener('change', renderErrModal);
+    document.getElementById('errList').addEventListener('click', e => {
+      if (e.target.classList.contains('err-tick')) {
+        const item = state.errors.find(x => x.id === e.target.dataset.id);
+        if (item) { item.count = (item.count + 1) % 4; saveState(); renderErrModal(); }
+      } else if (e.target.classList.contains('err-del')) {
+        state.errors = state.errors.filter(x => x.id !== e.target.dataset.id);
+        saveState();
+        renderErrModal();
+      }
+    });
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      downloadFile(`Study_Nini_备份_${formatDate(new Date())}.json`, JSON.stringify(state, null, 2), 'application/json');
+      showToast('已导出完整备份文件');
+    });
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          state = { ...DEFAULT_STATE, ...parsed };
+          saveState();
+          applyTheme(state.theme);
+          renderMain();
+          renderErrModal();
+          showToast('备份已成功导入恢复');
+        } catch (err) { showToast('备份文件格式有误'); }
+      };
+      reader.readAsText(file);
+    });
+
+    setInterval(() => {
+      if (!state.notifyEnabled) return;
+      const now = new Date();
+      const hm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      const todayKey = formatDate(now);
+      [...getAutoReminders(), ...state.customReminders].forEach(r => {
+        const fk = `${todayKey}_${r.time}_${r.text}`;
+        if (r.time === hm && !state.firedToday[fk]) {
+          state.firedToday[fk] = true;
+          saveState();
+          triggerReminderAlert(`定时提醒（${r.time}）`, r.text);
+        }
+      });
+    }, 30000);
+
+    // ========================
+    // 10. GitHub 私密 Gist 三端自动云同步
+    // ========================
+    const GH_SYNC_KEY = 'study_nini_gh_sync_v1';
+    const GH_GIST_FILENAME = 'study_nini_cloud_sync.json';
+    let ghSyncTimer = null;
+    let ghLastVisibilityPull = 0;
+
+    function loadGhConfig() {
+      try {
+        const raw = localStorage.getItem(GH_SYNC_KEY);
+        if (raw) return { token: '', gistId: '', autoSync: true, lastSyncAt: '', ...JSON.parse(raw) };
+      } catch (e) {}
+      return { token: '', gistId: '', autoSync: true, lastSyncAt: '' };
+    }
+    let ghConfig = loadGhConfig();
+
+    function saveGhConfig() {
+      try { localStorage.setItem(GH_SYNC_KEY, JSON.stringify(ghConfig)); } catch (e) {}
+      updateCloudSyncUi();
+    }
+
+    function updateCloudSyncUi(customBadge) {
+      const badge = document.getElementById('ghSyncStatusBadge');
+      const dot = document.getElementById('cloudSyncDot');
+      const configured = Boolean(ghConfig.token && ghConfig.gistId);
+      if (dot) dot.classList.toggle('hidden', !(configured && ghConfig.autoSync));
+      if (!badge) return;
+      if (customBadge) {
+        badge.textContent = customBadge;
+      } else if (!configured) {
+        badge.textContent = '未开启';
+      } else if (ghConfig.lastSyncAt) {
+        badge.textContent = `已同步 ${ghConfig.lastSyncAt}`;
+      } else {
+        badge.textContent = ghConfig.autoSync ? '已连接' : '已暂停自动同步';
+      }
+    }
+
+    function showGhMsg(msg, isError) {
+      const el = document.getElementById('ghSyncMsg');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.style.color = isError ? '#b91c1c' : 'var(--text-main)';
+    }
+
+    function getSanitizedCloudState() {
+      const copy = JSON.parse(JSON.stringify(state));
+      if (copy.aiConfig) copy.aiConfig.key = '';
+      return copy;
+    }
+
+    function formatNowHM() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    }
+
+    function scheduleCloudPush() {
+      if (!ghConfig.token || !ghConfig.gistId || !ghConfig.autoSync) return;
+      clearTimeout(ghSyncTimer);
+      updateCloudSyncUi('待同步...');
+      ghSyncTimer = setTimeout(() => {
+        pushToGithubGist(true);
+      }, 1500);
+    }
+
+    async function pushToGithubGist(silent = false) {
+      if (!ghConfig.token || !ghConfig.gistId) {
+        if (!silent) showGhMsg('请先填写 GitHub 令牌并点击「保存并连接」。', true);
+        return false;
+      }
+      updateCloudSyncUi('上传中...');
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(ghConfig.gistId)}`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `token ${ghConfig.token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            description: 'Study Nini 私密云同步存档',
+            files: {
+              [GH_GIST_FILENAME]: {
+                content: JSON.stringify(getSanitizedCloudState(), null, 2)
+              }
+            }
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        ghConfig.lastSyncAt = formatNowHM();
+        saveGhConfig();
+        if (!silent) {
+          showGhMsg(`已上传最新进度到云端（${ghConfig.lastSyncAt}）。`, false);
+          showToast('已同步到 GitHub 私密云端');
+        }
+        return true;
+      } catch (err) {
+        updateCloudSyncUi('上传失败');
+        if (!silent) showGhMsg(`上传失败（${err.message}），请检查令牌权限或网络。`, true);
+        return false;
+      }
+    }
+
+    async function pullFromGithubGist(forceApply = false, silent = false) {
+      if (!ghConfig.token || !ghConfig.gistId) {
+        if (!silent) showGhMsg('请先填写 GitHub 令牌和私密 Gist ID。', true);
+        return false;
+      }
+      updateCloudSyncUi('拉取中...');
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(ghConfig.gistId)}`, {
+          method: 'GET',
+          cache: 'no-store',
+          headers: {
+            'Authorization': `token ${ghConfig.token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const fileObj = data.files && data.files[GH_GIST_FILENAME];
+        if (!fileObj || !fileObj.content) {
+          if (!silent) showGhMsg('云端存档尚未写入数据，正在自动上传本机进度...', false);
+          return await pushToGithubGist(silent);
+        }
+        const cloudState = JSON.parse(fileObj.content);
+        const localTs = Number(state.updatedAt || 0);
+        const cloudTs = Number(cloudState.updatedAt || 0);
+        if (forceApply || cloudTs > localTs) {
+          const localAiKey = state.aiConfig ? state.aiConfig.key : '';
+          state = {
+            ...DEFAULT_STATE,
+            ...cloudState,
+            offsets: { ...DEFAULT_STATE.offsets, ...(cloudState.offsets || {}) },
+            aiConfig: { ...DEFAULT_STATE.aiConfig, ...(cloudState.aiConfig || {}), key: localAiKey }
+          };
+          saveState({ fromCloud: true });
+          applyTheme(state.theme);
+          renderMain();
+          renderErrModal();
+          ghConfig.lastSyncAt = formatNowHM();
+          saveGhConfig();
+          if (!silent) {
+            showGhMsg(`已从云端拉取最新进度（${ghConfig.lastSyncAt}）。`, false);
+            showToast('已同步云端最新打卡进度');
+          }
+        } else {
+          ghConfig.lastSyncAt = formatNowHM();
+          saveGhConfig();
+          if (!silent) showGhMsg('本机已是最新进度，无需覆盖。', false);
+        }
+        return true;
+      } catch (err) {
+        updateCloudSyncUi('拉取失败');
+        if (!silent) showGhMsg(`拉取失败（${err.message}），请检查令牌与 Gist ID 是否正确。`, true);
+        return false;
+      }
+    }
+
+    async function connectGithubGist() {
+      const token = document.getElementById('ghTokenInput').value.trim();
+      const gistId = document.getElementById('ghGistIdInput').value.trim();
+      const autoSync = document.getElementById('ghAutoSyncToggle').checked;
+      if (!token) {
+        showGhMsg('请先填入带有 gist 权限的 GitHub 令牌。', true);
+        return;
+      }
+      ghConfig.token = token;
+      ghConfig.autoSync = autoSync;
+      if (!gistId) {
+        updateCloudSyncUi('创建存档中...');
+        try {
+          const res = await fetch('https://api.github.com/gists', {
+            method: 'POST',
+            headers: {
+              'Authorization': `token ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              description: 'Study Nini 私密云同步存档',
+              public: false,
+              files: {
+                [GH_GIST_FILENAME]: {
+                  content: JSON.stringify(getSanitizedCloudState(), null, 2)
+                }
+              }
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const created = await res.json();
+          ghConfig.gistId = created.id;
+          ghConfig.lastSyncAt = formatNowHM();
+          document.getElementById('ghGistIdInput').value = created.id;
+          saveGhConfig();
+          showGhMsg(`已自动创建私密云存档！Gist ID：${created.id}。在手机和 iPad 上填入同一组令牌和这个 ID，即可三端自动同步。`, false);
+          showToast('私密云存档已创建并开启同步');
+        } catch (err) {
+          updateCloudSyncUi('创建失败');
+          showGhMsg(`创建私密存档失败（${err.message}），请确认令牌已勾选 gist 权限。`, true);
+        }
+      } else {
+        ghConfig.gistId = gistId;
+        saveGhConfig();
+        await pullFromGithubGist(false, false);
+      }
+    }
+
+    function syncGhInputsFromConfig() {
+      const tk = document.getElementById('ghTokenInput');
+      const gid = document.getElementById('ghGistIdInput');
+      const tog = document.getElementById('ghAutoSyncToggle');
+      if (tk) tk.value = ghConfig.token || '';
+      if (gid) gid.value = ghConfig.gistId || '';
+      if (tog) tog.checked = ghConfig.autoSync !== false;
+      updateCloudSyncUi();
+    }
+
+    document.getElementById('openToolsBtn').addEventListener('click', syncGhInputsFromConfig);
+    document.getElementById('ghConnectBtn').addEventListener('click', connectGithubGist);
+    document.getElementById('ghPullBtn').addEventListener('click', () => pullFromGithubGist(true, false));
+    document.getElementById('ghPushBtn').addEventListener('click', () => pushToGithubGist(false));
+    document.getElementById('ghAutoSyncToggle').addEventListener('change', e => {
+      ghConfig.autoSync = e.target.checked;
+      saveGhConfig();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && ghConfig.token && ghConfig.gistId && ghConfig.autoSync) {
+        const now = Date.now();
+        if (now - ghLastVisibilityPull > 15000) {
+          ghLastVisibilityPull = now;
+          pullFromGithubGist(false, true);
+        }
+      }
+    });
+
+    applyTheme(state.theme);
+    renderMain();
+    updateCloudSyncUi();
+    if (ghConfig.token && ghConfig.gistId && ghConfig.autoSync) {
+      pullFromGithubGist(false, true);
+    }
+  </script>
+</body>
+</html>
