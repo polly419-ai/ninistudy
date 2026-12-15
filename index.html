@@ -155,6 +155,10 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      @keyframes aiSpin { to { transform: rotate(360deg); } }
+    .ai-spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 9999px; animation: aiSpin 0.75s linear infinite; vertical-align: middle; }
+    @keyframes aiPulseBar { 0%, 100% { width: 25%; margin-left: 0%; } 50% { width: 55%; margin-left: 45%; } }
+    .ai-loading-bar { height: 4px; border-radius: 9999px; background-color: var(--primary); animation: aiPulseBar 1.3s ease-in-out infinite; }
   </style>
 </head>
 <body data-theme="default">
@@ -429,7 +433,10 @@
             <input id="aiKeyInput" type="password" placeholder="粘贴你的 Gemini 或 OpenAI API Key（仅存本地浏览器）" class="w-full rounded-lg border px-2.5 py-1.5 text-xs" />
           </div>
         </details>
-        <button id="runAiAdjustBtn" class="btn-primary w-full py-2 rounded-lg text-xs font-semibold">生成 AI 调期诊断并自动调整</button>
+        <button id="runAiAdjustBtn" class="btn-primary w-full py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition">
+          <span id="runAiSpinner" class="ai-spinner hidden"></span>
+          <span id="runAiBtnText">生成 AI 调期诊断并自动调整</span>
+        </button>
         <div id="aiAdviceBox" class="hidden p-2.5 rounded-lg border text-xs leading-relaxed" style="border-color: var(--border); background-color: var(--bg-card);"></div>
       </div>
 
@@ -2225,7 +2232,29 @@
         return;
       }
 
-      adviceBox.textContent = `正在连接 ${provider === 'gemini' ? 'Google Gemini' : '外部 AI'} 深度分析你的今日情况并重构时间表...`;
+      const btnEl = document.getElementById('runAiAdjustBtn');
+      const spinEl = document.getElementById('runAiSpinner');
+      const btnTextEl = document.getElementById('runAiBtnText');
+      if (btnEl) { btnEl.disabled = true; btnEl.classList.add('opacity-80', 'cursor-wait'); }
+      if (spinEl) spinEl.classList.remove('hidden');
+
+      let elapsedSec = 0;
+      const updateLoadingView = () => {
+        if (btnTextEl) btnTextEl.textContent = `AI 正在分析并重排日程（已用 ${elapsedSec} 秒）...`;
+        adviceBox.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 font-semibold" style="color: var(--primary);">
+              <span class="ai-spinner"></span>
+              <span>正在连接 ${provider === 'gemini' ? 'Google Gemini' : '外部 AI'} 深度分析今日情况（${elapsedSec}s）...</span>
+            </div>
+            <div class="w-full h-1 rounded-full overflow-hidden bg-black/10"><div class="ai-loading-bar"></div></div>
+            <div class="text-[11px]" style="color: var(--text-muted);">通常需要 3—8 秒；若超过 18 秒未响应，将自动切换本地智能引擎完成重排。</div>
+          </div>`;
+      };
+      updateLoadingView();
+      const loadTimer = setInterval(() => { elapsedSec++; updateLoadingView(); }, 1000);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 18000);
       const info = getDayInfo(dateStr);
       const baseBlocks = getBaseTimeBlocksForDate(dateStr);
       const blockSnapshot = baseBlocks.map(b => `${b.id} | ${b.time} | ${b.tag} | subj=${b.subj || 'none'} | ${b.title}`).join('\n');
@@ -2262,6 +2291,7 @@ ${blockSnapshot}
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
           const res = await fetch(url, {
             method: 'POST',
+            signal: controller.signal,
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
           });
@@ -2271,6 +2301,7 @@ ${blockSnapshot}
           const url = endpoint || 'https://api.openai.com/v1/chat/completions';
           const res = await fetch(url, {
             method: 'POST',
+            signal: controller.signal,
             headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
             body: JSON.stringify({ model, messages: [{ role: 'user', content: sysPrompt }], max_tokens: 1200 })
           });
@@ -2328,7 +2359,14 @@ ${blockSnapshot}
         showToast('AI 已重构今日时间表');
       } catch (err) {
         const msg = analyzeAndRebuildDayLocal(dateStr, userPrompt, picked);
-        adviceBox.textContent = `【外部 AI 连接未返回有效结构，已切换内置智能分析引擎】${msg}`;
+        const reasonTip = err && err.name === 'AbortError' ? '外部 AI 响应超时（18秒）' : '外部 AI 连接未返回有效结构';
+        adviceBox.textContent = `【${reasonTip}，已自动切换内置智能分析引擎】${msg}`;
+      } finally {
+        clearInterval(loadTimer);
+        clearTimeout(timeoutId);
+        if (btnEl) { btnEl.disabled = false; btnEl.classList.remove('opacity-80', 'cursor-wait'); }
+        if (spinEl) spinEl.classList.add('hidden');
+        if (btnTextEl) btnTextEl.textContent = '生成 AI 调期诊断并自动调整';
       }
     }
 
