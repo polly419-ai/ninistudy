@@ -1049,6 +1049,15 @@
       return validDates[pos];
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function hmToMins(hm) {
       const [h, m] = String(hm || '08:00').split(':').map(Number);
       return (isNaN(h) ? 8 : h) * 60 + (isNaN(m) ? 0 : m);
@@ -2293,9 +2302,13 @@ ${blockSnapshot}
             method: 'POST',
             signal: controller.signal,
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: sysPrompt }] }],
+              generationConfig: { responseMimeType: 'application/json', temperature: 0.3 }
+            })
           });
           const json = await res.json();
+          if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
           rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
         } else {
           const url = endpoint || 'https://api.openai.com/v1/chat/completions';
@@ -2306,6 +2319,7 @@ ${blockSnapshot}
             body: JSON.stringify({ model, messages: [{ role: 'user', content: sysPrompt }], max_tokens: 1200 })
           });
           const json = await res.json();
+          if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
           rawText = json?.choices?.[0]?.message?.content?.trim() || '';
         }
 
