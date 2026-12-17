@@ -435,9 +435,10 @@
         </details>
         <button id="runAiAdjustBtn" class="btn-primary w-full py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition">
           <span id="runAiSpinner" class="ai-spinner hidden"></span>
-          <span id="runAiBtnText">生成 AI 调期诊断并自动调整</span>
+          <span id="runAiBtnText">让 AI 深度分析并给出多个修改方案供选择</span>
         </button>
         <div id="aiAdviceBox" class="hidden p-2.5 rounded-lg border text-xs leading-relaxed" style="border-color: var(--border); background-color: var(--bg-card);"></div>
+        <div id="aiOptionsContainer" class="hidden space-y-2.5"></div>
       </div>
 
       <!-- 历史与撤销 -->
@@ -601,7 +602,7 @@
     // ========================
     // 1. 核心数据与学科精细知识点库
     // ========================
-    const PLAN_START = '2026-12-15';
+    const PLAN_START = '2026-12-18';
 
     const RECOMMENDED_SCHOOLS = [
       { id: 'waseda', name: '早稻田大学', major: '基干理工（情报理工）/ 先进理工（生命医科学）', tier: '核心目标', eju: '仅限6月EJU', toefl: '建议4.5+(旧85+)', reason: '私立理工顶配，2028入学仅认2027年6月EJU，计算机与生命科学均极强。' },
@@ -617,11 +618,11 @@
     ];
 
     const SUBJECT_META = {
-      math: { name: '数学', days: [1,2,3,4,5,6], start: '2026-12-15', book: '《理解しやすい 数学I+A / II+B / III+C》+ 青本 +《实战问题集》' },
-      physics: { name: '物理', days: [1,3,5], start: '2026-12-16', book: '《理解しやすい 物理》+ 旺文社《物理公式106》+《实战》' },
-      chemistry: { name: '化学', days: [2,4,6], start: '2026-12-15', book: '《理解しやすい 化学I・II》+ 旺文社有机/无机两小本 +《实战》' },
-      japanese: { name: '日语', days: [1,2,3,4,5,6], start: '2026-12-15', book: '《考前对策》五册 +《红蓝宝书1000题》+ アルク《速攻》四册' },
-      toefl: { name: '托福', days: [1,2,3,4,5,6], start: '2026-12-15', book: '《45天突破版》+ 电脑端2026新托福机考阅读/听力/写作盲打/口语录音' }
+      math: { name: '数学', days: [1,2,3,4,5,6], start: '2026-12-18', book: '《理解しやすい 数学I+A / II+B / III+C》+ 青本 +《实战问题集》' },
+      physics: { name: '物理', days: [1,3,5], start: '2026-12-18', book: '《理解しやすい 物理》+ 旺文社《物理公式106》+《实战》' },
+      chemistry: { name: '化学', days: [2,4,6], start: '2026-12-19', book: '《理解しやすい 化学I・II》+ 旺文社有机/无机两小本 +《实战》' },
+      japanese: { name: '日语', days: [1,2,3,4,5,6], start: '2026-12-18', book: '《考前对策》五册 +《红蓝宝书1000题》+ アルク《速攻》四册' },
+      toefl: { name: '托福', days: [1,2,3,4,5,6], start: '2026-12-18', book: '《45天突破版》+ 电脑端2026新托福机考阅读/听力/写作盲打/口语录音' }
     };
 
     const MATH_LESSONS = [
@@ -1137,13 +1138,14 @@
       if (info.type === 'sunday') {
         const sundayTasks = state.sundayBacklog.filter(x => x.targetSunday === dateStr);
         return [
-          { id: 'wake', time: `${info.wake}—${addMinsStr(info.wake, 45)}`, tag: '生活', title: '起床拉窗帘见光、吃早饭（醒后不摸手机）', detail: '保底8小时睡眠，唤醒生物钟' },
-          { id: 'sun_review', time: info.tier <= 2 ? '09:15—11:45' : '08:30—11:00', tag: '周日清零', subj: 'review', title: '本周各科错题重做 + 旺文社三小本/N2错题复盘', detail: sundayTasks.length ? `含 ${sundayTasks.length} 项顺延补漏任务，请在下方清单逐一划销` : '合书重做本周装订本错题，勾满3次彻底划掉' },
-          { id: 'sun_lunch', time: '12:00—14:00', tag: '休息', title: '午饭与自由放松', detail: '恢复精力，处理一周杂事' },
-          { id: 'sun_rest', time: '14:00—16:30', tag: '休息', title: '彻底休息与整理球包装备', detail: '周日下午不排硬性刷题任务' },
+          { id: 'wake', time: `${info.wake}—${addMinsStr(info.wake, 45)}`, tag: '生活', title: '起床拉窗帘见光、吃早饭', detail: '保底8小时睡眠，轻松开启周日' },
+          { id: 'sun_review', time: info.tier <= 2 ? '09:30—11:45' : '08:45—11:15', tag: '周日清零', subj: 'review', title: '本周各科错题重做 + 旺文社三小本/N2错题复盘', detail: sundayTasks.length ? `含 ${sundayTasks.length} 项顺延补漏任务，请在下方清单逐一划销` : '合书重做本周装订本错题，勾满3次彻底划掉' },
+          { id: 'sun_lunch', time: '11:45—13:30', tag: '娱乐休息', title: '午饭、午睡与自由娱乐（追剧/刷手机/听歌）', detail: '彻底放空不碰教材，恢复一周精力' },
+          { id: 'sun_rest', time: '13:30—16:00', tag: '电脑开发', title: '电脑专属时间：维护羽毛球小程序 / 制作新网站与程序', detail: '每周固定大块专注开发时段，放心写代码、调试上线或做新工具' },
+          { id: 'sun_fun', time: '16:00—17:00', tag: '娱乐休息', title: '自由娱乐放松与整理球包装备', detail: '出发打球前留足缓冲时间' },
           { id: 'sun_ball', time: '17:00—22:00', tag: '运动', title: '固定打球与往返通勤', detail: '尽情打球释放压力' },
-          { id: 'sun_bath', time: '22:00—22:45', tag: '生活', title: '回家洗澡（30—40分钟）与拉伸放松', detail: '拉伸缓解疲劳' },
-          { id: 'sun_sleep', time: `${info.phoneOut}—${info.sleep}`, tag: '睡眠', title: `手机放卧室外充电，${info.sleep}准时熄灯`, detail: '绝对禁止躺在床上补熬夜任务' }
+          { id: 'sun_bath', time: '22:00—22:50', tag: '生活·娱乐', title: '回家洗澡拉伸 + 睡前轻松娱乐', detail: '听歌看轻松内容放松大脑' },
+          { id: 'sun_sleep', time: `${info.phoneOut}—${info.sleep}`, tag: '睡眠', title: `手机放卧室外充电，${info.sleep}准时熄灯`, detail: '保底睡眠，不熬夜补任务' }
         ];
       }
 
@@ -1165,13 +1167,21 @@
       ];
 
       if (info.type === 'badminton') {
-        blocks.push({ id: 'eve_ball', time: '18:00—21:00', tag: '运动', title: '出门练球、拉伸与返程（17:30收拾球包）', detail: '每周四次晚间练球日，彻底放空大脑' });
+        blocks.push(
+          { id: 'eve_prep', time: '17:30—18:00', tag: '休息', title: '吃简餐、听歌放松与收拾球包', detail: '白天学习到此收尾，轻松切换运动模式' },
+          { id: 'eve_ball', time: '18:00—21:00', tag: '运动', title: '出门练球、拉伸与返程', detail: '每周四次晚间练球日，尽情运动释放压力' },
+          { id: 'bath', time: '21:00—21:45', tag: '生活', title: '洗澡与拉伸放松', detail: '洗漱恢复体力' },
+          { id: 'night_rev', time: '21:45—22:45', tag: '娱乐 · 轻开发', title: '自由娱乐（追剧/游戏）或用电脑轻量维护小程序与网站', detail: '练球日晚上不排硬刷题，按心情放松娱乐或顺手修个小程序细节（10分钟睡前外语音频随缘听）' }
+        );
       } else {
-        blocks.push({ id: 'eve_study', time: '18:00—21:00', tag: '全天日加练', subj: 'extra', title: '18:00—19:30晚饭休息；19:30—21:00专项补弱/计时练习', detail: '周三、周六晚可用来攻克当日最难错题或补记述/电脑模考' });
+        blocks.push(
+          { id: 'eve_fun', time: '17:30—19:00', tag: '娱乐休息', title: '晚饭 + 自由娱乐放松（追剧/打游戏/听歌/刷手机）', detail: '全天学习日傍晚固定留出1.5小时彻底娱乐，劳逸结合' },
+          { id: 'eve_study', time: '19:00—20:45', tag: '电脑开发', subj: 'extra', title: '电脑项目专属时段：维护羽毛球小程序 / 制作新网站与程序', detail: '周三、周六晚专心搞自己的程序与网站项目，灵感满满不与备考冲突' },
+          { id: 'bath', time: '20:45—21:30', tag: '生活', title: '洗澡与晚间休整', detail: '彻底放松切换睡前节奏' },
+          { id: 'night_rev', time: '21:30—22:30', tag: '娱乐 · 轻收口', title: '15分钟错题/小本复盘 + 45分钟自由娱乐放松', detail: '轻松刷完标星词或音频后自由放松，不熬夜' }
+        );
       }
       blocks.push(
-        { id: 'bath', time: '21:00—21:45', tag: '生活', title: '洗澡（30—40分钟）与晚间休整', detail: '洗漱彻底放松，准备轻量收尾' },
-        { id: 'night_rev', time: '21:45—22:30', tag: '轻量复盘', title: '翻旺文社三小本10分钟 + 睡前15分钟外语音频', detail: '只听当天复盘音频，不开启高耗脑新题' },
         { id: 'sleep', time: `${info.phoneOut}—${info.sleep}`, tag: '睡眠', title: `手机放卧室外充电，${info.sleep}准时熄灯`, detail: '保底8小时睡眠，长个子与记忆巩固黄金期' }
       );
       return blocks;
@@ -1184,7 +1194,7 @@
     const DEFAULT_STATE = {
       activeTab: 'schedule',
       theme: 'default',
-      selectedDate: '2026-12-15',
+      selectedDate: '2026-12-18',
       toeflExamDate: '2027-03-27',
       targetSchools: [
         { id: 'waseda', label: '早稻田大学（基干/先进理工）' },
@@ -1203,6 +1213,8 @@
       firedToday: {},
       travelDays: {},
       dayOverrides: {},
+      autoEvaluatedDates: [],
+      autoMissedShifts: [],
       aiConfig: { provider: 'gemini', endpoint: '', key: '', model: 'gemini-2.5-flash' }
     };
 
@@ -1219,6 +1231,8 @@
             selectedDate: getAutoTodayDate(),
             offsets: { ...DEFAULT_STATE.offsets, ...(parsed.offsets || {}) },
             dayOverrides: { ...(parsed.dayOverrides || {}) },
+            autoEvaluatedDates: Array.isArray(parsed.autoEvaluatedDates) ? parsed.autoEvaluatedDates : [],
+            autoMissedShifts: Array.isArray(parsed.autoMissedShifts) ? parsed.autoMissedShifts : [],
             aiConfig: { ...DEFAULT_STATE.aiConfig, ...(parsed.aiConfig || {}) }
           };
         }
@@ -1339,12 +1353,18 @@
             <div class="flex flex-wrap items-center gap-1.5">
               ${state.selectedDate !== autoToday ? `<button id="jumpTodayBtn" class="btn-primary px-2.5 py-1.5 rounded-lg text-xs font-semibold">回到今天</button>` : ''}
               <button id="prevDayBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold soft-box hover:opacity-80">◀ 前一天</button>
-              <input id="datePickerInput" type="date" value="${state.selectedDate}" min="2026-12-15" max="2027-06-30" class="rounded-lg border px-2.5 py-1 text-xs font-semibold" />
+              <input id="datePickerInput" type="date" value="${state.selectedDate}" min="2026-12-18" max="2027-06-30" class="rounded-lg border px-2.5 py-1 text-xs font-semibold" />
               <button id="nextDayBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold soft-box hover:opacity-80">后一天 ▶</button>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-xs" style="border-color: var(--border); background-color: var(--accent-soft);">
+          ${(state.autoMissedShifts && state.autoMissedShifts.length) ? `
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl border text-xs bg-rose-50 text-rose-800 border-rose-200">
+              <span>已监测到 ${state.autoMissedShifts.length} 天整日未打卡学习任务（最近：${state.autoMissedShifts[state.autoMissedShifts.length - 1].date}），整体学习进度已自动往后顺延 ${state.autoMissedShifts.length} 天。</span>
+              <button id="undoAutoMissBtn" class="px-2.5 py-1 rounded-lg bg-white border border-rose-300 text-rose-700 font-semibold shrink-0 hover:opacity-85">撤销最近顺延</button>
+            </div>
+          ` : ''}
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-xs" style="border-color: var(--border); background-color: var(--accent-soft);">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-extrabold tabular-nums" style="color: var(--primary);">现在时间：${nowHm}</span>
               <span class="opacity-50">|</span>
@@ -1454,10 +1474,10 @@
             <p class="text-xs" style="color: var(--text-muted);">每4天同步前移30分钟，点击任意一行可直接跳转查看该天时间表：</p>
             <div class="space-y-1.5 text-xs">
               ${[
-                { d: '12/15—12/18', t: '阶梯一', w: '09:00起 / 00:15离卧 / 01:00睡', target: '2026-12-15', note: '跑通手机异室隔离与白天学习块' },
-                { d: '12/19—12/22', t: '阶梯二', w: '08:30起 / 23:45离卧 / 00:30睡', target: '2026-12-19', note: '周日固定半天清零本周错题' },
-                { d: '12/23—12/26', t: '阶梯三', w: '08:00起 / 23:15离卧 / 00:00睡', target: '2026-12-23', note: '上午形成“数学+理化”双黄金块' },
-                { d: '12/27起稳定', t: '阶梯四', w: '07:30起 / 22:45离卧 / 23:30睡', target: '2026-12-27', note: '稳保5.5小时高浓度学习 + 8小时睡眠' }
+                { d: '12/18—12/21', t: '阶梯一', w: '09:00起 / 00:15离卧 / 01:00睡', target: '2026-12-18', note: '从明天重启：跑通学习块 + 娱乐与电脑开发时段' },
+                { d: '12/22—12/25', t: '阶梯二', w: '08:30起 / 23:45离卧 / 00:30睡', target: '2026-12-22', note: '周日固定半天清零错题 + 下午大块写程序娱乐' },
+                { d: '12/26—12/29', t: '阶梯三', w: '08:00起 / 23:15离卧 / 00:00睡', target: '2026-12-26', note: '上午形成“数学+理化”双黄金块' },
+                { d: '12/30起稳定', t: '阶梯四', w: '07:30起 / 22:45离卧 / 23:30睡', target: '2026-12-30', note: '稳保核心学习 + 每日娱乐与小程序维护 + 8小时睡眠' }
               ].map(row => `
                 <button class="jump-date-btn w-full text-left p-2.5 rounded-xl soft-box flex items-center justify-between gap-2 hover:opacity-85" data-date="${row.target}">
                   <div>
@@ -1990,46 +2010,141 @@
       return intervals.sort((a, b) => a.start - b.start);
     }
 
-    function analyzeAndRebuildDayLocal(dateStr, userPrompt, picked) {
+    function checkMissedFullDaysAndAutoShift() {
+      const todayReal = formatDate(new Date());
+      if (todayReal <= PLAN_START) return;
+      if (!Array.isArray(state.autoEvaluatedDates)) state.autoEvaluatedDates = [];
+      if (!Array.isArray(state.autoMissedShifts)) state.autoMissedShifts = [];
+      const studyIds = ['b1_math', 'b2_sci', 'b3_jp', 'b4_toefl'];
+      let cur = PLAN_START;
+      let shiftedCount = 0;
+      while (cur < todayReal) {
+        if (!state.autoEvaluatedDates.includes(cur)) {
+          const dInfo = getDayInfo(cur);
+          const isTravel = Boolean(state.travelDays && state.travelDays[cur]);
+          if (dInfo.dow !== 0 && !isTravel) {
+            const anyDone = studyIds.some(bid => Boolean(state.checks[`sched:${cur}:${bid}`]));
+            if (!anyDone) {
+              Object.keys(SUBJECT_META).forEach(s => {
+                state.offsets[s] = (state.offsets[s] || 0) + 1;
+              });
+              state.autoMissedShifts.push({ date: cur, shiftedAt: Date.now() });
+              shiftedCount++;
+            }
+          }
+          state.autoEvaluatedDates.push(cur);
+        }
+        cur = addDays(cur, 1);
+      }
+      if (shiftedCount > 0) {
+        saveState();
+        showToast(`监测到过去有 ${shiftedCount} 天未打卡学习任务，已自动将整体学习任务顺延 ${shiftedCount} 天`);
+      }
+    }
+
+    function handleEarlyTaskCompletion(dateStr, blockId) {
+      const studyIds = ['b1_math', 'b2_sci', 'b3_jp', 'b4_toefl'];
+      if (!studyIds.includes(blockId)) return '';
+      const todayReal = formatDate(new Date());
+      if (dateStr !== todayReal) return '';
+
+      const blocks = getTimeBlocksForDate(dateStr);
+      const targetIdx = blocks.findIndex(b => b.id === blockId);
+      if (targetIdx === -1) return '';
+      const target = blocks[targetIdx];
+      const ps = String(target.time || '').split('—');
+      if (ps.length !== 2) return '';
+      const bStart = hmToMins(ps[0].trim());
+      const bEnd = hmToMins(ps[1].trim());
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      // 只有比原定结束时间至少早 15 分钟完成，才触发自动前移
+      if (nowMins >= bEnd - 15) return '';
+      const savedMins = Math.max(15, bEnd - Math.max(nowMins, bStart));
+
+      const fixedIds = ['eve_ball', 'sun_ball', 'sleep', 'sun_sleep', 'eve_sleep'];
+      let cursor = Math.max(nowMins + 5, bStart);
+      const updated = blocks.map((b, i) => {
+        if (i <= targetIdx) {
+          if (i === targetIdx) {
+            return { ...b, detail: `【已提前约${savedMins}分钟完成】${b.detail || ''}` };
+          }
+          return { ...b };
+        }
+        if (fixedIds.includes(b.id) || state.checks[`sched:${dateStr}:${b.id}`]) {
+          return { ...b };
+        }
+        const bps = String(b.time || '').split('—');
+        if (bps.length !== 2) return { ...b };
+        const s = hmToMins(bps[0].trim());
+        const e = hmToMins(bps[1].trim());
+        const dur = Math.max(25, e - s);
+        if (cursor < s) {
+          const nextS = cursor;
+          const nextE = nextS + dur;
+          // 避免撞上 18:00 固定打球
+          const hasBallLater = blocks.some(x => x.id === 'eve_ball' || x.id === 'sun_ball');
+          if (!hasBallLater || nextE <= hmToMins('17:50')) {
+            cursor = nextE + 10;
+            return { ...b, time: `${minsToHm(nextS)}—${minsToHm(nextE)}` };
+          }
+        }
+        cursor = Math.max(cursor, e + 10);
+        return { ...b };
+      });
+
+      // 把省出来的时间追加成“提前完成奖励：娱乐/电脑写程序”
+      const bonusIdx = updated.findIndex(b => b.id === 'early_bonus');
+      const bonusTitle = `提前完成奖励（+${savedMins}分钟）：自由娱乐或维护小程序/网站`;
+      if (bonusIdx !== -1) {
+        updated[bonusIdx].title = bonusTitle;
+      } else {
+        const insertBefore = updated.findIndex(b => b.id === 'eve_ball' || b.id === 'sleep' || b.id === 'sun_sleep' || b.id === 'eve_sleep');
+        const bonusBlock = {
+          id: 'early_bonus',
+          time: `${minsToHm(Math.min(cursor, hmToMins('21:30')))}—${minsToHm(Math.min(cursor + savedMins, hmToMins('22:30')))}`,
+          tag: '提前奖励·娱乐/开发',
+          title: bonusTitle,
+          detail: '因为你高效提前完成任务，后续日程已自动前移，多出的时间完全归你自由支配'
+        };
+        if (insertBefore > 0) updated.splice(insertBefore, 0, bonusBlock);
+        else updated.push(bonusBlock);
+      }
+
+      if (!state.dayOverrides) state.dayOverrides = {};
+      state.dayOverrides[dateStr] = {
+        modeTag: '提前完成·已自动前移',
+        summary: `提前完成「${target.title}」省出约 ${savedMins} 分钟，后续任务已前移，多出时间转为娱乐与电脑开发`,
+        wakeTime: getDayInfo(dateStr).wake,
+        sleepTime: getDayInfo(dateStr).sleep,
+        blocks: updated,
+        createdAt: Date.now()
+      };
+      return `提前完成「${target.title}」省出 ${savedMins} 分钟，后续日程已自动前移并追加娱乐/开发时间！`;
+    }
+
+    function buildSingleScheduleVariant(dateStr, userPrompt, variantMode) {
       const info = getDayInfo(dateStr);
       const baseBlocks = getBaseTimeBlocksForDate(dateStr);
       const p = userPrompt || '';
-
-      const isTravelIntent = /旅游|出门旅游|旅行|出远门|高铁|飞机/.test(p);
-      if (isTravelIntent) {
-        const sDate = document.getElementById('travelStartInput').value || dateStr;
-        const eDate = document.getElementById('travelEndInput').value || sDate;
-        applyTravelMode(sDate, eDate, p.slice(0, 14) || '出门旅游', true);
-        return `已识别外出/旅游场景，将 ${sDate} 至 ${eDate} 切换为「外出轻学模式」，并重排了返程后的重度任务。`;
-      }
-
       const busyIntervals = parseBusyIntervals(p);
       const wakePromptOnly = busyIntervals.length ? p.replace(/(上午|早上|中午|下午|傍晚|晚上)?\s*[0-9]{1,2}\s*(?:点|:|：)\s*(?:[0-9]{1,2}|半)?\s*(?:到|至|-|—|~)\s*(?:上午|早上|中午|下午|傍晚|晚上)?\s*[0-9]{1,2}\s*(?:点|:|：)\s*(?:[0-9]{1,2}|半)?/g, '') : p;
       const newWake = parseWakeTimeFromPrompt(wakePromptOnly, info.wake);
       const noBall = /不用打球|不打球|不去打球|不练球|取消.*球|没去打球|不用练球|不打羽毛球|羽毛球取消/.test(p);
       const wantShort = /缩短|减负|状态不好|累|头疼|发烧|不舒服|少学|生病|精力不够|没睡好|失眠/.test(p);
-      const wantAdd = /增加|加点|多学|加练|多做|补|加一项|多排/.test(p);
+      const wantCodeOrFun = /小程序|网站|写程序|写代码|开发|娱乐|玩|休息|追剧|游戏/.test(p);
       const earlySleep = /早睡|早点睡|提前睡/.test(p);
-
-      if (!newWake && !noBall && !wantShort && !wantAdd && !busyIntervals.length && !earlySleep) {
-        if (picked.length) {
-          runSmartRebalance('智能分析：已将未完成项拆解摊薄至未来 2—3 天');
-          return `已将勾选的 ${picked.length} 项未完成任务拆解摊薄至未来 2—3 天每日负荷中，不推迟主线考期。`;
-        }
-        return '请描述今天的具体情况（如“下午2点到4点半要出去”、“起晚了且不用打球”、“今天不练球想加点物理”），或勾选未完成任务。';
-      }
 
       const studyIds = ['b1_math', 'b2_sci', 'b3_jp', 'b4_toefl'];
       const origStudy = baseBlocks.filter(b => studyIds.includes(b.id) || (b.subj && ['math','physics','chemistry','japanese','toefl'].includes(b.subj)));
-      const origLunch = baseBlocks.find(b => b.id === 'lunch' || b.id === 'sun_lunch') || { id: 'lunch', tag: '午休', title: '午饭、集中回微信、短午睡', detail: '延迟查题集中处理' };
       const hasBallOriginally = baseBlocks.some(b => b.id === 'eve_ball' || b.id === 'sun_ball');
       const ballActive = hasBallOriginally && !noBall;
 
       const wakeStart = hmToMins(newWake || info.wake);
-      const wakeDur = newWake ? 30 : 45;
-      const dayEndLimit = ballActive ? hmToMins('17:45') : (earlySleep ? hmToMins('21:00') : hmToMins('21:40'));
+      const wakeDur = newWake ? 30 : 40;
+      const dayEndLimit = ballActive ? hmToMins('17:45') : (earlySleep ? hmToMins('20:45') : (variantMode === 'keep_all' ? hmToMins('21:40') : hmToMins('20:30')));
 
-      // 构建避开被占用时段的可用自由窗口
       const blocked = [...busyIntervals];
       if (ballActive) blocked.push({ start: hmToMins('18:00'), end: hmToMins('21:00'), label: '练球运动', isBall: true });
       blocked.sort((a, b) => a.start - b.start);
@@ -2037,50 +2152,47 @@
       const freeWindows = [];
       let wCursor = wakeStart + wakeDur;
       blocked.forEach(blk => {
-        if (blk.start > wCursor + 25) {
-          freeWindows.push({ start: wCursor, end: Math.min(blk.start, dayEndLimit) });
-        }
+        if (blk.start > wCursor + 25) freeWindows.push({ start: wCursor, end: Math.min(blk.start, dayEndLimit) });
         wCursor = Math.max(wCursor, blk.end + 10);
       });
-      if (wCursor < dayEndLimit - 25) {
-        freeWindows.push({ start: wCursor, end: dayEndLimit });
-      }
+      if (wCursor < dayEndLimit - 25) freeWindows.push({ start: wCursor, end: dayEndLimit });
 
       const totalFreeMins = freeWindows.reduce((acc, w) => acc + Math.max(0, w.end - w.start), 0);
-      const lunchDur = (newWake || wantShort || busyIntervals.length) ? 45 : 75;
+      const lunchDur = variantMode === 'keep_all' ? 45 : 65;
       const needStudyMins = origStudy.reduce((acc, b) => {
         const ps = (b.time || '').split('—');
         return acc + (ps.length === 2 ? Math.max(45, hmToMins(ps[1]) - hmToMins(ps[0])) : 85);
       }, 0);
 
       let scale = 1.0;
-      if (wantShort) scale = 0.7;
-      else if (totalFreeMins - lunchDur < needStudyMins) {
-        scale = Math.max(0.58, (totalFreeMins - lunchDur - 20) / Math.max(1, needStudyMins));
-      }
+      if (variantMode === 'light_fun') scale = 0.65;
+      else if (variantMode === 'balanced') scale = Math.min(0.85, Math.max(0.65, (totalFreeMins - lunchDur - 40) / Math.max(1, needStudyMins)));
+      else scale = Math.min(1.0, Math.max(0.68, (totalFreeMins - lunchDur) / Math.max(1, needStudyMins)));
+      if (wantShort) scale = Math.min(scale, 0.68);
 
       const rebuilt = [{
         id: 'wake',
         time: `${minsToHm(wakeStart)}—${minsToHm(wakeStart + wakeDur)}`,
         tag: '生活',
-        title: newWake ? '晚起后快速洗漱见光、吃早午简餐（不内耗）' : '起床见光、吃早饭（手机放卧室外）',
-        detail: newWake ? '按新起点重排今天，不因起晚自责拖延' : '开桌前确保桌面只留当前教材与装订本'
+        title: newWake ? '晚起后快速洗漱吃简餐（不内耗）' : '起床见光、吃早饭',
+        detail: '按新起点稳步推进'
       }];
 
       let lunchDone = wakeStart >= hmToMins('14:00');
       let studyIdx = 0;
+      const maxTodayStudy = variantMode === 'light_fun' ? Math.max(2, origStudy.length - 1) : origStudy.length;
       const deferred = [];
 
       freeWindows.forEach(win => {
         let cur = win.start;
-        while (cur + 35 <= win.end && studyIdx < origStudy.length) {
+        while (cur + 35 <= win.end && studyIdx < maxTodayStudy) {
           if (!lunchDone && cur >= hmToMins('11:50') && cur + lunchDur <= win.end) {
             rebuilt.push({
               id: 'lunch',
               time: `${minsToHm(cur)}—${minsToHm(cur + lunchDur)}`,
-              tag: '午休',
-              title: lunchDur <= 60 ? '简餐午休与20分钟闭目养神（压缩版）' : origLunch.title,
-              detail: origLunch.detail
+              tag: '午休·娱乐',
+              title: lunchDur <= 50 ? '简餐午休与短闭目（压缩版）' : '午饭、短午睡与轻松刷手机',
+              detail: '恢复专注力'
             });
             cur += lunchDur;
             lunchDone = true;
@@ -2092,127 +2204,158 @@
           let dur = Math.max(35, Math.round((rawDur * scale) / 5) * 5);
           if (cur + dur > win.end) {
             if (win.end - cur >= 40) dur = Math.floor((win.end - cur) / 5) * 5;
-            else break; // 留到下一个自由窗口
+            else break;
           }
-          const note = dur < rawDur - 10 ? `【已自适应调至${dur}分：抓核心例题与高频要点】` : '';
-          rebuilt.push({
-            ...b,
-            time: `${minsToHm(cur)}—${minsToHm(cur + dur)}`,
-            detail: note ? `${note}${b.detail || ''}` : b.detail
-          });
+          const note = dur < rawDur - 10 ? `【压缩至${dur}分：只攻核心例题与高频点】` : '';
+          rebuilt.push({ ...b, time: `${minsToHm(cur)}—${minsToHm(cur + dur)}`, detail: note ? `${note}${b.detail || ''}` : b.detail });
           cur += dur + 10;
           studyIdx++;
         }
       });
 
       while (studyIdx < origStudy.length) {
-        deferred.push(origStudy[studyIdx]);
+        deferred.push({ subjName: origStudy[studyIdx].tag || '补强', title: origStudy[studyIdx].title, loadNote: '本方案优先保精力与娱乐，此项自动顺延至明日' });
         studyIdx++;
       }
 
-      // 插入被占用时段与晚间空闲加练
       busyIntervals.forEach((bi, i) => {
-        rebuilt.push({
-          id: `busy_${i}`,
-          time: `${minsToHm(bi.start)}—${minsToHm(bi.end)}`,
-          tag: '临时事务',
-          title: `${bi.label}（已自动避开此段不排学习）`,
-          detail: '安心处理外出或临时事务，结束后按下一可用窗口无缝衔接'
-        });
+        rebuilt.push({ id: `busy_${i}`, time: `${minsToHm(bi.start)}—${minsToHm(bi.end)}`, tag: '临时事务', title: `${bi.label}（已自动避开）`, detail: '处理完再按下一空档无缝衔接' });
       });
 
       if (ballActive) {
-        rebuilt.push({
-          id: 'eve_ball',
-          time: '18:00—21:00',
-          tag: '运动',
-          title: '出门练球、拉伸与返程（17:30收拾球包）',
-          detail: '准时停笔去打球，不因白天时间调整挤占运动'
-        });
-      } else if ((noBall || wantAdd) && deferred.length === 0) {
+        rebuilt.push({ id: 'eve_ball', time: '18:00—21:00', tag: '运动', title: '出门练球、拉伸与返程', detail: '准时运动放松' });
+        rebuilt.push({ id: 'night_rev', time: '21:45—22:45', tag: '娱乐 · 轻开发', title: '自由娱乐或轻量维护小程序/网站', detail: '睡前彻底放松，不硬刷题' });
+      } else {
         const lastEnd = rebuilt.reduce((mx, x) => {
           const ps = (x.time || '').split('—');
           return ps.length === 2 ? Math.max(mx, hmToMins(ps[1])) : mx;
-        }, hmToMins('18:00'));
-        if (lastEnd < hmToMins('18:30')) {
-          const dStart = Math.max(lastEnd + 5, hmToMins('17:45'));
+        }, hmToMins('17:30'));
+        const devStart = Math.max(lastEnd + 15, hmToMins('19:00'));
+        if (devStart < hmToMins('21:30')) {
+          const devDur = variantMode === 'light_fun' ? 100 : (variantMode === 'balanced' ? 85 : 55);
+          const devEnd = Math.min(hmToMins('22:00'), devStart + devDur);
           rebuilt.push({
-            id: 'eve_dinner',
-            time: `${minsToHm(dStart)}—${minsToHm(dStart + 55)}`,
-            tag: '休息',
-            title: '晚饭、散步放松与自由休息',
-            detail: '取消练球后先吃好晚饭，保持夜间专注力'
+            id: 'eve_study',
+            time: `${minsToHm(devStart)}—${minsToHm(devEnd)}`,
+            tag: variantMode === 'keep_all' && !wantCodeOrFun ? '娱乐 · 轻开发' : '电脑开发 · 娱乐',
+            title: variantMode === 'light_fun'
+              ? '大块自由娱乐 + 用电脑维护小程序/制作新网站'
+              : '电脑开发（维护羽毛球小程序/新网站）+ 晚间自由娱乐',
+            detail: '在保住主科节奏的同时，留足你的个人编程与放松时间'
           });
-        }
-        if (lastEnd < hmToMins('21:00')) {
-          const bStart = Math.max(lastEnd + 15, hmToMins('19:00'));
-          const bDur = Math.min(75, hmToMins('21:20') - bStart);
-          if (bDur >= 40) {
-            const wantSubj = /物理/.test(p) ? '物理' : /化学/.test(p) ? '化学' : /数学/.test(p) ? '数学' : /日语/.test(p) ? '日语' : /托福/.test(p) ? '托福' : '薄弱科';
-            rebuilt.push({
-              id: 'eve_boost',
-              time: `${minsToHm(bStart)}—${minsToHm(bStart + bDur)}`,
-              tag: '空档加练',
-              title: `加练${wantSubj}专题与装订错题本“三次划销”重做`,
-              detail: '利用释放出的晚间空档，优先攻克本周卡壳题并清零弹性积压'
-            });
-          }
         }
       }
 
-      // 按开始时间排序，保持整日时间线清晰从早到晚
-      rebuilt.sort((a, b) => {
-        const sa = hmToMins((a.time || '00:00').split('—')[0]);
-        const sb = hmToMins((b.time || '00:00').split('—')[0]);
-        return sa - sb;
-      });
-
+      rebuilt.sort((a, b) => hmToMins((a.time || '00:00').split('—')[0]) - hmToMins((b.time || '00:00').split('—')[0]));
       const baseSleepMins = earlySleep ? hmToMins(info.sleep) - 60 : hmToMins(info.sleep);
       const sleepStr = minsToHm(baseSleepMins);
-      const phoneStr = minsToHm(baseSleepMins - 45);
-      rebuilt.push({
-        id: 'eve_sleep',
-        time: `${phoneStr}—${sleepStr}`,
-        tag: '睡眠保底',
-        title: `手机放卧室外充电，${sleepStr}准时熄灯`,
-        detail: earlySleep ? '按要求提前休息恢复精力' : '保底充足睡眠，稳住次日节律'
-      });
+      rebuilt.push({ id: 'eve_sleep', time: `${minsToHm(baseSleepMins - 45)}—${sleepStr}`, tag: '睡眠保底', title: `手机放卧室外充电，${sleepStr}准时熄灯`, detail: '保底睡眠，稳住次日节奏' });
 
-      deferred.forEach(b => {
-        state.flexAdjustments.push({
-          id: `fx_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
-          targetDate: addDays(dateStr, 1),
-          sourceDate: dateStr,
-          subjName: b.tag || '补强',
-          text: b.title,
-          loadNote: '今日可用空档已满，智能移至明日优先完成',
-          done: false
-        });
-      });
-
-      const reasons = [];
-      if (newWake) reasons.push(`起床调至 ${newWake}`);
-      if (busyIntervals.length) reasons.push(`已避开 ${busyIntervals.map(x => minsToHm(x.start)+'—'+minsToHm(x.end)).join('、')} 事务段`);
-      if (noBall) reasons.push('取消练球并腾出晚间空档');
-      if (wantShort) reasons.push('低精力模式各科减负30%');
-      else if (scale < 0.9) reasons.push(`主科时长自适应压缩至约 ${Math.round(scale*100)}%`);
-      if (deferred.length) reasons.push(`${deferred.length} 项溢流任务移至明日`);
-      if (!reasons.length) reasons.push('已按今日情况动态重构时间表');
-
-      const summary = reasons.join(' · ');
-      if (!state.dayOverrides) state.dayOverrides = {};
-      state.dayOverrides[dateStr] = {
-        modeTag: '智能动态重排',
-        summary,
+      const metaMap = {
+        keep_all: { name: '方案 A · 保主线不落课', tag: '效率优先', analysis: `优先把今天全科主线塞进可用空档（压缩午休/紧凑衔接），${deferred.length ? `仅溢出 ${deferred.length} 项到明天` : '一科不砍'}，晚间留出轻量娱乐与小程序维护。` },
+        balanced: { name: '方案 B · 平衡学玩与写程序（推荐）', tag: '劳逸结合', analysis: `各科时长自适应精简抓核心，完整避开你的外出/变动时段，并专门保留 1.5 小时左右自由娱乐与电脑维护小程序/网站时间。` },
+        light_fun: { name: '方案 C · 减负轻学多休息', tag: '精力恢复', analysis: `主攻最核心的 ${maxTodayStudy} 个学习块，把其余 ${deferred.length} 项平滑移至明天，把更多整块时间留给娱乐放松与电脑开发。` }
+      };
+      return {
+        ...metaMap[variantMode],
         wakeTime: newWake || info.wake,
         sleepTime: sleepStr,
+        blocks: rebuilt,
+        deferItems: deferred
+      };
+    }
+
+    function buildThreeLocalOptions(dateStr, userPrompt) {
+      return [
+        buildSingleScheduleVariant(dateStr, userPrompt, 'keep_all'),
+        buildSingleScheduleVariant(dateStr, userPrompt, 'balanced'),
+        buildSingleScheduleVariant(dateStr, userPrompt, 'light_fun')
+      ];
+    }
+
+    let _pendingAiOptions = [];
+
+    function renderAiOptions(options, dateStr, sourceLabel) {
+      _pendingAiOptions = options;
+      const box = document.getElementById('aiOptionsContainer');
+      const adviceBox = document.getElementById('aiAdviceBox');
+      adviceBox.classList.remove('hidden');
+      adviceBox.textContent = `${sourceLabel}已深度分析你的情况并生成 ${options.length} 个不同侧重的修改方案，请点击你最满意的一个「采用此方案」：`;
+      box.classList.remove('hidden');
+      box.innerHTML = options.map((opt, idx) => `
+        <div class="p-3 rounded-xl border space-y-2" style="border-color: var(--border); background-color: var(--bg-card);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-extrabold" style="color: var(--primary);">${escapeHtml(opt.name || `方案 ${idx + 1}`)}</span>
+              <span class="badge px-1.5 py-0.5 rounded text-[10px] font-semibold">${escapeHtml(opt.tag || '备选')}</span>
+            </div>
+            <button class="apply-ai-opt-btn btn-primary px-3 py-1 rounded-lg text-[11px] font-bold" data-idx="${idx}">采用此方案</button>
+          </div>
+          <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">${escapeHtml(opt.analysis || '')}</p>
+          <div class="text-[11px] space-y-0.5 pl-2 border-l-2" style="border-color: var(--accent);">
+            ${(opt.blocks || []).slice(0, 6).map(b => `<div><span class="font-bold tabular-nums">${escapeHtml(b.time)}</span> · ${escapeHtml(b.tag)}：${escapeHtml(b.title)}</div>`).join('')}
+            ${(opt.blocks || []).length > 6 ? `<div style="color: var(--text-muted);">… 共 ${opt.blocks.length} 个时段${opt.deferItems && opt.deferItems.length ? `，另顺延 ${opt.deferItems.length} 项至明日` : ''}</div>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('.apply-ai-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.idx, 10);
+          applySelectedAiOption(idx, dateStr);
+        });
+      });
+    }
+
+    function applySelectedAiOption(idx, dateStr) {
+      const opt = _pendingAiOptions[idx];
+      if (!opt) return;
+      const baseBlocks = getBaseTimeBlocksForDate(dateStr);
+      const info = getDayInfo(dateStr);
+      const rebuilt = (opt.blocks || []).map((nb, i) => {
+        const subjVal = (nb.subj && nb.subj !== 'null' && nb.subj !== 'none') ? nb.subj : null;
+        const origMatch = baseBlocks.find(ob => ob.id === nb.id || (subjVal && ob.subj === subjVal));
+        return {
+          id: nb.id || `ai_blk_${i}`,
+          time: nb.time || '待定',
+          tag: nb.tag || 'AI排期',
+          subj: subjVal,
+          lessonIdx: origMatch ? origMatch.lessonIdx : null,
+          title: nb.title || '学习任务',
+          detail: nb.detail || ''
+        };
+      });
+
+      if (Array.isArray(opt.deferItems)) {
+        opt.deferItems.forEach(d => {
+          if (d && d.title) {
+            state.flexAdjustments.push({
+              id: `fx_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
+              targetDate: addDays(dateStr, 1),
+              sourceDate: dateStr,
+              subjName: d.subjName || 'AI顺延',
+              text: d.title,
+              loadNote: d.loadNote || '按所选方案平滑移至明日',
+              done: false
+            });
+          }
+        });
+      }
+
+      if (!state.dayOverrides) state.dayOverrides = {};
+      state.dayOverrides[dateStr] = {
+        modeTag: opt.name || 'AI 动态重排',
+        summary: opt.analysis || '已按所选方案重构本日时段',
+        wakeTime: opt.wakeTime || info.wake,
+        sleepTime: opt.sleepTime || info.sleep,
         blocks: rebuilt,
         createdAt: Date.now()
       };
       saveState();
       renderMain();
       renderRescheduleModal();
-      return `${summary}。日程表已立刻更新，可点「恢复本日原计划」随时撤销。`;
+      document.getElementById('rescheduleModal').classList.add('hidden');
+      showToast(`已采用「${opt.name || '所选方案'}」，今日日程已更新！`);
     }
 
     async function runAiSmartAdjust() {
@@ -2225,19 +2368,23 @@
       saveState();
 
       const adviceBox = document.getElementById('aiAdviceBox');
+      const optBox = document.getElementById('aiOptionsContainer');
       adviceBox.classList.remove('hidden');
+      optBox.classList.add('hidden');
       const picked = getCheckedUnfinished();
       const dateStr = state.selectedDate;
 
-      if (!key) {
-        const msg = analyzeAndRebuildDayLocal(dateStr, userPrompt, picked);
-        adviceBox.textContent = `【内置智能分析已执行】${msg}`;
+      if (/旅游|出门旅游|旅行|出远门|高铁|飞机/.test(userPrompt)) {
+        const sDate = document.getElementById('travelStartInput').value || dateStr;
+        const eDate = document.getElementById('travelEndInput').value || sDate;
+        applyTravelMode(sDate, eDate, userPrompt.slice(0, 14) || '出门旅游', true);
+        adviceBox.textContent = `【已识别外出/旅游场景】已将 ${sDate} 至 ${eDate} 切换为「外出轻学模式」，并重排了返程后的重度任务。`;
         return;
       }
 
-      if (/旅游|出门旅游|外出|旅行|不在家/.test(userPrompt)) {
-        const msg = analyzeAndRebuildDayLocal(dateStr, userPrompt, picked);
-        adviceBox.textContent = `【AI 出行轻学已执行】${msg}`;
+      if (!key) {
+        const opts = buildThreeLocalOptions(dateStr, userPrompt);
+        renderAiOptions(opts, dateStr, '【内置深度分析引擎】');
         return;
       }
 
@@ -2249,48 +2396,54 @@
 
       let elapsedSec = 0;
       const updateLoadingView = () => {
-        if (btnTextEl) btnTextEl.textContent = `AI 正在分析并重排日程（已用 ${elapsedSec} 秒）...`;
+        if (btnTextEl) btnTextEl.textContent = `AI 正在分析并生成 3 个备选方案（已用 ${elapsedSec} 秒）...`;
         adviceBox.innerHTML = `
           <div class="space-y-2">
             <div class="flex items-center gap-2 font-semibold" style="color: var(--primary);">
               <span class="ai-spinner"></span>
-              <span>正在连接 ${provider === 'gemini' ? 'Google Gemini' : '外部 AI'} 深度分析今日情况（${elapsedSec}s）...</span>
+              <span>正在连接 ${provider === 'gemini' ? 'Google Gemini' : '外部 AI'} 深度分析并设计 3 个备选方案（${elapsedSec}s）...</span>
             </div>
             <div class="w-full h-1 rounded-full overflow-hidden bg-black/10"><div class="ai-loading-bar"></div></div>
-            <div class="text-[11px]" style="color: var(--text-muted);">通常需要 3—8 秒；若超过 18 秒未响应，将自动切换本地智能引擎完成重排。</div>
+            <div class="text-[11px]" style="color: var(--text-muted);">通常需要 4—10 秒；若超过 18 秒未响应，将自动切换内置分析引擎生成 3 个方案供你选择。</div>
           </div>`;
       };
       updateLoadingView();
       const loadTimer = setInterval(() => { elapsedSec++; updateLoadingView(); }, 1000);
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 18000);
+
       const info = getDayInfo(dateStr);
       const baseBlocks = getBaseTimeBlocksForDate(dateStr);
       const blockSnapshot = baseBlocks.map(b => `${b.id} | ${b.time} | ${b.tag} | subj=${b.subj || 'none'} | ${b.title}`).join('\n');
 
-      const sysPrompt = `你是 Study Nini 的私人学习与生活动态调度专家。请严格根据用户的实际情况，分析并重构【${dateStr}（${info.weekday}，原本为${info.type === 'badminton' ? '晚间18:00-21:00练球日' : info.type === 'sunday' ? '周日复盘+17:00-22:00打球日' : '全天学习日'}）】的完整时间表。
-原定作息：${info.wake} 起床，${info.sleep} 熄灯。
+      const sysPrompt = `你是 Study Nini 的私人学习与生活动态调度专家。用户既要备考2027日本升学（数理化+日语+托福），也要保留每日娱乐放松和用电脑维护羽毛球小程序/制作新网站的时间。
+当前日期：${dateStr}（${info.weekday}，原定${info.type === 'badminton' ? '晚间18:00-21:00练球日' : info.type === 'sunday' ? '周日复盘+开发+打球日' : '全天学习+晚间娱乐开发日'}），作息 ${info.wake} 起床 / ${info.sleep} 熄灯。
 原定今日各时段：
 ${blockSnapshot}
 用户勾选未完成项：${picked.map(p => SUBJECT_META[p.subj].name + ':' + p.title).join('；') || '无'}
-用户最新情况说明：“${userPrompt || '今天有任务没完成，帮我智能调整今日与后续负荷'}”
+用户说明的实际情况：“${userPrompt || '今天状态或安排有变化，请帮我重新规划今天并兼顾娱乐和写程序时间'}”
 
-调度原则（需灵活分析用户提到的各种现实情况）：
-1. 若某段时间需要外出/有事（如“下午2点到4点半要出去”）：把该时间段标为临时事务（subj: null），绕开它把原学习块合理拆进上午、傍晚或晚间空档。
-2. 若起晚了但还要打球：压缩午休或各科时长保住主线，实在塞不下才放进 deferItems。
-3. 若不用打球了且没起晚：取消 eve_ball，在晚间 18:00—21:30 安排晚饭休息+高价值加练（错题重做、薄弱科专题或外语强化）。
-4. 若既起晚了又不用打球了：取消 eve_ball，把白天学习块顺延后移到下午和晚间，尽量一科都不砍。
-5. 若状态不好/失眠/早睡/只学某科：按用户精力合理缩短或调整对应学科顺序，始终保证时间线从早到晚不重叠。
-4. 请只返回纯 JSON（不要加多余解释文字），格式如下：
+请深度分析用户的真实情况（无论是起晚、某时间段外出、取消打球、想多写小程序/娱乐、生病累了、提前完成等任意组合），设计 **3 个侧重点明显不同的可执行方案** 供用户挑选：
+- 方案 A：保主线进度（尽量不砍科目，灵活压缩或顺延到晚间）
+- 方案 B：学玩开发平衡（适度缩短各科时长，保住娱乐放松和电脑维护小程序/网站时间）
+- 方案 C：减负轻学（优先保住最关键科目和充足休息娱乐，把溢出项移入 deferItems 到明天）
+
+严格返回纯 JSON（不要 markdown 包裹或多余文字）：
 {
-  "analysis": "一句话说明你对今天情况的分析与调整逻辑（60字内）",
-  "wakeTime": "HH:MM",
-  "sleepTime": "HH:MM",
-  "blocks": [
-    { "id": "原id或新id", "time": "HH:MM—HH:MM", "tag": "标签", "subj": "math|physics|chemistry|japanese|toefl|null", "title": "任务标题", "detail": "具体做法或调整说明" }
-  ],
-  "deferItems": [
-    { "subjName": "科目名", "title": "确需移至明日的任务", "loadNote": "说明" }
+  "options": [
+    {
+      "name": "方案 A · 简短标题",
+      "tag": "2-4字标签",
+      "analysis": "一句话说明为什么这个方案适合用户今天的情况（55字内）",
+      "wakeTime": "HH:MM",
+      "sleepTime": "HH:MM",
+      "blocks": [
+        { "id": "原id或新id", "time": "HH:MM—HH:MM", "tag": "标签", "subj": "math|physics|chemistry|japanese|toefl|null", "title": "任务标题", "detail": "做法或调整说明" }
+      ],
+      "deferItems": [
+        { "subjName": "科目名", "title": "移至明日的任务", "loadNote": "说明" }
+      ]
+    }
   ]
 }`;
 
@@ -2304,7 +2457,7 @@ ${blockSnapshot}
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               contents: [{ parts: [{ text: sysPrompt }] }],
-              generationConfig: { responseMimeType: 'application/json', temperature: 0.3 }
+              generationConfig: { responseMimeType: 'application/json', temperature: 0.4 }
             })
           });
           const json = await res.json();
@@ -2316,7 +2469,7 @@ ${blockSnapshot}
             method: 'POST',
             signal: controller.signal,
             headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
-            body: JSON.stringify({ model, messages: [{ role: 'user', content: sysPrompt }], max_tokens: 1200 })
+            body: JSON.stringify({ model, messages: [{ role: 'user', content: sysPrompt }], max_tokens: 2200 })
           });
           const json = await res.json();
           if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
@@ -2325,62 +2478,18 @@ ${blockSnapshot}
 
         const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
         const parsed = JSON.parse(cleaned);
-        if (!parsed || !Array.isArray(parsed.blocks) || !parsed.blocks.length) throw new Error('invalid json blocks');
-
-        const rebuilt = parsed.blocks.map((nb, idx) => {
-          const subjVal = (nb.subj && nb.subj !== 'null' && nb.subj !== 'none') ? nb.subj : null;
-          const origMatch = baseBlocks.find(ob => ob.id === nb.id || (subjVal && ob.subj === subjVal));
-          return {
-            id: nb.id || `ai_blk_${idx}`,
-            time: nb.time || '待定',
-            tag: nb.tag || 'AI排期',
-            subj: subjVal,
-            lessonIdx: origMatch ? origMatch.lessonIdx : null,
-            title: nb.title || '学习任务',
-            detail: nb.detail || ''
-          };
-        });
-
-        if (Array.isArray(parsed.deferItems)) {
-          parsed.deferItems.forEach(d => {
-            if (d && d.title) {
-              state.flexAdjustments.push({
-                id: `fx_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
-                targetDate: addDays(dateStr, 1),
-                sourceDate: dateStr,
-                subjName: d.subjName || 'AI顺延',
-                text: d.title,
-                loadNote: d.loadNote || 'AI 诊断移至明日',
-                done: false
-              });
-            }
-          });
-        }
-
-        if (!state.dayOverrides) state.dayOverrides = {};
-        state.dayOverrides[dateStr] = {
-          modeTag: 'AI 已动态重构本日',
-          summary: parsed.analysis || '已根据你的实际情况重构今日全天时段',
-          wakeTime: parsed.wakeTime || info.wake,
-          sleepTime: parsed.sleepTime || info.sleep,
-          blocks: rebuilt,
-          createdAt: Date.now()
-        };
-        saveState();
-        renderMain();
-        renderRescheduleModal();
-        adviceBox.textContent = `【AI 分析并已重排今日日程】${parsed.analysis || '已根据你的情况重新安排本日全部时段与任务量。'}`;
-        showToast('AI 已重构今日时间表');
+        if (!parsed || !Array.isArray(parsed.options) || !parsed.options.length) throw new Error('invalid options');
+        renderAiOptions(parsed.options.slice(0, 3), dateStr, `【${provider === 'gemini' ? 'Gemini AI' : '外部 AI'} 实时分析】`);
       } catch (err) {
-        const msg = analyzeAndRebuildDayLocal(dateStr, userPrompt, picked);
-        const reasonTip = err && err.name === 'AbortError' ? '外部 AI 响应超时（18秒）' : '外部 AI 连接未返回有效结构';
-        adviceBox.textContent = `【${reasonTip}，已自动切换内置智能分析引擎】${msg}`;
+        const opts = buildThreeLocalOptions(dateStr, userPrompt);
+        const tip = err && err.name === 'AbortError' ? '外部 AI 响应超时（18秒）' : '外部 AI 暂未返回有效结构';
+        renderAiOptions(opts, dateStr, `【${tip}，已由内置深度引擎生成备选】`);
       } finally {
         clearInterval(loadTimer);
         clearTimeout(timeoutId);
         if (btnEl) { btnEl.disabled = false; btnEl.classList.remove('opacity-80', 'cursor-wait'); }
         if (spinEl) spinEl.classList.add('hidden');
-        if (btnTextEl) btnTextEl.textContent = '生成 AI 调期诊断并自动调整';
+        if (btnTextEl) btnTextEl.textContent = '让 AI 深度分析并给出多个修改方案供选择';
       }
     }
 
@@ -2599,9 +2708,27 @@ ${blockSnapshot}
     function bindDynamicListeners() {
       document.querySelectorAll('.day-check, .subj-check').forEach(cb => {
         cb.addEventListener('change', e => {
-          state.checks[e.target.dataset.key] = e.target.checked;
+          const key = e.target.dataset.key;
+          const isChecked = e.target.checked;
+          state.checks[key] = isChecked;
+          let earlyMsg = '';
+          if (isChecked && key.startsWith('sched:')) {
+            const parts = key.split(':');
+            earlyMsg = handleEarlyTaskCompletion(parts[1], parts[2]);
+          } else if (isChecked && key.startsWith('subj:')) {
+            const parts = key.split(':');
+            const subj = parts[1];
+            const idx = parseInt(parts[2], 10);
+            const validDates = VALID_DATES_CACHE[subj] || [];
+            const schedDate = validDates[idx + (state.offsets[subj] || 0)];
+            if (schedDate && schedDate > formatDate(new Date())) {
+              state.offsets[subj] = (state.offsets[subj] || 0) - 1;
+              earlyMsg = `提前完成了原定 ${schedDate} 的${SUBJECT_META[subj].name}任务，该科后续排期已自动前移 1 次课！`;
+            }
+          }
           saveState();
           renderMain();
+          if (earlyMsg) showToast(earlyMsg);
         });
       });
       document.querySelectorAll('.sun-backlog-check').forEach(cb => {
@@ -2630,6 +2757,15 @@ ${blockSnapshot}
         saveState();
         renderMain();
         showToast('已恢复本日原计划时段');
+      });
+      const undoAutoMissBtn = document.getElementById('undoAutoMissBtn');
+      if (undoAutoMissBtn) undoAutoMissBtn.addEventListener('click', () => {
+        if (!state.autoMissedShifts || !state.autoMissedShifts.length) return;
+        state.autoMissedShifts.pop();
+        Object.keys(SUBJECT_META).forEach(s => { state.offsets[s] = Math.max(0, (state.offsets[s] || 0) - 1); });
+        saveState();
+        renderMain();
+        showToast('已撤销最近一次整日未打卡自动顺延');
       });
       const jumpTodayBtn = document.getElementById('jumpTodayBtn');
       if (jumpTodayBtn) jumpTodayBtn.addEventListener('click', () => { state.selectedDate = getAutoTodayDate(); saveState(); renderMain(); });
@@ -2857,6 +2993,7 @@ ${blockSnapshot}
       const latestToday = getAutoTodayDate();
       if (latestToday !== window._lastAutoDate) {
         window._lastAutoDate = latestToday;
+        checkMissedFullDaysAndAutoShift();
         state.selectedDate = latestToday;
         saveState();
         renderMain();
@@ -3123,6 +3260,7 @@ ${blockSnapshot}
       }
     });
 
+    checkMissedFullDaysAndAutoShift();
     applyTheme(state.theme);
     renderMain();
     updateCloudSyncUi();
